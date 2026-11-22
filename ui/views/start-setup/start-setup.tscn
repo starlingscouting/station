@@ -1,0 +1,377 @@
+[gd_scene format=3 uid="uid://ds5y5oprt2j3j"]
+
+[ext_resource type="Texture2D" uid="uid://oxyfpwyqvqyx" path="res://ui/views/start-setup/assets/icons/new_dataset.svg" id="1_ixu5l"]
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/views/start-setup/assets/theme.tres" id="1_qu6va"]
+[ext_resource type="Texture2D" uid="uid://c40wt85epsoi3" path="res://ui/views/start-setup/assets/icons/import_dataset.svg" id="2_0gib0"]
+[ext_resource type="Texture2D" uid="uid://r2pgg7io1mxb" path="res://ui/views/start-setup/assets/icons/cloud_off.svg" id="2_ypv3q"]
+[ext_resource type="Texture2D" uid="uid://oqnbwlluah6j" path="res://ui/views/start-setup/assets/icons/cloud.svg" id="3_i8ukp"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_loao6"]
+color = Color(0.35906908, 0.35906908, 0.35906908, 1)
+grow_begin = -8.0
+grow_end = -8.0
+thickness = 2
+vertical = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_loao6"]
+bg_color = Color(0.09411765, 0.09411765, 0.09411765, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j2r10"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_loao6"]
+
+[node name="Control" type="Control" unique_id=1654811881]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="ColorRect" parent="." unique_id=1408015336]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=191171371]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1692477098]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=72963037]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Title" unique_id=1496289271]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Title/HBoxContainer" unique_id=2127818434]
+layout_mode = 2
+offset_transform_position = Vector2(8, 0)
+theme_override_font_sizes/font_size = 32
+text = "Starling Station"
+
+[node name="VSeparator" type="VSeparator" parent="MarginContainer/VBoxContainer/Title/HBoxContainer" unique_id=419667478]
+layout_mode = 2
+theme_override_constants/separation = 32
+theme_override_styles/separator = SubResource("StyleBoxLine_loao6")
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/Title/HBoxContainer" unique_id=1013048398]
+layout_mode = 2
+text = "Placeholder description"
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1710402658]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_loao6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer" unique_id=285988662]
+layout_mode = 2
+
+[node name="PanelBar" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=315793819]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_j2r10")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelBar" unique_id=1482497379]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelBar/MarginContainer" unique_id=2057257926]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 12
+text = "Setup"
+
+[node name="Loading" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelBar/MarginContainer" unique_id=114080023]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelBar/MarginContainer/Loading" unique_id=642753374]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Please wait..."
+horizontal_alignment = 1
+
+[node name="Content" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=546607211]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Network" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1351345129]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Network" unique_id=587534348]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Network/VBoxContainer" unique_id=2057037699]
+layout_mode = 2
+text = "Does the Station (this computer) have internet access?"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Network/VBoxContainer" unique_id=169694977]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "If internet access is available, the Station will download event data."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Network" unique_id=77901985]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Network/CenterContainer" unique_id=12294268]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="No" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Network/CenterContainer/HBoxContainer" unique_id=1891397937]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_loao6")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Network/CenterContainer/HBoxContainer/No" unique_id=910319925]
+layout_mode = 2
+theme = ExtResource("1_qu6va")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Network/CenterContainer/HBoxContainer/No" unique_id=782164219]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Network/CenterContainer/HBoxContainer/No/MarginContainer" unique_id=1702048588]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Network/CenterContainer/HBoxContainer/No/MarginContainer/VBoxContainer" unique_id=1675596154]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("2_ypv3q")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Network/CenterContainer/HBoxContainer/No/MarginContainer/VBoxContainer" unique_id=198572861]
+layout_mode = 2
+text = "No"
+horizontal_alignment = 1
+
+[node name="Yes" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Network/CenterContainer/HBoxContainer" unique_id=457678611]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_loao6")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Network/CenterContainer/HBoxContainer/Yes" unique_id=111040311]
+layout_mode = 2
+theme = ExtResource("1_qu6va")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Network/CenterContainer/HBoxContainer/Yes" unique_id=464046799]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Network/CenterContainer/HBoxContainer/Yes/MarginContainer" unique_id=2118589566]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Network/CenterContainer/HBoxContainer/Yes/MarginContainer/VBoxContainer" unique_id=50611695]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("3_i8ukp")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Network/CenterContainer/HBoxContainer/Yes/MarginContainer/VBoxContainer" unique_id=1906525908]
+layout_mode = 2
+text = "Yes"
+horizontal_alignment = 1
+
+[node name="TBANetwork" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1506337572]
+visible = false
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBANetwork" unique_id=1491242550]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBANetwork/VBoxContainer" unique_id=222097232]
+layout_mode = 2
+text = "Please enter API key."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBANetwork/VBoxContainer" unique_id=1886283709]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBANetwork/VBoxContainer/CenterContainer" unique_id=1769245037]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBANetwork/VBoxContainer/CenterContainer/VBoxContainer" unique_id=450193516]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LineEdit" type="LineEdit" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBANetwork/VBoxContainer/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1685506745]
+custom_minimum_size = Vector2(512, 0)
+layout_mode = 2
+theme = ExtResource("1_qu6va")
+placeholder_text = "The Blue Alliance API key (Read v3)"
+
+[node name="LinkButton" type="LinkButton" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBANetwork/VBoxContainer/CenterContainer/VBoxContainer/HBoxContainer" unique_id=2104341903]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Get key"
+uri = "https://www.thebluealliance.com/account"
+
+[node name="Dataset" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=48792219]
+visible = false
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Dataset" unique_id=425683983]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Dataset/VBoxContainer" unique_id=1683418336]
+layout_mode = 2
+text = "Do you already have a Starling Station dataset file?"
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Dataset/VBoxContainer" unique_id=1158022303]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Dataset/VBoxContainer/CenterContainer" unique_id=890117614]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="New" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Dataset/VBoxContainer/CenterContainer/HBoxContainer" unique_id=840802523]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_loao6")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Dataset/VBoxContainer/CenterContainer/HBoxContainer/New" unique_id=1398959360]
+layout_mode = 2
+theme = ExtResource("1_qu6va")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Dataset/VBoxContainer/CenterContainer/HBoxContainer/New" unique_id=1687995369]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Dataset/VBoxContainer/CenterContainer/HBoxContainer/New/MarginContainer" unique_id=553657680]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Dataset/VBoxContainer/CenterContainer/HBoxContainer/New/MarginContainer/VBoxContainer" unique_id=1138533316]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("1_ixu5l")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Dataset/VBoxContainer/CenterContainer/HBoxContainer/New/MarginContainer/VBoxContainer" unique_id=298678777]
+layout_mode = 2
+text = "No, create a new one"
+horizontal_alignment = 1
+
+[node name="Import" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Dataset/VBoxContainer/CenterContainer/HBoxContainer" unique_id=487355780]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_loao6")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Dataset/VBoxContainer/CenterContainer/HBoxContainer/Import" unique_id=1191805674]
+layout_mode = 2
+theme = ExtResource("1_qu6va")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Dataset/VBoxContainer/CenterContainer/HBoxContainer/Import" unique_id=1673406770]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Dataset/VBoxContainer/CenterContainer/HBoxContainer/Import/MarginContainer" unique_id=436875442]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Dataset/VBoxContainer/CenterContainer/HBoxContainer/Import/MarginContainer/VBoxContainer" unique_id=1320366496]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("2_0gib0")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Dataset/VBoxContainer/CenterContainer/HBoxContainer/Import/MarginContainer/VBoxContainer" unique_id=905036628]
+layout_mode = 2
+text = "Yes, import one"
+horizontal_alignment = 1
