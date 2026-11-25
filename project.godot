@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Starling Station"
-run/main_scene="uid://ds5y5oprt2j3j"
+run/main_scene="uid://c3hknc70iad4p"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
