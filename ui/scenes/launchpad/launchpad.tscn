@@ -1,0 +1,320 @@
+[gd_scene format=3 uid="uid://c3hknc70iad4p"]
+
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/scenes/launchpad/assets/theme.tres" id="1_4yycw"]
+[ext_resource type="Texture2D" uid="uid://dlb3i17sjr0rs" path="res://ui/scenes/launchpad/assets/icons/create_file.svg" id="2_23d14"]
+[ext_resource type="Texture2D" uid="uid://pss4f8ns6xpx" path="res://ui/scenes/launchpad/assets/icons/load_file.svg" id="3_lo7wf"]
+[ext_resource type="Texture2D" uid="uid://c318uor3287yh" path="res://ui/scenes/launchpad/assets/icons/internet.svg" id="4_646m6"]
+[ext_resource type="Texture2D" uid="uid://cshew4m4eaccr" path="res://ui/scenes/launchpad/assets/icons/history.svg" id="5_vd7k8"]
+
+[sub_resource type="Gradient" id="Gradient_23d14"]
+offsets = PackedFloat32Array(0.33734939, 1)
+colors = PackedColorArray(1, 1, 1, 0.5019608, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_60as7"]
+gradient = SubResource("Gradient_23d14")
+width = 4
+height = 4
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_rgdrw"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lo7wf"]
+gradient = SubResource("Gradient_rgdrw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jop2u"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(576, 324, 1)
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_lo7wf")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_23d14"]
+bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lo7wf"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_646m6"]
+
+[node name="Control" type="Control" unique_id=18559874]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="ColorRect" parent="." unique_id=1323357050]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BGParticles" type="GPUParticles2D" parent="." unique_id=680785775]
+position = Vector2(576, 324)
+amount = 80
+texture = SubResource("GradientTexture2D_60as7")
+lifetime = 8.0
+visibility_rect = Rect2(576, 324, 1152, 648)
+process_material = SubResource("ParticleProcessMaterial_jop2u")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1983482768]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=613283865]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1119865800]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Title" unique_id=1179125661]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Title/HBoxContainer" unique_id=933838813]
+layout_mode = 2
+offset_transform_position = Vector2(8, 0)
+theme_override_font_sizes/font_size = 24
+text = "Starling Station"
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1071749058]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_23d14")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer" unique_id=1380875762]
+layout_mode = 2
+
+[node name="PanelBar" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=299655770]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lo7wf")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelBar" unique_id=1398688203]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelBar/MarginContainer" unique_id=1361696853]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 12
+text = "Launchpad"
+
+[node name="Content" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=2014114120]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="LaunchSource" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=199621356]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" unique_id=388875198]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer" unique_id=896133383]
+layout_mode = 2
+text = "Select a launch source."
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer" unique_id=2045389864]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "A launch file is a file that contains event and match data, created before an event so the Station can operate without an internet connection.
+If you select \"Start using internet\", an internet connection will only be required up until the launch data is downloaded.
+A dataset is a file that contains previous Station data, used on multi-day events or if the Station shuts down."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" unique_id=1241242583]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer" unique_id=159364654]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="CreateLaunchFile" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer" unique_id=951190560]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_646m6")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/CreateLaunchFile" unique_id=342504838]
+layout_mode = 2
+theme = ExtResource("1_4yycw")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/CreateLaunchFile" unique_id=1663206097]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/CreateLaunchFile/MarginContainer" unique_id=123663100]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/CreateLaunchFile/MarginContainer/VBoxContainer" unique_id=736963687]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("2_23d14")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/CreateLaunchFile/MarginContainer/VBoxContainer" unique_id=1388927597]
+layout_mode = 2
+text = "Create launch file"
+horizontal_alignment = 1
+
+[node name="LoadLaunchFile" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer" unique_id=1875117585]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_646m6")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/LoadLaunchFile" unique_id=2136224426]
+layout_mode = 2
+theme = ExtResource("1_4yycw")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/LoadLaunchFile" unique_id=1813244972]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/LoadLaunchFile/MarginContainer" unique_id=1081593352]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/LoadLaunchFile/MarginContainer/VBoxContainer" unique_id=1720889897]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("3_lo7wf")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/LoadLaunchFile/MarginContainer/VBoxContainer" unique_id=875124177]
+layout_mode = 2
+text = "Load launch file"
+horizontal_alignment = 1
+
+[node name="StartUsingInternet" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer" unique_id=1485958212]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_646m6")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartUsingInternet" unique_id=707132844]
+layout_mode = 2
+theme = ExtResource("1_4yycw")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartUsingInternet" unique_id=2010245444]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartUsingInternet/MarginContainer" unique_id=884402903]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartUsingInternet/MarginContainer/VBoxContainer" unique_id=1835851746]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("4_646m6")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartUsingInternet/MarginContainer/VBoxContainer" unique_id=1979042835]
+layout_mode = 2
+text = "Start using internet"
+horizontal_alignment = 1
+
+[node name="StartFromDataset" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer" unique_id=1832365106]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_646m6")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromDataset" unique_id=1363290789]
+layout_mode = 2
+theme = ExtResource("1_4yycw")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromDataset" unique_id=1337582773]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromDataset/MarginContainer" unique_id=154530220]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromDataset/MarginContainer/VBoxContainer" unique_id=1906840989]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("5_vd7k8")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromDataset/MarginContainer/VBoxContainer" unique_id=1264962071]
+layout_mode = 2
+text = "Start from dataset"
+horizontal_alignment = 1
