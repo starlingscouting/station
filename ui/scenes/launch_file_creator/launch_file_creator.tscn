@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dsov4yn4eqmhx" path="res://ui/scenes/launch_file_creator/pages/loading_progress_page.gd" id="4_fndgy"]
 [ext_resource type="Texture2D" uid="uid://c318uor3287yh" path="res://ui/common/assets/icons/internet.svg" id="4_g58y6"]
 [ext_resource type="Script" uid="uid://bpu4ohl0efolw" path="res://ui/scenes/launch_file_creator/pages/loading_indeterminate.gd" id="6_mt00w"]
+[ext_resource type="Script" uid="uid://bua8ufng6sg85" path="res://ui/scenes/launch_file_creator/pages/csv_file_select_page.gd" id="6_xhs6r"]
 
 [sub_resource type="Gradient" id="Gradient_23d14"]
 offsets = PackedFloat32Array(0.33734939, 1)
@@ -229,6 +230,7 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
 [node name="DataSource" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1366806466]
+visible = false
 layout_mode = 2
 script = ExtResource("2_g58y6")
 
@@ -301,7 +303,7 @@ stretch_mode = 4
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer/CSV/MarginContainer/VBoxContainer" unique_id=1083159555]
 layout_mode = 2
-text = "File (.csv)"
+text = "Files (.csv)"
 horizontal_alignment = 1
 
 [node name="TBA" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer" unique_id=204223192]
@@ -343,8 +345,8 @@ text = "The Blue Alliance"
 horizontal_alignment = 1
 
 [node name="CSVFileSelect" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=458479857]
-visible = false
 layout_mode = 2
+script = ExtResource("6_xhs6r")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect" unique_id=1147605456]
 layout_mode = 1
@@ -356,7 +358,7 @@ grow_vertical = 2
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/VBoxContainer" unique_id=1735889030]
 layout_mode = 2
-text = "Select a CSV file to use as a data source."
+text = "Select CSV files to use as data sources."
 horizontal_alignment = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect" unique_id=642701722]
@@ -370,16 +372,33 @@ size_flags_vertical = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/CenterContainer" unique_id=593775267]
 layout_mode = 2
+theme_override_constants/separation = 24
 
-[node name="SelectFileButton" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/CenterContainer/VBoxContainer" unique_id=166680249]
+[node name="SelectTeamsFileButton" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/CenterContainer/VBoxContainer" unique_id=166680249]
 custom_minimum_size = Vector2(200, 60)
 layout_mode = 2
 theme = ExtResource("1_fndgy")
 theme_override_font_sizes/font_size = 24
-text = "Select file"
+text = "Select teams file"
 
-[node name="FileDialog" type="FileDialog" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect" unique_id=1501043697]
+[node name="SelectScheduleFileButton" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/CenterContainer/VBoxContainer" unique_id=128936066]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme = ExtResource("1_fndgy")
+theme_override_font_sizes/font_size = 24
+text = "Select schedule file"
+
+[node name="TeamFileDialog" type="FileDialog" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect" unique_id=1501043697]
 title = "Starling Station"
+initial_position = 1
+force_native = true
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.csv ; Scouting CSV file")
+use_native_dialog = true
+
+[node name="MatchFileDialog" type="FileDialog" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect" unique_id=414707384]
+title = "Open a File"
 initial_position = 1
 force_native = true
 file_mode = 0
@@ -590,4 +609,7 @@ libraries/ = SubResource("AnimationLibrary_g58y6")
 [connection signal="data_source_selected" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource" to="." method="_on_data_source_selected"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer/CSV/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource" method="_on_csv_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer/TBA/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource" method="_on_tba_button_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/CenterContainer/VBoxContainer/SelectFileButton" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/FileDialog" method="popup_centered"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/CenterContainer/VBoxContainer/SelectTeamsFileButton" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/TeamFileDialog" method="popup_centered"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/CenterContainer/VBoxContainer/SelectScheduleFileButton" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/MatchFileDialog" method="popup_centered"]
+[connection signal="file_selected" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/TeamFileDialog" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect" method="_on_team_csv_file_selected"]
+[connection signal="file_selected" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/MatchFileDialog" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect" method="_on_match_csv_file_selected"]
