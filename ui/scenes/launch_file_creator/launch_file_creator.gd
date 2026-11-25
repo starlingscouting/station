@@ -49,3 +49,11 @@ func _hide_all_pages() -> void:
 func _switch_to_page(page: Page) -> void:
 	_hide_all_pages()	
 	pages.get(page).visible = true
+
+
+func _on_data_source_selected(source: int) -> void:
+	match source:
+		1:
+			_switch_to_page(Page.CSV_FILE_SELECT)
+		2:
+			_switch_to_page(Page.API_KEY_ENTRY)
