@@ -18,3 +18,6 @@ func _on_launch_source_selected(source: int) -> void:
 			animator.play_backwards("appear_window")
 			await animator.animation_finished
 			get_tree().change_scene_to_file("res://ui/scenes/launch_file_creator/launch_file_creator.tscn")
+		5:
+			animator.play_backwards("appear_window")
+			await animator.animation_finished

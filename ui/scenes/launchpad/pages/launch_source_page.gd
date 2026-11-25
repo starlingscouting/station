@@ -18,3 +18,9 @@ func _on_start_using_internet_pressed() -> void:
 
 func _on_start_from_dataset_pressed() -> void:
 	launch_source_selected.emit(4)
+
+
+func _on_start_from_nothing_confirmed() -> void:
+	launch_source_selected.emit(5)
+
+

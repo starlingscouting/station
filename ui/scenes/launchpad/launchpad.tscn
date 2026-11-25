@@ -256,7 +256,7 @@ size_flags_vertical = 3
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer" unique_id=159364654]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 16
 
 [node name="CreateLaunchFile" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer" unique_id=951190560]
 custom_minimum_size = Vector2(200, 300)
@@ -410,6 +410,52 @@ layout_mode = 2
 text = "Start from dataset"
 horizontal_alignment = 1
 
+[node name="StartFromNothing" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer" unique_id=492655247]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_646m6")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing" unique_id=1528652974]
+layout_mode = 2
+theme = ExtResource("1_4yycw")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing" unique_id=1434531787]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing/MarginContainer" unique_id=1497063823]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing/MarginContainer/VBoxContainer" unique_id=2133857802]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing/MarginContainer/VBoxContainer" unique_id=1936800823]
+layout_mode = 2
+text = "Start from nothing"
+horizontal_alignment = 1
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing" unique_id=999967958]
+title = "Starling Station"
+initial_position = 1
+force_native = true
+ok_button_text = "Yes"
+dialog_text = "Starting from nothing means you will have to manually create every match and every team.
+Are you sure you want to start from nothing?"
+cancel_button_text = "No"
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=149518847]
 libraries/ = SubResource("AnimationLibrary_jkp1p")
 
@@ -418,3 +464,5 @@ libraries/ = SubResource("AnimationLibrary_jkp1p")
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/LoadLaunchFile/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_load_launch_file_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartUsingInternet/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_start_using_internet_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromDataset/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_start_from_dataset_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing/ConfirmationDialog" method="popup_centered"]
+[connection signal="confirmed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing/ConfirmationDialog" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_start_from_nothing_confirmed"]
