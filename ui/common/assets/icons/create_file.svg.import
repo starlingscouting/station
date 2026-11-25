@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cshew4m4eaccr"
-path="res://.godot/imported/history.svg-e0a8c6fb5e91c432b9d609ffedded965.ctex"
+uid="uid://dlb3i17sjr0rs"
+path="res://.godot/imported/create_file.svg-1c7c58615f4ed2a4f531c74717d7034f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/scenes/launchpad/assets/icons/history.svg"
-dest_files=["res://.godot/imported/history.svg-e0a8c6fb5e91c432b9d609ffedded965.ctex"]
+source_file="res://ui/common/assets/icons/create_file.svg"
+dest_files=["res://.godot/imported/create_file.svg-1c7c58615f4ed2a4f531c74717d7034f.ctex"]
 
 [params]
 
