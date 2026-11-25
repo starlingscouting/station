@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bwn2tj7bsvmxc"]
 
-[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/scenes/launchpad/assets/theme.tres" id="1_fndgy"]
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="1_fndgy"]
 [ext_resource type="Script" uid="uid://lp4bsdawjuj2" path="res://ui/scenes/launch_file_creator/launch_file_creator.gd" id="1_s0t57"]
 [ext_resource type="Script" uid="uid://bu0shnskca7gq" path="res://ui/scenes/launch_file_creator/pages/data_source_page.gd" id="2_g58y6"]
-[ext_resource type="Texture2D" uid="uid://pss4f8ns6xpx" path="res://ui/scenes/launchpad/assets/icons/load_file.svg" id="3_s0t57"]
+[ext_resource type="Texture2D" uid="uid://pss4f8ns6xpx" path="res://ui/common/assets/icons/load_file.svg" id="3_s0t57"]
 [ext_resource type="PackedScene" uid="uid://bxuo1a13uur10" path="res://ui/common/loading_spinner.tscn" id="4_5bar0"]
 [ext_resource type="Script" uid="uid://dsov4yn4eqmhx" path="res://ui/scenes/launch_file_creator/pages/loading_progress_page.gd" id="4_fndgy"]
-[ext_resource type="Texture2D" uid="uid://c318uor3287yh" path="res://ui/scenes/launchpad/assets/icons/internet.svg" id="4_g58y6"]
+[ext_resource type="Texture2D" uid="uid://c318uor3287yh" path="res://ui/common/assets/icons/internet.svg" id="4_g58y6"]
 [ext_resource type="Script" uid="uid://bpu4ohl0efolw" path="res://ui/scenes/launch_file_creator/pages/loading_indeterminate.gd" id="6_mt00w"]
 
 [sub_resource type="Gradient" id="Gradient_23d14"]
@@ -47,7 +47,91 @@ corner_radius_top_right = 8
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tekpe"]
 
-[node name="LaunchFileCreator" type="Control" unique_id=1746368927 node_paths=PackedStringArray("bg_particles", "page_data_source", "page_csv_file_select", "page_api_key_entry", "page_loading_progress", "page_loading_indeterminate", "page_event_key_entry")]
+[sub_resource type="Animation" id="Animation_646m6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/VBoxContainer/PanelContainer:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/VBoxContainer/PanelContainer:offset_transform_enabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MarginContainer/VBoxContainer/PanelContainer:offset_transform_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vd7k8"]
+resource_name = "appear_window"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/VBoxContainer/PanelContainer:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.044444446), Color(1, 1, 1, 0.08888889), Color(1, 1, 1, 0.13333334), Color(1, 1, 1, 0.17777778), Color(1, 1, 1, 0.22222222), Color(1, 1, 1, 0.26666668), Color(1, 1, 1, 0.31111112), Color(1, 1, 1, 0.35555556), Color(1, 1, 1, 0.4), Color(1, 1, 1, 0.44444445), Color(1, 1, 1, 0.4888889), Color(1, 1, 1, 0.53333336), Color(1, 1, 1, 0.5777778), Color(1, 1, 1, 0.62222224), Color(1, 1, 1, 0.6666667), Color(1, 1, 1, 0.7111111), Color(1, 1, 1, 0.75555557), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.84444445), Color(1, 1, 1, 0.8888889), Color(1, 1, 1, 0.93333334), Color(1, 1, 1, 0.9777778), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/VBoxContainer/PanelContainer:offset_transform_enabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MarginContainer/VBoxContainer/PanelContainer:offset_transform_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.25, 0.28333333, 0.31666666, 0.35, 0.38333333, 0.41666666, 0.45, 0.48333332, 0.51666665, 0.55, 0.5833333, 0.6166667, 0.65, 0.68333334, 0.71666664, 0.75, 0.78333336, 0.81666666, 0.85, 0.8833333, 0.9166667, 0.95, 0.98333335, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 582), Vector2(0, 581.7956), Vector2(0, 580.365), Vector2(0, 576.48175), Vector2(0, 568.9198), Vector2(0, 556.4527), Vector2(0, 537.8542), Vector2(0, 511.89813), Vector2(0, 477.35815), Vector2(0, 433.008), Vector2(0, 377.6214), Vector2(0, 309.97208), Vector2(0, 236.59375), Vector2(0, 175.22903), Vector2(0, 125.51398), Vector2(0, 86.2222), Vector2(0, 56.12744), Vector2(0, 34.00348), Vector2(0, 18.624023), Vector2(0, 8.762756), Vector2(0, 3.1934204), Vector2(0, 0.6897583), Vector2(0, 0.025512695), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g58y6"]
+_data = {
+&"RESET": SubResource("Animation_646m6"),
+&"appear_window": SubResource("Animation_vd7k8")
+}
+
+[node name="LaunchFileCreator" type="Control" unique_id=1746368927 node_paths=PackedStringArray("bg_particles", "animator", "page_data_source", "page_csv_file_select", "page_api_key_entry", "page_loading_progress", "page_loading_indeterminate", "page_event_key_entry")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -56,6 +140,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_s0t57")
 bg_particles = NodePath("BGParticles")
+animator = NodePath("AnimationPlayer")
 page_data_source = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource")
 page_csv_file_select = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect")
 page_api_key_entry = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry")
@@ -109,8 +194,10 @@ theme_override_font_sizes/font_size = 24
 text = "Starling Station"
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=693247283]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_vertical = 3
+offset_transform_enabled = true
 theme_override_styles/panel = SubResource("StyleBoxFlat_3yhoy")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer" unique_id=1836445300]
@@ -142,7 +229,6 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
 [node name="DataSource" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1366806466]
-visible = false
 layout_mode = 2
 script = ExtResource("2_g58y6")
 
@@ -291,6 +377,15 @@ layout_mode = 2
 theme = ExtResource("1_fndgy")
 theme_override_font_sizes/font_size = 24
 text = "Select file"
+
+[node name="FileDialog" type="FileDialog" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect" unique_id=1501043697]
+title = "Starling Station"
+initial_position = 1
+force_native = true
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.csv ; Scouting CSV file")
+use_native_dialog = true
 
 [node name="APIKeyEntry" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=990019420]
 visible = false
@@ -489,5 +584,10 @@ layout_mode = 2
 theme = ExtResource("1_fndgy")
 text = "Search"
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2001105255]
+libraries/ = SubResource("AnimationLibrary_g58y6")
+
+[connection signal="data_source_selected" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource" to="." method="_on_data_source_selected"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer/CSV/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource" method="_on_csv_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer/TBA/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource" method="_on_tba_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/CenterContainer/VBoxContainer/SelectFileButton" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/FileDialog" method="popup_centered"]

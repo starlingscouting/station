@@ -10,5 +10,3 @@ func _on_csv_button_pressed() -> void:
 
 func _on_tba_button_pressed() -> void:
 	data_source_selected.emit(2)
-
-

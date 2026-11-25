@@ -11,6 +11,7 @@ enum Page {
 }
 
 @export var bg_particles: GPUParticles2D
+@export var animator: AnimationPlayer
 
 @export_group("Pages", "page")
 @export var page_data_source: StarlingUILaunchFileCreatorDataSourcePage
@@ -33,6 +34,8 @@ enum Page {
 func _ready() -> void:
 	_on_scene_resize()
 	resized.connect(_on_scene_resize)
+	_switch_to_page(Page.DATA_SOURCE)
+	animator.play("appear_window")
 
 
 func _on_scene_resize() -> void:
