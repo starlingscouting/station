@@ -1,0 +1,4 @@
+class_name StarlingUILaunchFileCreatorLoadingIndeterminatePage
+extends StarlingUILaunchFileCreatorPage
+
+@export var status_label: Label

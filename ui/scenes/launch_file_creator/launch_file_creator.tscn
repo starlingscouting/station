@@ -1,0 +1,493 @@
+[gd_scene format=3 uid="uid://bwn2tj7bsvmxc"]
+
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/scenes/launchpad/assets/theme.tres" id="1_fndgy"]
+[ext_resource type="Script" uid="uid://lp4bsdawjuj2" path="res://ui/scenes/launch_file_creator/launch_file_creator.gd" id="1_s0t57"]
+[ext_resource type="Script" uid="uid://bu0shnskca7gq" path="res://ui/scenes/launch_file_creator/pages/data_source_page.gd" id="2_g58y6"]
+[ext_resource type="Texture2D" uid="uid://pss4f8ns6xpx" path="res://ui/scenes/launchpad/assets/icons/load_file.svg" id="3_s0t57"]
+[ext_resource type="PackedScene" uid="uid://bxuo1a13uur10" path="res://ui/common/loading_spinner.tscn" id="4_5bar0"]
+[ext_resource type="Script" uid="uid://dsov4yn4eqmhx" path="res://ui/scenes/launch_file_creator/pages/loading_progress_page.gd" id="4_fndgy"]
+[ext_resource type="Texture2D" uid="uid://c318uor3287yh" path="res://ui/scenes/launchpad/assets/icons/internet.svg" id="4_g58y6"]
+[ext_resource type="Script" uid="uid://bpu4ohl0efolw" path="res://ui/scenes/launch_file_creator/pages/loading_indeterminate.gd" id="6_mt00w"]
+
+[sub_resource type="Gradient" id="Gradient_23d14"]
+offsets = PackedFloat32Array(0.33734939, 1)
+colors = PackedColorArray(1, 1, 1, 0.5019608, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cbm7q"]
+gradient = SubResource("Gradient_23d14")
+width = 4
+height = 4
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_47e3k"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_646m6"]
+gradient = SubResource("Gradient_47e3k")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_emh3h"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(576, 324, 1)
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_646m6")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3yhoy"]
+bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6etmv"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tekpe"]
+
+[node name="LaunchFileCreator" type="Control" unique_id=1746368927 node_paths=PackedStringArray("bg_particles", "page_data_source", "page_csv_file_select", "page_api_key_entry", "page_loading_progress", "page_loading_indeterminate", "page_event_key_entry")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_s0t57")
+bg_particles = NodePath("BGParticles")
+page_data_source = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource")
+page_csv_file_select = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect")
+page_api_key_entry = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry")
+page_loading_progress = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingProgress")
+page_loading_indeterminate = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingIndeterminate")
+page_event_key_entry = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry")
+
+[node name="BG" type="ColorRect" parent="." unique_id=529962401]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BGParticles" type="GPUParticles2D" parent="." unique_id=1426215391]
+position = Vector2(576, 324)
+amount = 80
+texture = SubResource("GradientTexture2D_cbm7q")
+lifetime = 8.0
+visibility_rect = Rect2(576, 324, 1152, 648)
+process_material = SubResource("ParticleProcessMaterial_emh3h")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2091500212]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1546771190]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=317447056]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Title" unique_id=197203857]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Title/HBoxContainer" unique_id=1024281041]
+layout_mode = 2
+offset_transform_position = Vector2(8, 0)
+theme_override_font_sizes/font_size = 24
+text = "Starling Station"
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=693247283]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_3yhoy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer" unique_id=1836445300]
+layout_mode = 2
+
+[node name="PanelBar" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=615174530]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6etmv")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelBar" unique_id=1673568810]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelBar/MarginContainer" unique_id=207208566]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 12
+text = "Launch file creator"
+
+[node name="Content" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1173613556]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="DataSource" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1366806466]
+visible = false
+layout_mode = 2
+script = ExtResource("2_g58y6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource" unique_id=1508788896]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/VBoxContainer" unique_id=1294993065]
+layout_mode = 2
+text = "Select a data source."
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/VBoxContainer" unique_id=1711669304]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "The selected source will be used to create a launch file.
+An internet connection and an API key are required to use The Blue Alliance as a data source.
+If they are available, using The Blue Alliance is recommended."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource" unique_id=1286673968]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer" unique_id=584015729]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="CSV" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer" unique_id=946670792]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_tekpe")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer/CSV" unique_id=609215369]
+layout_mode = 2
+theme = ExtResource("1_fndgy")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer/CSV" unique_id=399323621]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer/CSV/MarginContainer" unique_id=1973804987]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer/CSV/MarginContainer/VBoxContainer" unique_id=1760025728]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("3_s0t57")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer/CSV/MarginContainer/VBoxContainer" unique_id=1083159555]
+layout_mode = 2
+text = "File (.csv)"
+horizontal_alignment = 1
+
+[node name="TBA" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer" unique_id=204223192]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_tekpe")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer/TBA" unique_id=1059587002]
+layout_mode = 2
+theme = ExtResource("1_fndgy")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer/TBA" unique_id=43074170]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer/TBA/MarginContainer" unique_id=1424672464]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer/TBA/MarginContainer/VBoxContainer" unique_id=896330487]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("4_g58y6")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer/TBA/MarginContainer/VBoxContainer" unique_id=274391738]
+layout_mode = 2
+text = "The Blue Alliance"
+horizontal_alignment = 1
+
+[node name="CSVFileSelect" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=458479857]
+visible = false
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect" unique_id=1147605456]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/VBoxContainer" unique_id=1735889030]
+layout_mode = 2
+text = "Select a CSV file to use as a data source."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect" unique_id=642701722]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/CenterContainer" unique_id=593775267]
+layout_mode = 2
+
+[node name="SelectFileButton" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/CenterContainer/VBoxContainer" unique_id=166680249]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+theme = ExtResource("1_fndgy")
+theme_override_font_sizes/font_size = 24
+text = "Select file"
+
+[node name="APIKeyEntry" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=990019420]
+visible = false
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry" unique_id=120969529]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry/VBoxContainer" unique_id=2012386465]
+layout_mode = 2
+text = "Please enter an API key."
+horizontal_alignment = 1
+
+[node name="FailureMessage" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry/VBoxContainer" unique_id=540643392]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Failed to connect. Check internet connection and API key."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry" unique_id=1184681653]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry/CenterContainer" unique_id=1836576779]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry/CenterContainer/VBoxContainer" unique_id=166051644]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LineEdit" type="LineEdit" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1115043399]
+custom_minimum_size = Vector2(512, 0)
+layout_mode = 2
+theme = ExtResource("1_fndgy")
+placeholder_text = "The Blue Alliance API key (Read v3)"
+
+[node name="LinkButton" type="LinkButton" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1724062925]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Get key"
+uri = "https://www.thebluealliance.com/account"
+
+[node name="LoadingProgress" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1847939175 node_paths=PackedStringArray("status_label", "progress_bar", "specific_status_label")]
+visible = false
+layout_mode = 2
+script = ExtResource("4_fndgy")
+status_label = NodePath("VBoxContainer/Status")
+progress_bar = NodePath("CenterContainer/VBoxContainer/HBoxContainer/ProgressBar")
+specific_status_label = NodePath("CenterContainer/VBoxContainer/SpecificStatus")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingProgress" unique_id=1977929408]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Status" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingProgress/VBoxContainer" unique_id=442044477]
+layout_mode = 2
+text = "Placeholder status"
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingProgress" unique_id=706011910]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingProgress/CenterContainer" unique_id=1165252660]
+custom_minimum_size = Vector2(600, 40)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingProgress/CenterContainer/VBoxContainer" unique_id=765829665]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingProgress/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1356668043]
+custom_minimum_size = Vector2(600, 40)
+layout_mode = 2
+theme = ExtResource("1_fndgy")
+value = 20.0
+
+[node name="LoadingSpinner" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingProgress/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1514260520 instance=ExtResource("4_5bar0")]
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+ring_thickness = 2.0
+orb_radius = 4.0
+
+[node name="SpecificStatus" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingProgress/CenterContainer/VBoxContainer" unique_id=1313639973]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Placeholder specific status"
+horizontal_alignment = 1
+
+[node name="LoadingIndeterminate" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1947908218 node_paths=PackedStringArray("status_label")]
+visible = false
+layout_mode = 2
+script = ExtResource("6_mt00w")
+status_label = NodePath("VBoxContainer/Status")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingIndeterminate" unique_id=1459348212]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Status" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingIndeterminate/VBoxContainer" unique_id=2050809939]
+layout_mode = 2
+text = "Placeholder status"
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingIndeterminate" unique_id=387445929]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingIndeterminate/CenterContainer" unique_id=1198188550]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="LoadingSpinner" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingIndeterminate/CenterContainer/VBoxContainer" unique_id=49850867 instance=ExtResource("4_5bar0")]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+ring_radius = 40.0
+
+[node name="EventKeyEntry" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=206993728]
+visible = false
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry" unique_id=1369918940]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry/VBoxContainer" unique_id=1933332142]
+layout_mode = 2
+text = "Please enter an event key."
+horizontal_alignment = 1
+
+[node name="FailureMessage" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry/VBoxContainer" unique_id=35996915]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Failed to get event. Check internet connection and event key."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry" unique_id=558478534]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry/CenterContainer" unique_id=2071090658]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry/CenterContainer/VBoxContainer" unique_id=1443230353]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LineEdit" type="LineEdit" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1540075490]
+custom_minimum_size = Vector2(512, 32)
+layout_mode = 2
+theme = ExtResource("1_fndgy")
+placeholder_text = "FRC event key"
+
+[node name="Search" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry/CenterContainer/VBoxContainer/HBoxContainer" unique_id=60317294]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+theme = ExtResource("1_fndgy")
+text = "Search"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer/CSV/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource" method="_on_csv_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource/CenterContainer/HBoxContainer/TBA/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource" method="_on_tba_button_pressed"]

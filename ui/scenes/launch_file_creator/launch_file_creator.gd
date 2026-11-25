@@ -1,0 +1,51 @@
+class_name StarlingUILaunchFileCreator
+extends Control
+
+enum Page {
+	DATA_SOURCE,
+	CSV_FILE_SELECT,
+	API_KEY_ENTRY,
+	LOADING_PROGRESS,
+	LOADING_INDETERMINATE,
+	EVENT_KEY_ENTRY,
+}
+
+@export var bg_particles: GPUParticles2D
+
+@export_group("Pages", "page")
+@export var page_data_source: StarlingUILaunchFileCreatorDataSourcePage
+@export var page_csv_file_select: Control
+@export var page_api_key_entry: Control
+@export var page_loading_progress: StarlingUILaunchFileCreatorLoadingProgressPage
+@export var page_loading_indeterminate: StarlingUILaunchFileCreatorLoadingIndeterminatePage
+@export var page_event_key_entry: Control
+
+@onready var pages: Dictionary[Page, Control] = {
+	Page.DATA_SOURCE: page_data_source,
+	Page.CSV_FILE_SELECT: page_csv_file_select,
+	Page.API_KEY_ENTRY: page_api_key_entry,
+	Page.LOADING_PROGRESS: page_loading_progress,
+	Page.LOADING_INDETERMINATE: page_loading_indeterminate,
+	Page.EVENT_KEY_ENTRY: page_event_key_entry,
+}
+
+
+func _ready() -> void:
+	_on_scene_resize()
+	resized.connect(_on_scene_resize)
+
+
+func _on_scene_resize() -> void:
+	bg_particles.position = size / 2.0
+	(bg_particles.process_material as ParticleProcessMaterial).emission_box_extents.x = size.x / 2.0
+	(bg_particles.process_material as ParticleProcessMaterial).emission_box_extents.y = size.y / 2.0
+
+
+func _hide_all_pages() -> void:
+	for page_control: Control in pages.values():
+		page_control.visible = false
+
+
+func _switch_to_page(page: Page) -> void:
+	_hide_all_pages()	
+	pages.get(page).visible = true
