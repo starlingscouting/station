@@ -8,6 +8,7 @@ enum Page {
 	LOADING_PROGRESS,
 	LOADING_INDETERMINATE,
 	EVENT_KEY_ENTRY,
+	TBA_READY,
 }
 
 @export var bg_particles: GPUParticles2D
@@ -15,11 +16,12 @@ enum Page {
 
 @export_group("Pages", "page")
 @export var page_data_source: StarlingUILaunchFileCreatorDataSourcePage
-@export var page_csv_file_select: Control
-@export var page_api_key_entry: Control
+@export var page_csv_file_select: StarlingUILaunchFileCreatorCSVFileSelectPage
+@export var page_api_key_entry: StarlingUILaunchFileCreatorAPIKeyEntryPage
 @export var page_loading_progress: StarlingUILaunchFileCreatorLoadingProgressPage
 @export var page_loading_indeterminate: StarlingUILaunchFileCreatorLoadingIndeterminatePage
-@export var page_event_key_entry: Control
+@export var page_event_key_entry: StarlingUILaunchFileCreatorEventKeyEntryPage
+@export var page_tba_ready: StarlingUILaunchFileCreatorTBAReadyPage
 
 @onready var pages: Dictionary[Page, Control] = {
 	Page.DATA_SOURCE: page_data_source,
@@ -28,6 +30,7 @@ enum Page {
 	Page.LOADING_PROGRESS: page_loading_progress,
 	Page.LOADING_INDETERMINATE: page_loading_indeterminate,
 	Page.EVENT_KEY_ENTRY: page_event_key_entry,
+	Page.TBA_READY: page_tba_ready,
 }
 
 
@@ -87,3 +90,9 @@ func _on_entry_event_selected(event: TBAEvent) -> void:
 	TheBlueAllianceAPI.active_event = event
 	_switch_to_page(Page.TBA_READY)
 
+
+func _on_tba_creating_launch_file() -> void:
+	_switch_to_page(Page.LOADING_INDETERMINATE)
+	page_loading_indeterminate.status_label.text = "Please wait..."
+	await get_tree().create_timer(2.5).timeout
+	page_loading_indeterminate.status_label.text = "Getting all event teams..."

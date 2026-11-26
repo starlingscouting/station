@@ -11,6 +11,9 @@
 [ext_resource type="Script" uid="uid://bua8ufng6sg85" path="res://ui/scenes/launch_file_creator/pages/csv_file_select_page.gd" id="6_xhs6r"]
 [ext_resource type="Script" uid="uid://qf5c7j7182fn" path="res://ui/scenes/launch_file_creator/pages/api_key_entry_page.gd" id="7_cbm7q"]
 [ext_resource type="Script" uid="uid://bqplulmcurbsm" path="res://ui/scenes/launch_file_creator/pages/event_key_entry_page.gd" id="11_47e3k"]
+[ext_resource type="Texture2D" uid="uid://dw3by7hsr7a56" path="res://ui/common/assets/icons/cancel.svg" id="12_3yhoy"]
+[ext_resource type="Script" uid="uid://o14im1np27ks" path="res://ui/scenes/launch_file_creator/pages/tba_ready_page.gd" id="12_6etmv"]
+[ext_resource type="Texture2D" uid="uid://b3xt8q50nqp03" path="res://ui/common/assets/icons/write_file.svg" id="12_emh3h"]
 
 [sub_resource type="Gradient" id="Gradient_23d14"]
 offsets = PackedFloat32Array(0.33734939, 1)
@@ -134,7 +137,7 @@ _data = {
 &"appear_window": SubResource("Animation_vd7k8")
 }
 
-[node name="LaunchFileCreator" type="Control" unique_id=1746368927 node_paths=PackedStringArray("bg_particles", "animator", "page_data_source", "page_csv_file_select", "page_api_key_entry", "page_loading_progress", "page_loading_indeterminate", "page_event_key_entry")]
+[node name="LaunchFileCreator" type="Control" unique_id=1746368927 node_paths=PackedStringArray("bg_particles", "animator", "page_data_source", "page_csv_file_select", "page_api_key_entry", "page_loading_progress", "page_loading_indeterminate", "page_event_key_entry", "page_tba_ready")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -150,6 +153,7 @@ page_api_key_entry = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBox
 page_loading_progress = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingProgress")
 page_loading_indeterminate = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingIndeterminate")
 page_event_key_entry = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry")
+page_tba_ready = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady")
 
 [node name="BG" type="ColorRect" parent="." unique_id=529962401]
 layout_mode = 1
@@ -524,6 +528,7 @@ text = "Placeholder specific status"
 horizontal_alignment = 1
 
 [node name="LoadingIndeterminate" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1947908218 node_paths=PackedStringArray("status_label")]
+visible = false
 layout_mode = 2
 script = ExtResource("6_mt00w")
 status_label = NodePath("VBoxContainer/Status")
@@ -615,6 +620,119 @@ text = "Search"
 
 [node name="APIEventCommunicator" type="HTTPRequest" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry" unique_id=734842634]
 
+[node name="TBAReady" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1701394694]
+layout_mode = 2
+script = ExtResource("12_6etmv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady" unique_id=1187388415]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady/VBoxContainer" unique_id=1865171848]
+layout_mode = 2
+text = "Ready to create launch file."
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady/VBoxContainer" unique_id=2028016759]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "All prerequisites have been satisifed. Starling can now create a launch file.
+Keep the Station connected to the internet until the launch file is fully created."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady" unique_id=1823580477]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady/CenterContainer" unique_id=1076911735]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Cancel" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady/CenterContainer/HBoxContainer" unique_id=1051194505]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_tekpe")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady/CenterContainer/HBoxContainer/Cancel" unique_id=2070099862]
+layout_mode = 2
+theme = ExtResource("1_fndgy")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady/CenterContainer/HBoxContainer/Cancel" unique_id=1618030046]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady/CenterContainer/HBoxContainer/Cancel/MarginContainer" unique_id=81511819]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady/CenterContainer/HBoxContainer/Cancel/MarginContainer/VBoxContainer" unique_id=816967780]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("12_3yhoy")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady/CenterContainer/HBoxContainer/Cancel/MarginContainer/VBoxContainer" unique_id=875902353]
+layout_mode = 2
+text = "Cancel"
+horizontal_alignment = 1
+
+[node name="CreateLaunchFile" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady/CenterContainer/HBoxContainer" unique_id=962942370]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_tekpe")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady/CenterContainer/HBoxContainer/CreateLaunchFile" unique_id=1573548126]
+layout_mode = 2
+theme = ExtResource("1_fndgy")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady/CenterContainer/HBoxContainer/CreateLaunchFile" unique_id=730479279]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady/CenterContainer/HBoxContainer/CreateLaunchFile/MarginContainer" unique_id=1828667465]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady/CenterContainer/HBoxContainer/CreateLaunchFile/MarginContainer/VBoxContainer" unique_id=1366435517]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("12_emh3h")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady/CenterContainer/HBoxContainer/CreateLaunchFile/MarginContainer/VBoxContainer" unique_id=376778324]
+layout_mode = 2
+text = "Create launch file"
+horizontal_alignment = 1
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2001105255]
 libraries/ = SubResource("AnimationLibrary_g58y6")
 
@@ -628,4 +746,9 @@ libraries/ = SubResource("AnimationLibrary_g58y6")
 [connection signal="tba_test_status_changed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry" to="." method="_on_tba_test_status_changed"]
 [connection signal="text_submitted" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry/CenterContainer/VBoxContainer/HBoxContainer/LineEdit" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry" method="_on_tba_key_text_submitted"]
 [connection signal="event_loading" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry" to="." method="_on_event_loading"]
+[connection signal="event_loading_failed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry" to="." method="_on_event_loading_failed"]
+[connection signal="event_selected" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry" to="." method="_on_entry_event_selected"]
 [connection signal="text_submitted" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry/CenterContainer/VBoxContainer/HBoxContainer/LineEdit" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry" method="_on_event_key_text_submitted"]
+[connection signal="creating_launch_file" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady" to="." method="_on_tba_creating_launch_file"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady/CenterContainer/HBoxContainer/Cancel/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady" method="_on_cancel_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady/CenterContainer/HBoxContainer/CreateLaunchFile/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/TBAReady" method="_on_create_pressed"]
