@@ -72,3 +72,8 @@ func _on_tba_test_status_changed(status: StarlingUILaunchFileCreatorAPIKeyEntryP
 		_switch_to_page(Page.EVENT_KEY_ENTRY)
 	elif status == StarlingUILaunchFileCreatorAPIKeyEntryPage.TestStatus.FAILED:
 		_switch_to_page(Page.API_KEY_ENTRY)
+
+
+func _on_event_loading() -> void:
+	_switch_to_page(Page.LOADING_INDETERMINATE)
+	page_loading_indeterminate.status_label.text = "Loading event..."

@@ -410,6 +410,7 @@ filters = PackedStringArray("*.csv ; Scouting CSV file")
 use_native_dialog = true
 
 [node name="APIKeyEntry" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=990019420 node_paths=PackedStringArray("failure_label", "api_test_communicator")]
+visible = false
 layout_mode = 2
 script = ExtResource("7_cbm7q")
 failure_label = NodePath("VBoxContainer/FailureMessage")
@@ -512,6 +513,7 @@ value = 20.0
 [node name="LoadingSpinner" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingProgress/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1514260520 instance=ExtResource("4_5bar0")]
 custom_maximum_size = Vector2(40, 40)
 layout_mode = 2
+ring_radius = 20.0
 ring_thickness = 2.0
 orb_radius = 4.0
 
@@ -522,7 +524,6 @@ text = "Placeholder specific status"
 horizontal_alignment = 1
 
 [node name="LoadingIndeterminate" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1947908218 node_paths=PackedStringArray("status_label")]
-visible = false
 layout_mode = 2
 script = ExtResource("6_mt00w")
 status_label = NodePath("VBoxContainer/Status")
@@ -556,7 +557,6 @@ layout_mode = 2
 [node name="LoadingSpinner" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LoadingIndeterminate/CenterContainer/VBoxContainer" unique_id=49850867 instance=ExtResource("4_5bar0")]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-ring_radius = 40.0
 
 [node name="EventKeyEntry" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=206993728 node_paths=PackedStringArray("failure_label", "api_event_communicator")]
 visible = false
@@ -627,3 +627,5 @@ libraries/ = SubResource("AnimationLibrary_g58y6")
 [connection signal="file_selected" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/MatchFileDialog" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect" method="_on_match_csv_file_selected"]
 [connection signal="tba_test_status_changed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry" to="." method="_on_tba_test_status_changed"]
 [connection signal="text_submitted" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry/CenterContainer/VBoxContainer/HBoxContainer/LineEdit" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry" method="_on_tba_key_text_submitted"]
+[connection signal="event_loading" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry" to="." method="_on_event_loading"]
+[connection signal="text_submitted" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry/CenterContainer/VBoxContainer/HBoxContainer/LineEdit" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry" method="_on_event_key_text_submitted"]
