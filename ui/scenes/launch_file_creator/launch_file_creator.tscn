@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://c318uor3287yh" path="res://ui/common/assets/icons/internet.svg" id="4_g58y6"]
 [ext_resource type="Script" uid="uid://bpu4ohl0efolw" path="res://ui/scenes/launch_file_creator/pages/loading_indeterminate.gd" id="6_mt00w"]
 [ext_resource type="Script" uid="uid://bua8ufng6sg85" path="res://ui/scenes/launch_file_creator/pages/csv_file_select_page.gd" id="6_xhs6r"]
+[ext_resource type="Script" uid="uid://qf5c7j7182fn" path="res://ui/scenes/launch_file_creator/pages/api_key_entry_page.gd" id="7_cbm7q"]
 
 [sub_resource type="Gradient" id="Gradient_23d14"]
 offsets = PackedFloat32Array(0.33734939, 1)
@@ -345,6 +346,7 @@ text = "The Blue Alliance"
 horizontal_alignment = 1
 
 [node name="CSVFileSelect" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=458479857]
+visible = false
 layout_mode = 2
 script = ExtResource("6_xhs6r")
 
@@ -389,7 +391,7 @@ theme_override_font_sizes/font_size = 24
 text = "Select schedule file"
 
 [node name="TeamFileDialog" type="FileDialog" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect" unique_id=1501043697]
-title = "Starling Station"
+title = "Open a File"
 initial_position = 1
 force_native = true
 file_mode = 0
@@ -406,9 +408,10 @@ access = 2
 filters = PackedStringArray("*.csv ; Scouting CSV file")
 use_native_dialog = true
 
-[node name="APIKeyEntry" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=990019420]
-visible = false
+[node name="APIKeyEntry" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=990019420 node_paths=PackedStringArray("failure_label")]
 layout_mode = 2
+script = ExtResource("7_cbm7q")
+failure_label = NodePath("VBoxContainer/FailureMessage")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry" unique_id=120969529]
 layout_mode = 1
@@ -613,3 +616,5 @@ libraries/ = SubResource("AnimationLibrary_g58y6")
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/CenterContainer/VBoxContainer/SelectScheduleFileButton" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/MatchFileDialog" method="popup_centered"]
 [connection signal="file_selected" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/TeamFileDialog" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect" method="_on_team_csv_file_selected"]
 [connection signal="file_selected" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect/MatchFileDialog" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect" method="_on_match_csv_file_selected"]
+[connection signal="tba_test_status_changed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry" to="." method="_on_tba_test_status_changed"]
+[connection signal="text_submitted" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry/CenterContainer/VBoxContainer/HBoxContainer/LineEdit" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry" method="_on_tba_key_text_submitted"]

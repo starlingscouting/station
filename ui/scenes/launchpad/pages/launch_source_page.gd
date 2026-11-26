@@ -22,5 +22,3 @@ func _on_start_from_dataset_pressed() -> void:
 
 func _on_start_from_nothing_confirmed() -> void:
 	launch_source_selected.emit(5)
-
-

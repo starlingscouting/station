@@ -60,3 +60,15 @@ func _on_data_source_selected(source: int) -> void:
 			_switch_to_page(Page.CSV_FILE_SELECT)
 		2:
 			_switch_to_page(Page.API_KEY_ENTRY)
+
+
+func _on_tba_test_status_changed(status: StarlingUILaunchFileCreatorAPIKeyEntryPage.TestStatus) -> void:
+	if status == StarlingUILaunchFileCreatorAPIKeyEntryPage.TestStatus.INACTIVE:
+		pass
+	elif status == StarlingUILaunchFileCreatorAPIKeyEntryPage.TestStatus.TESTING:
+		_switch_to_page(Page.LOADING_INDETERMINATE)
+		page_loading_indeterminate.status_label.text = "Connecting to The Blue Alliance..."
+	elif status == StarlingUILaunchFileCreatorAPIKeyEntryPage.TestStatus.COMPLETED:
+		pass
+	elif status == StarlingUILaunchFileCreatorAPIKeyEntryPage.TestStatus.FAILED:
+		_switch_to_page(Page.API_KEY_ENTRY)
