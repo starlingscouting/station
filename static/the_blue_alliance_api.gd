@@ -3,6 +3,8 @@ extends Node
 const BASE_URL = "https://www.thebluealliance.com/api/v3"
 var auth_key: String
 
+var active_event: TBAEvent
+
 
 ## Tests connection by sending a GET request to /status. Returns test result.
 func test_connection(communicator: HTTPRequest) -> bool:

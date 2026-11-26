@@ -3,7 +3,7 @@ extends StarlingUILaunchFileCreatorPage
 
 signal event_loading()
 signal event_loading_failed()
-signal event_selected(event: Variant) # TODO: make event class
+signal event_selected(event: TBAEvent)
 
 @export var failure_label: Label
 @export var api_event_communicator: HTTPRequest
