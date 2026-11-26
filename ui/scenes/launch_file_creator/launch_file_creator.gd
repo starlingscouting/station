@@ -77,3 +77,13 @@ func _on_tba_test_status_changed(status: StarlingUILaunchFileCreatorAPIKeyEntryP
 func _on_event_loading() -> void:
 	_switch_to_page(Page.LOADING_INDETERMINATE)
 	page_loading_indeterminate.status_label.text = "Loading event..."
+
+
+func _on_event_loading_failed() -> void:
+	_switch_to_page(Page.EVENT_KEY_ENTRY)
+
+
+func _on_entry_event_selected(event: TBAEvent) -> void:
+	TheBlueAllianceAPI.active_event = event
+	_switch_to_page(Page.TBA_READY)
+
