@@ -6,7 +6,7 @@ var auth_key: String
 
 ## Tests connection by sending a GET request to /status. Returns test result.
 func test_connection(communicator: HTTPRequest) -> bool:
-	var url: String = BASE_URL + "/status"
+	var url: String = BASE_URL + "/teams/0/simple"
 	var error: Error = communicator.request(url, _get_default_headers())
 	if error != OK:
 		print("Error: could not request status")
@@ -25,6 +25,6 @@ func test_connection(communicator: HTTPRequest) -> bool:
 ## Returns required headers.
 func _get_default_headers() -> PackedStringArray:
 	return [
-		"X-TBA-API-Key: " + auth_key,
+		"X-TBA-Auth-Key: " + auth_key,
 		"accept: application/json",
 	]
