@@ -408,10 +408,11 @@ access = 2
 filters = PackedStringArray("*.csv ; Scouting CSV file")
 use_native_dialog = true
 
-[node name="APIKeyEntry" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=990019420 node_paths=PackedStringArray("failure_label")]
+[node name="APIKeyEntry" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=990019420 node_paths=PackedStringArray("failure_label", "api_test_communicator")]
 layout_mode = 2
 script = ExtResource("7_cbm7q")
 failure_label = NodePath("VBoxContainer/FailureMessage")
+api_test_communicator = NodePath("APITestCommunicator")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry" unique_id=120969529]
 layout_mode = 1
@@ -460,6 +461,8 @@ layout_mode = 2
 size_flags_vertical = 4
 text = "Get key"
 uri = "https://www.thebluealliance.com/account"
+
+[node name="APITestCommunicator" type="HTTPRequest" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/APIKeyEntry" unique_id=2009350711]
 
 [node name="LoadingProgress" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1847939175 node_paths=PackedStringArray("status_label", "progress_bar", "specific_status_label")]
 visible = false
