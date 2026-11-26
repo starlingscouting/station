@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bpu4ohl0efolw" path="res://ui/scenes/launch_file_creator/pages/loading_indeterminate.gd" id="6_mt00w"]
 [ext_resource type="Script" uid="uid://bua8ufng6sg85" path="res://ui/scenes/launch_file_creator/pages/csv_file_select_page.gd" id="6_xhs6r"]
 [ext_resource type="Script" uid="uid://qf5c7j7182fn" path="res://ui/scenes/launch_file_creator/pages/api_key_entry_page.gd" id="7_cbm7q"]
+[ext_resource type="Script" uid="uid://bqplulmcurbsm" path="res://ui/scenes/launch_file_creator/pages/event_key_entry_page.gd" id="11_47e3k"]
 
 [sub_resource type="Gradient" id="Gradient_23d14"]
 offsets = PackedFloat32Array(0.33734939, 1)
@@ -557,9 +558,12 @@ custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 ring_radius = 40.0
 
-[node name="EventKeyEntry" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=206993728]
+[node name="EventKeyEntry" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=206993728 node_paths=PackedStringArray("failure_label", "api_event_communicator")]
 visible = false
 layout_mode = 2
+script = ExtResource("11_47e3k")
+failure_label = NodePath("VBoxContainer/FailureMessage")
+api_event_communicator = NodePath("APIEventCommunicator")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry" unique_id=1369918940]
 layout_mode = 1
@@ -608,6 +612,8 @@ custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
 theme = ExtResource("1_fndgy")
 text = "Search"
+
+[node name="APIEventCommunicator" type="HTTPRequest" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/EventKeyEntry" unique_id=734842634]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2001105255]
 libraries/ = SubResource("AnimationLibrary_g58y6")
