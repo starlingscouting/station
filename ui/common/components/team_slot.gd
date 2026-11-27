@@ -1,0 +1,24 @@
+class_name StarlingUITeamSlot
+extends PanelContainer
+
+@export var team_number_label: Label
+
+
+func set_team(team: Variant, alliance: int, index: int = 0, end_index: int = 5) -> void: # TODO: make team class, make alliance color enum
+	var base_style: StyleBoxFlat = get_theme_stylebox("panel")
+	var current_style: StyleBoxFlat = base_style.duplicate()
+	
+	team_number_label.text = "####" # TODO: set number from team class
+	if alliance == 1:
+		current_style.bg_color = Color("#a00000")
+	elif alliance == 2:
+		current_style.bg_color = Color("#0069ff")
+	
+	if index == 0:
+		current_style.set_corner_radius(CORNER_TOP_LEFT, 8)
+		current_style.set_corner_radius(CORNER_TOP_RIGHT, 8)
+	elif index == end_index:
+		current_style.set_corner_radius(CORNER_BOTTOM_LEFT, 8)
+		current_style.set_corner_radius(CORNER_BOTTOM_RIGHT, 8)
+	
+	add_theme_stylebox_override("panel", current_style)
