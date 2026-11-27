@@ -12,7 +12,7 @@ signal event_selected(event: TBAEvent)
 func _on_event_key_text_submitted(new_text: String) -> void:
 	event_loading.emit()
 	await get_tree().create_timer(1.5).timeout
-	var event: TBAEvent = TBAEvent.fetch_event(api_event_communicator, new_text)
+	var event: TBAEvent = await TBAEvent.fetch_event(api_event_communicator, new_text)
 	
 	if not event or not event.key:
 		push_error("failed to fetch event", new_text)
