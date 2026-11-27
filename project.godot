@@ -13,6 +13,7 @@ config_version=5
 config/name="Starling Station"
 run/main_scene="uid://c3hknc70iad4p"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+run/low_processor_mode=true
 config/icon="res://icon.svg"
 
 [autoload]
@@ -57,7 +58,8 @@ texture={
 
 [physics]
 
-3d/physics_engine="Jolt Physics"
+2d/physics_engine="Dummy"
+3d/physics_engine="Dummy"
 
 [rendering]
 
