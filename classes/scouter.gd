@@ -1,5 +1,5 @@
 class_name StarlingScouter
-extends Node
+extends RefCounted
 
 var uuid: String
 var scouter_name: String

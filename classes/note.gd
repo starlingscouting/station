@@ -1,5 +1,5 @@
 class_name StarlingNote
-extends Node
+extends RefCounted
 
 var author: StarlingScouter
 var note_content: String

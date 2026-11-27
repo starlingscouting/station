@@ -1,5 +1,5 @@
 class_name StarlingUUID
-extends Node
+extends RefCounted
 
 
 static func v4() -> String:
