@@ -32,6 +32,11 @@ static func from_dict(simple_data: Dictionary) -> TBAEvent:
 
 static func fetch_event(communicator: HTTPRequest, event_key: String) -> TBAEvent:
 	var url: String = TheBlueAllianceAPI.BASE_URL + "/event/" + event_key
+	var data: Dictionary = await TheBlueAllianceAPI.fetch_dictionary(communicator, url)
+	
+	if not data.is_empty():
+		var event_obj: TBAEvent = from_dict(data)
+		return event_obj
 	
 	push_error("failed to fetch event " + event_key)
 	return TBAEvent.new()
