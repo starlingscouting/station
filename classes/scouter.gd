@@ -1,9 +1,9 @@
 class_name StarlingScouter
 extends Node
 
-var id: String
+var uuid: String
 var scouter_name: String
 
 
 func _init():
-	id = StarlingUUID.v4()
+	uuid = StarlingUUID.v4()
