@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c2fksvevik84m" path="res://ui/common/assets/icons/add.svg" id="4_j5sd5"]
 [ext_resource type="PackedScene" uid="uid://buo3mouf4jau7" path="res://ui/common/components/team_info_section.tscn" id="5_gk1p0"]
 [ext_resource type="PackedScene" uid="uid://djpaoaa002j15" path="res://ui/common/components/team_selector_card.tscn" id="5_j5sd5"]
+[ext_resource type="PackedScene" uid="uid://dg0qpvlfby7ev" path="res://ui/common/components/create_team_window.tscn" id="7_uugtr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16gl3"]
 bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)
@@ -119,4 +120,8 @@ layout_mode = 2
 [node name="TeamInfoSection" parent="HBoxContainer" unique_id=697255352 instance=ExtResource("5_gk1p0")]
 layout_mode = 2
 
+[node name="CreateTeamWindow" parent="." unique_id=759358866 instance=ExtResource("7_uugtr")]
+
 [connection signal="pressed" from="HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/HBoxContainer/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/HBoxContainer/Create" to="CreateTeamWindow" method="popup_centered"]
+[connection signal="team_created" from="CreateTeamWindow" to="." method="_on_create_team_window_team_created"]
