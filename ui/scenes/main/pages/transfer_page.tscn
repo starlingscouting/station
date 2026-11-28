@@ -1,0 +1,384 @@
+[gd_scene format=3 uid="uid://ce371fw7iuxkv"]
+
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="1_78dkv"]
+[ext_resource type="Texture2D" uid="uid://g21ox8xwh8vh" path="res://ui/common/assets/icons/receive.svg" id="2_1pd6s"]
+[ext_resource type="Texture2D" uid="uid://dxjeqhyhtscrg" path="res://ui/common/assets/icons/send.svg" id="3_5wmc8"]
+[ext_resource type="Texture2D" uid="uid://pgturvbtue1j" path="res://ui/common/assets/icons/sync.svg" id="4_1pd6s"]
+[ext_resource type="Texture2D" uid="uid://c4mixagfbwt68" path="res://ui/common/assets/icons/back.svg" id="4_201gt"]
+[ext_resource type="Texture2D" uid="uid://7x76pw034721" path="res://ui/common/assets/icons/qr_code.svg" id="6_201gt"]
+[ext_resource type="Texture2D" uid="uid://c8vumw7hp18xn" path="res://ui/common/assets/icons/bluetooth.svg" id="7_6aadl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6s57n"]
+
+[node name="Transfer" type="Control" unique_id=655244175]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TransferDirection" type="Control" parent="." unique_id=686946619]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TransferDirection" unique_id=899337977]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="TransferDirection/VBoxContainer" unique_id=1374835077]
+layout_mode = 2
+text = "Transfer direction?"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="TransferDirection/VBoxContainer" unique_id=1190000135]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "The Sync option requires a Bluetooth connection."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="TransferDirection" unique_id=80836641]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TransferDirection/CenterContainer" unique_id=1228879487]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TransferDirection/CenterContainer/VBoxContainer" unique_id=1359160393]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Receive" type="PanelContainer" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1330826848]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_6s57n")
+
+[node name="Button" type="Button" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Receive" unique_id=2046710046]
+layout_mode = 2
+theme = ExtResource("1_78dkv")
+
+[node name="MarginContainer" type="MarginContainer" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Receive" unique_id=2076574660]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Receive/MarginContainer" unique_id=2124144984]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Receive/MarginContainer/VBoxContainer" unique_id=951246306]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("2_1pd6s")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Receive/MarginContainer/VBoxContainer" unique_id=81912770]
+layout_mode = 2
+text = "Receive from satellite"
+horizontal_alignment = 1
+
+[node name="Send" type="PanelContainer" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer" unique_id=489052830]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_6s57n")
+
+[node name="Button" type="Button" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Send" unique_id=1317055063]
+layout_mode = 2
+theme = ExtResource("1_78dkv")
+
+[node name="MarginContainer" type="MarginContainer" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Send" unique_id=1168426291]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Send/MarginContainer" unique_id=908100711]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Send/MarginContainer/VBoxContainer" unique_id=1723229720]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("3_5wmc8")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Send/MarginContainer/VBoxContainer" unique_id=2049348925]
+layout_mode = 2
+text = "Send to satellite"
+horizontal_alignment = 1
+
+[node name="Sync" type="PanelContainer" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer" unique_id=311340656]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_6s57n")
+
+[node name="Button" type="Button" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Sync" unique_id=724456161]
+layout_mode = 2
+theme = ExtResource("1_78dkv")
+
+[node name="MarginContainer" type="MarginContainer" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Sync" unique_id=1637308667]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Sync/MarginContainer" unique_id=1112681719]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Sync/MarginContainer/VBoxContainer" unique_id=1678274331]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("4_1pd6s")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Sync/MarginContainer/VBoxContainer" unique_id=358644593]
+layout_mode = 2
+text = "Sync"
+horizontal_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="TransferDirection/CenterContainer/VBoxContainer" unique_id=279204628]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Back" type="PanelContainer" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer2" unique_id=588921497]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_6s57n")
+
+[node name="Button" type="Button" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer2/Back" unique_id=1779011080]
+layout_mode = 2
+theme = ExtResource("1_78dkv")
+
+[node name="MarginContainer" type="MarginContainer" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer2/Back" unique_id=904104281]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer2/Back/MarginContainer" unique_id=752275674]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer2/Back/MarginContainer/HBoxContainer" unique_id=1024817060]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("4_201gt")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="TransferDirection/CenterContainer/VBoxContainer/HBoxContainer2/Back/MarginContainer/HBoxContainer" unique_id=905634648]
+layout_mode = 2
+text = "Back"
+horizontal_alignment = 1
+
+[node name="TransferMethod" type="Control" parent="." unique_id=582846768]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TransferMethod" unique_id=1297867159]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="TransferMethod/VBoxContainer" unique_id=1122448102]
+layout_mode = 2
+text = "Transfer method?"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="TransferMethod/VBoxContainer" unique_id=1818307750]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Starling Satellite Lite cannot use Bluetooth for transfer."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="TransferMethod" unique_id=1906228300]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TransferMethod/CenterContainer" unique_id=2000088833]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TransferMethod/CenterContainer/VBoxContainer" unique_id=1854549281]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="QRCode" type="PanelContainer" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1238159662]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_6s57n")
+
+[node name="Button" type="Button" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/QRCode" unique_id=1561458709]
+layout_mode = 2
+theme = ExtResource("1_78dkv")
+
+[node name="MarginContainer" type="MarginContainer" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/QRCode" unique_id=510732830]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/QRCode/MarginContainer" unique_id=2038518142]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/QRCode/MarginContainer/VBoxContainer" unique_id=14185006]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("6_201gt")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/QRCode/MarginContainer/VBoxContainer" unique_id=675971003]
+layout_mode = 2
+text = "QR Code"
+horizontal_alignment = 1
+
+[node name="Bluetooth" type="PanelContainer" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1896247134]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_6s57n")
+
+[node name="Button" type="Button" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/Bluetooth" unique_id=578766622]
+layout_mode = 2
+theme = ExtResource("1_78dkv")
+
+[node name="MarginContainer" type="MarginContainer" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/Bluetooth" unique_id=1561275038]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/Bluetooth/MarginContainer" unique_id=1230460088]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/Bluetooth/MarginContainer/VBoxContainer" unique_id=1350711657]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("7_6aadl")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/Bluetooth/MarginContainer/VBoxContainer" unique_id=691802888]
+layout_mode = 2
+text = "Bluetooth"
+horizontal_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="TransferMethod/CenterContainer/VBoxContainer" unique_id=197888648]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Back" type="PanelContainer" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer2" unique_id=1657131035]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_6s57n")
+
+[node name="Button" type="Button" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer2/Back" unique_id=1992053119]
+layout_mode = 2
+theme = ExtResource("1_78dkv")
+
+[node name="MarginContainer" type="MarginContainer" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer2/Back" unique_id=1805586449]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer2/Back/MarginContainer" unique_id=1923801134]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer2/Back/MarginContainer/HBoxContainer" unique_id=2086947428]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("4_201gt")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer2/Back/MarginContainer/HBoxContainer" unique_id=380520626]
+layout_mode = 2
+text = "Back"
+horizontal_alignment = 1
