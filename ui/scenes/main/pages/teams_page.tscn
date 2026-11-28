@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://cbgt656ikj3aa" path="res://ui/scenes/main/pages/teams_page.gd" id="1_r2575"]
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="2_e7xxj"]
 [ext_resource type="Texture2D" uid="uid://c4mixagfbwt68" path="res://ui/common/assets/icons/back.svg" id="3_81mfs"]
-[ext_resource type="Texture2D" uid="uid://bmoribi5mi5um" path="res://ui/common/assets/icons/team.svg" id="4_fqoxt"]
 [ext_resource type="Texture2D" uid="uid://c2fksvevik84m" path="res://ui/common/assets/icons/add.svg" id="4_j5sd5"]
 [ext_resource type="PackedScene" uid="uid://buo3mouf4jau7" path="res://ui/common/components/team_info_section.tscn" id="5_gk1p0"]
+[ext_resource type="PackedScene" uid="uid://djpaoaa002j15" path="res://ui/common/components/team_selector_card.tscn" id="5_j5sd5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16gl3"]
 bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)
@@ -44,15 +44,16 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_747pc"]
-
-[node name="Teams" type="MarginContainer" unique_id=1999860828]
+[node name="Teams" type="MarginContainer" unique_id=1999860828 node_paths=PackedStringArray("teams_list", "team_info_section")]
 custom_minimum_size = Vector2(1088, 497)
 theme_override_constants/margin_left = -16
 theme_override_constants/margin_top = -16
 theme_override_constants/margin_right = -16
 theme_override_constants/margin_bottom = -16
 script = ExtResource("1_r2575")
+teams_list = NodePath("HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer")
+team_selector_card_scene = ExtResource("5_j5sd5")
+team_info_section = NodePath("HBoxContainer/TeamInfoSection")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2114029259]
 layout_mode = 2
@@ -112,54 +113,10 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="TeamSelectorCard" type="PanelContainer" parent="HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1340215062]
-custom_minimum_size = Vector2(0, 40)
+[node name="TeamSelectorCard" parent="HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=87320314 instance=ExtResource("5_j5sd5")]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxEmpty_747pc")
 
-[node name="Button" type="Button" parent="HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/TeamSelectorCard" unique_id=940115884]
+[node name="TeamInfoSection" parent="HBoxContainer" unique_id=697255352 instance=ExtResource("5_gk1p0")]
 layout_mode = 2
-theme = ExtResource("2_e7xxj")
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/TeamSelectorCard" unique_id=1127412184]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
-
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/TeamSelectorCard/MarginContainer" unique_id=335076847]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="TeamIcon" type="TextureRect" parent="HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/TeamSelectorCard/MarginContainer/HBoxContainer" unique_id=413250537]
-custom_minimum_size = Vector2(40, 40)
-custom_maximum_size = Vector2(40, 40)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("4_fqoxt")
-expand_mode = 4
-stretch_mode = 4
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/TeamSelectorCard/MarginContainer/HBoxContainer" unique_id=1479701641]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_constants/separation = 0
-
-[node name="TeamName" type="Label" parent="HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/TeamSelectorCard/MarginContainer/HBoxContainer/VBoxContainer" unique_id=365806742]
-layout_mode = 2
-text = "Team Name"
-horizontal_alignment = 1
-
-[node name="TeamNumber" type="Label" parent="HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/TeamSelectorCard/MarginContainer/HBoxContainer/VBoxContainer" unique_id=318385015]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Team ####"
-
-[node name="TeamInfo" parent="HBoxContainer" unique_id=697255352 instance=ExtResource("5_gk1p0")]
-layout_mode = 2
+[connection signal="pressed" from="HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/HBoxContainer/Back" to="." method="_on_back_pressed"]
