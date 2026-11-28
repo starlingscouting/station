@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c8hid84je4rym"]
 
-[ext_resource type="Script" uid="uid://cfsfqrsty8amj" path="res://ui/scenes/launchpad/pages/launch_source_page.gd" id="1_wubji"]
-[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="2_vboh2"]
-[ext_resource type="Texture2D" uid="uid://dlb3i17sjr0rs" path="res://ui/common/assets/icons/create_file.svg" id="3_ty66i"]
+[ext_resource type="PackedScene" uid="uid://esg6qqtuv2h7" path="res://ui/scenes/main/pages/home_page.tscn" id="1_mwc4o"]
+[ext_resource type="Script" uid="uid://buwib271dn1qj" path="res://ui/scenes/main/main.gd" id="1_wubji"]
+[ext_resource type="PackedScene" uid="uid://by3ej2cbbfafl" path="res://ui/scenes/main/pages/teams_page.tscn" id="8_unm2u"]
 
 [sub_resource type="Gradient" id="Gradient_23d14"]
 offsets = PackedFloat32Array(0.33734939, 1)
@@ -40,15 +40,17 @@ bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_747pc"]
-
-[node name="Main" type="Control" unique_id=476894284]
+[node name="Main" type="Control" unique_id=476894284 node_paths=PackedStringArray("bg_particles", "page_home", "page_teams")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_wubji")
+bg_particles = NodePath("BGParticles")
+page_home = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Home")
+page_teams = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Teams")
 
 [node name="BG" type="ColorRect" parent="." unique_id=1469123541]
 layout_mode = 1
@@ -103,6 +105,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_cxjfg")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer" unique_id=912337654]
 layout_mode = 2
+theme_override_constants/separation = 0
 
 [node name="PanelBar" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1145581815]
 layout_mode = 2
@@ -129,80 +132,12 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="Main" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1039457040]
+[node name="Home" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=486822163 instance=ExtResource("1_mwc4o")]
 layout_mode = 2
-script = ExtResource("1_wubji")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Main" unique_id=1224448815]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Main/VBoxContainer" unique_id=136729603]
+[node name="Teams" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1999860828 instance=ExtResource("8_unm2u")]
+visible = false
 layout_mode = 2
-text = "Select a launch source."
-horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Main/VBoxContainer" unique_id=1917574974]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "A launch file is a file that contains event and match data, created before an event so the Station can operate without an internet connection.
-If you select \"Start using internet\", an internet connection will only be required up until the launch data is downloaded.
-A dataset is a file that contains previous Station data, used on multi-day events or if the Station shuts down."
-horizontal_alignment = 1
-
-[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Main" unique_id=209783467]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_vertical = 3
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Main/CenterContainer" unique_id=1328395464]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="CreateLaunchFile" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Main/CenterContainer/HBoxContainer" unique_id=552024562]
-custom_minimum_size = Vector2(200, 300)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_747pc")
-
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Main/CenterContainer/HBoxContainer/CreateLaunchFile" unique_id=1896459587]
-layout_mode = 2
-theme = ExtResource("2_vboh2")
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Main/CenterContainer/HBoxContainer/CreateLaunchFile" unique_id=1429197468]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Main/CenterContainer/HBoxContainer/CreateLaunchFile/MarginContainer" unique_id=772749118]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Main/CenterContainer/HBoxContainer/CreateLaunchFile/MarginContainer/VBoxContainer" unique_id=1333011761]
-custom_minimum_size = Vector2(128, 128)
-custom_maximum_size = Vector2(128, 128)
-layout_mode = 2
-size_flags_horizontal = 4
-mouse_filter = 2
-texture = ExtResource("3_ty66i")
-expand_mode = 4
-stretch_mode = 4
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Main/CenterContainer/HBoxContainer/CreateLaunchFile/MarginContainer/VBoxContainer" unique_id=2139819920]
-layout_mode = 2
-text = "Create launch file"
-horizontal_alignment = 1
-
-[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Main/CenterContainer/HBoxContainer/CreateLaunchFile/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Main" method="_on_create_launch_file_pressed"]
+[connection signal="going_to_teams" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Home" to="." method="_on_home_going_to_teams"]
+[connection signal="going_back" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Teams" to="." method="_on_teams_going_back"]
