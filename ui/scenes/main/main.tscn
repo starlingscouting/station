@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://esg6qqtuv2h7" path="res://ui/scenes/main/pages/home_page.tscn" id="1_mwc4o"]
 [ext_resource type="Script" uid="uid://buwib271dn1qj" path="res://ui/scenes/main/main.gd" id="1_wubji"]
+[ext_resource type="PackedScene" uid="uid://baocn7kaeesi7" path="res://ui/scenes/main/pages/settings_page.tscn" id="4_vboh2"]
 [ext_resource type="PackedScene" uid="uid://by3ej2cbbfafl" path="res://ui/scenes/main/pages/teams_page.tscn" id="8_unm2u"]
 
 [sub_resource type="Gradient" id="Gradient_23d14"]
@@ -137,6 +138,10 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 
 [node name="Teams" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1999860828 instance=ExtResource("8_unm2u")]
+visible = false
+layout_mode = 2
+
+[node name="Settings" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1564478383 instance=ExtResource("4_vboh2")]
 visible = false
 layout_mode = 2
 
