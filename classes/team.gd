@@ -2,8 +2,8 @@ class_name StarlingTeam
 extends RefCounted
 
 var team_number: int = 0
-var team_name: String
-var location: String
+var team_name: String = ""
+var location: String = ""
 var avatar_image: Image
 var notes: Array[StarlingTeamNote] = []
 
