@@ -1,0 +1,33 @@
+class_name StarlingUIMainHomePage
+extends Control
+
+signal going_to_teams()
+signal going_to_matches()
+signal going_to_leaderboard()
+signal going_to_sync()
+signal going_to_settings()
+
+
+func _on_teams_pressed() -> void:
+	going_to_teams.emit()
+
+
+func _on_matches_pressed() -> void:
+	going_to_matches.emit()
+
+
+func _on_leaderboard_pressed() -> void:
+	going_to_leaderboard.emit()
+
+
+func _on_sync_pressed() -> void:
+	going_to_sync.emit()
+
+
+func _on_settings_pressed() -> void:
+	going_to_settings.emit()
+
+
+func _on_quit_pressed() -> void:
+	# TODO: save dataset to temporary file
+	get_tree().quit()
