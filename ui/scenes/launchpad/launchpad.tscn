@@ -46,91 +46,7 @@ corner_radius_top_right = 8
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_646m6"]
 
-[sub_resource type="Animation" id="Animation_646m6"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MarginContainer/VBoxContainer/PanelContainer:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("MarginContainer/VBoxContainer/PanelContainer:offset_transform_enabled")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("MarginContainer/VBoxContainer/PanelContainer:offset_transform_position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_vd7k8"]
-resource_name = "appear_window"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MarginContainer/VBoxContainer/PanelContainer:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.75),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.044444446), Color(1, 1, 1, 0.08888889), Color(1, 1, 1, 0.13333334), Color(1, 1, 1, 0.17777778), Color(1, 1, 1, 0.22222222), Color(1, 1, 1, 0.26666668), Color(1, 1, 1, 0.31111112), Color(1, 1, 1, 0.35555556), Color(1, 1, 1, 0.4), Color(1, 1, 1, 0.44444445), Color(1, 1, 1, 0.4888889), Color(1, 1, 1, 0.53333336), Color(1, 1, 1, 0.5777778), Color(1, 1, 1, 0.62222224), Color(1, 1, 1, 0.6666667), Color(1, 1, 1, 0.7111111), Color(1, 1, 1, 0.75555557), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.84444445), Color(1, 1, 1, 0.8888889), Color(1, 1, 1, 0.93333334), Color(1, 1, 1, 0.9777778), Color(1, 1, 1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("MarginContainer/VBoxContainer/PanelContainer:offset_transform_enabled")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
-"update": 1,
-"values": []
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("MarginContainer/VBoxContainer/PanelContainer:offset_transform_position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0.25, 0.28333333, 0.31666666, 0.35, 0.38333333, 0.41666666, 0.45, 0.48333332, 0.51666665, 0.55, 0.5833333, 0.6166667, 0.65, 0.68333334, 0.71666664, 0.75, 0.78333336, 0.81666666, 0.85, 0.8833333, 0.9166667, 0.95, 0.98333335, 1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(0, 582), Vector2(0, 581.7956), Vector2(0, 580.365), Vector2(0, 576.48175), Vector2(0, 568.9198), Vector2(0, 556.4527), Vector2(0, 537.8542), Vector2(0, 511.89813), Vector2(0, 477.35815), Vector2(0, 433.008), Vector2(0, 377.6214), Vector2(0, 309.97208), Vector2(0, 236.59375), Vector2(0, 175.22903), Vector2(0, 125.51398), Vector2(0, 86.2222), Vector2(0, 56.12744), Vector2(0, 34.00348), Vector2(0, 18.624023), Vector2(0, 8.762756), Vector2(0, 3.1934204), Vector2(0, 0.6897583), Vector2(0, 0.025512695), Vector2(0, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_jkp1p"]
-_data = {
-&"RESET": SubResource("Animation_646m6"),
-&"appear_window": SubResource("Animation_vd7k8")
-}
-
-[node name="Launchpad" type="Control" unique_id=18559874 node_paths=PackedStringArray("animator")]
+[node name="Launchpad" type="Control" unique_id=18559874]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -138,7 +54,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_646m6")
-animator = NodePath("AnimationPlayer")
 
 [node name="BG" type="ColorRect" parent="." unique_id=1323357050]
 layout_mode = 1
@@ -186,10 +101,8 @@ theme_override_font_sizes/font_size = 24
 text = "Starling Station"
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1071749058]
-modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_vertical = 3
-offset_transform_enabled = true
 theme_override_styles/panel = SubResource("StyleBoxFlat_23d14")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer" unique_id=1380875762]
@@ -455,9 +368,6 @@ ok_button_text = "Yes"
 dialog_text = "Starting from nothing means you will have to manually create every match and every team.
 Are you sure you want to start from nothing?"
 cancel_button_text = "No"
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=149518847]
-libraries/ = SubResource("AnimationLibrary_jkp1p")
 
 [connection signal="launch_source_selected" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" to="." method="_on_launch_source_selected"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/CreateLaunchFile/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_create_launch_file_pressed"]
