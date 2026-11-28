@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://baocn7kaeesi7"]
+
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="1_gbks6"]
+[ext_resource type="Texture2D" uid="uid://c4mixagfbwt68" path="res://ui/common/assets/icons/back.svg" id="2_mjpml"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2073x"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iugr7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o86dc"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_87xj1"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Settings" type="MarginContainer" unique_id=1564478383]
+custom_minimum_size = Vector2(1088, 497)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = -16
+theme_override_constants/margin_top = -16
+theme_override_constants/margin_right = -16
+theme_override_constants/margin_bottom = -16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1776407614]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="SettingsPanel" type="PanelContainer" parent="HBoxContainer" unique_id=1482688609]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_2073x")
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/SettingsPanel" unique_id=159798888]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/SettingsPanel/MarginContainer" unique_id=1011616215]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/SettingsPanel/MarginContainer/VBoxContainer" unique_id=558914544]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="HBoxContainer/SettingsPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2112118701]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_gbks6")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_iugr7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_o86dc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_87xj1")
+text = "Back"
+icon = ExtResource("2_mjpml")
+alignment = 0
+expand_icon = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/SettingsPanel/MarginContainer/VBoxContainer" unique_id=479553295]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/SettingsPanel/MarginContainer/VBoxContainer/ScrollContainer" unique_id=996378901]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=1950244639]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
