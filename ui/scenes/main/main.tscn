@@ -41,6 +41,7 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 
 [node name="Main" type="Control" unique_id=476894284 node_paths=PackedStringArray("bg_particles", "page_home", "page_teams")]
+custom_minimum_size = Vector2(1152, 648)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
