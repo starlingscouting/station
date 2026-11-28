@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b0onb6u3gjlvs" path="res://ui/common/components/team_info_section.gd" id="1_d6jn3"]
 [ext_resource type="Texture2D" uid="uid://bmoribi5mi5um" path="res://ui/common/assets/icons/team.svg" id="2_nqwti"]
+[ext_resource type="Texture2D" uid="uid://ctdi17yi1px36" path="res://ui/common/assets/icons/hashtag.svg" id="3_nqwti"]
 [ext_resource type="Texture2D" uid="uid://u1qnwt8r44d3" path="res://ui/common/assets/icons/home_location.svg" id="3_qw6he"]
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="4_bicdv"]
 [ext_resource type="Texture2D" uid="uid://co8rr2b35unyd" path="res://ui/common/assets/icons/edit.svg" id="5_oythf"]
@@ -94,14 +95,24 @@ alignment = 1
 [node name="TeamName" type="Label" parent="VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer" unique_id=220431606]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "Team #### - Team Name"
+text = "Team Name"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer" unique_id=2123698973]
 custom_minimum_size = Vector2(24, 0)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1824916373]
+[node name="TeamNumberIcon" type="TextureRect" parent="VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2055277618]
+custom_minimum_size = Vector2(24, 24)
+custom_maximum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_nqwti")
+
+[node name="TeamNumber" type="Label" parent="VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=86597996]
+layout_mode = 2
+text = "####"
+
+[node name="TeamLocationIcon" type="TextureRect" parent="VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1824916373]
 custom_minimum_size = Vector2(24, 24)
 custom_maximum_size = Vector2(24, 24)
 layout_mode = 2
