@@ -27,3 +27,12 @@ static func from_dict(data: Dictionary) -> StarlingMatch:
 		match_obj.blue_alliance = await StarlingMatchAlliance.from_dict(alliance_data)
 	
 	return match_obj
+
+
+func contains_team(team: StarlingTeam) -> bool:
+	if (
+		red_alliance.teams.has(team) or
+		blue_alliance.teams.has(team)
+	):
+		return true
+	return false
