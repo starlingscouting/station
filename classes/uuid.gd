@@ -2,6 +2,7 @@ class_name StarlingUUID
 extends RefCounted
 
 
+## Generates a UUID (v4).
 static func v4() -> String:
 	var crypto: Crypto = Crypto.new()
 	var bytes: PackedByteArray = crypto.generate_random_bytes(16)

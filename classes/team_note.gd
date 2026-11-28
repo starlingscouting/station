@@ -1,9 +1,9 @@
 class_name StarlingTeamNote
 extends StarlingNote
 
-var team_key: String
+var team: StarlingTeam
 
 
-func _init(scouter: StarlingScouter, new_team_key: String) -> void:
+func _init(scouter: StarlingScouter, ref_team: StarlingTeam) -> void:
 	super._init(scouter)
-	team_key = new_team_key
+	team = ref_team

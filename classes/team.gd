@@ -1,0 +1,73 @@
+class_name StarlingTeam
+extends RefCounted
+
+var team_number: int = 0
+var team_name: String
+var location: String
+var avatar_image: Image
+var notes: Array[StarlingTeamNote] = []
+
+
+static func from_dict(simple_data: Dictionary) -> StarlingTeam:
+	var team: StarlingTeam = StarlingTeam.new()
+	
+	team.team_number = simple_data.get("team_number", 0)
+	team.team_name = simple_data.get("nickname", "")
+	var city = simple_data.get("city", "")
+	var state_prov = simple_data.get("state_prov", "")
+	var country = simple_data.get("country", "")
+	var location_parts: Array[String] = [city, state_prov, country]
+	var valid_location_parts: Array[String] = location_parts.filter(
+		func (p: String) -> bool:
+			return not p.strip_edges().is_empty()
+	)
+	team.location = ", ".join(valid_location_parts)
+	
+	return team
+
+
+func fetch_avatar(communicator: HTTPRequest) -> Image:
+	var year: int = Time.get_datetime_dict_from_system().year
+	var url: String = TheBlueAllianceAPI.BASE_URL + "/team/" + _get_team_key(team_number) + "/media/" + str(year)
+	var media_array: Array = await TheBlueAllianceAPI.fetch_array(communicator, url)
+	
+	for media: Dictionary in media_array:
+		if media.get("type") == "avatar":
+			var details: Dictionary = media.get("details", {})
+			var base64_image: String = details.get("base64Image")
+			if base64_image.is_empty():
+				push_error("Error: avatar information for team ", _get_team_key(team_number), " is empty.")
+				return Image.new()
+			
+			var buffer: PackedByteArray = Marshalls.base64_to_raw(base64_image)
+			
+			var img: Image = Image.new()
+			var error: Error = img.load_png_from_buffer(buffer)
+			
+			if error != OK:
+				push_error("Error: could not load png data. Error: ", error)
+				return Image.new()
+			
+			return img
+			
+	
+	return Image.new()
+
+
+static func fetch_team(communicator: HTTPRequest, number: int, cache_mode: StarlingEnums.CacheMode = StarlingEnums.CacheMode.INCLUSIVE) -> StarlingTeam:
+	if cache_mode != StarlingEnums.CacheMode.DISABLED:
+		if StarlingSessionStorage.teams.has(number):
+			return StarlingSessionStorage.teams.get(number)
+		elif cache_mode == StarlingEnums.CacheMode.EXCLUSIVE:
+			return
+	var url: String = TheBlueAllianceAPI.BASE_URL + "/team/" + _get_team_key(number)
+	var data: Dictionary = await TheBlueAllianceAPI.fetch_tba_dictionary(communicator, url)
+	if data is Dictionary and not data.is_empty():
+		return StarlingTeam.from_dict(data)
+	
+	print("Failed to fetch team" + _get_team_key(number))
+	return StarlingTeam.new()
+
+
+static func _get_team_key(number: int) -> String:
+	return "frc" + str(number)
