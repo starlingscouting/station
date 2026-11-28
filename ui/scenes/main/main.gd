@@ -33,7 +33,7 @@ func _hide_all_pages() -> void:
 
 
 func _switch_to_page(page: Page) -> void:
-	_hide_all_pages()	
+	_hide_all_pages()
 	pages.get(page).visible = true
 
 
