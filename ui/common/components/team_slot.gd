@@ -4,14 +4,14 @@ extends PanelContainer
 @export var team_number_label: Label
 
 
-func set_team(team: Variant, alliance: int, index: int = 0, end_index: int = 5) -> void: # TODO: make team class, make alliance color enum
+func set_team(team: StarlingTeam, alliance: StarlingEnums.AllianceColor, index: int = 0, end_index: int = 5) -> void:
 	var base_style: StyleBoxFlat = get_theme_stylebox("panel")
 	var current_style: StyleBoxFlat = base_style.duplicate()
 	
-	team_number_label.text = "####" # TODO: set number from team class
-	if alliance == 1:
+	team_number_label.text = str(team.team_number)
+	if alliance == StarlingEnums.AllianceColor.RED:
 		current_style.bg_color = Color("#a00000")
-	elif alliance == 2:
+	elif alliance == StarlingEnums.AllianceColor.BLUE:
 		current_style.bg_color = Color("#0069ff")
 	
 	if index == 0:
