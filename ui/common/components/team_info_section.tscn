@@ -56,7 +56,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="TeamInfoSection" type="MarginContainer" unique_id=697255352 node_paths=PackedStringArray("team_icon_texturerect", "team_name_label", "team_location_label", "team_match_board", "team_notes_board")]
+[node name="TeamInfoSection" type="MarginContainer" unique_id=697255352 node_paths=PackedStringArray("team_icon_texturerect", "team_name_label", "team_number_label", "team_location_label", "team_match_board", "team_notes_board")]
 custom_minimum_size = Vector2(820, 529)
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 16
@@ -66,9 +66,10 @@ theme_override_constants/margin_bottom = 16
 script = ExtResource("1_d6jn3")
 team_icon_texturerect = NodePath("VBoxContainer/TeamInfoCard/HBoxContainer/TeamIcon")
 team_name_label = NodePath("VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer/TeamName")
+team_number_label = NodePath("VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer/HBoxContainer/TeamNumber")
 team_location_label = NodePath("VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer/HBoxContainer/TeamLocation")
-team_match_board = NodePath("")
-team_notes_board = NodePath("")
+team_match_board = NodePath("VBoxContainer/HBoxContainer/TeamMatchBoard")
+team_notes_board = NodePath("VBoxContainer/HBoxContainer/VBoxContainer/TeamNotesBoard")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=197212748]
 layout_mode = 2
