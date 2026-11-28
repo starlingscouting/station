@@ -22,3 +22,9 @@ func set_team(team: StarlingTeam, alliance: StarlingEnums.AllianceColor, index: 
 		current_style.set_corner_radius(CORNER_BOTTOM_RIGHT, 8)
 	
 	add_theme_stylebox_override("panel", current_style)
+
+
+func set_highlighted(enabled: bool) -> void:
+	var bold_font_variation: FontVariation = FontVariation.new()
+	bold_font_variation.variation_embolden = 0.5 if enabled else 0.0
+	team_number_label.add_theme_font_override("font", bold_font_variation)
