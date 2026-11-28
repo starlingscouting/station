@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bmoribi5mi5um" path="res://ui/common/assets/icons/team.svg" id="2_ptakd"]
 [ext_resource type="Texture2D" uid="uid://gh3l03l5bcys" path="res://ui/common/assets/icons/match.svg" id="3_ak2tn"]
 [ext_resource type="Texture2D" uid="uid://cm1g2kc7hjxiu" path="res://ui/common/assets/icons/leaderboard.svg" id="4_ol5be"]
-[ext_resource type="Texture2D" uid="uid://pgturvbtue1j" path="res://ui/common/assets/icons/sync.svg" id="5_uu5lf"]
+[ext_resource type="Texture2D" uid="uid://dhyrycmxnnhf4" path="res://ui/common/assets/icons/transfer.svg" id="6_ptakd"]
 [ext_resource type="Texture2D" uid="uid://cfv7vn50d1oov" path="res://ui/common/assets/icons/settings.svg" id="6_vb82v"]
 [ext_resource type="Texture2D" uid="uid://bocj24l4prrcq" path="res://ui/common/assets/icons/close.svg" id="7_mcwo7"]
 
@@ -170,17 +170,17 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Sync" type="PanelContainer" parent="CenterContainer/VBoxContainer/HBoxContainer2" unique_id=1193479745]
+[node name="Transfer" type="PanelContainer" parent="CenterContainer/VBoxContainer/HBoxContainer2" unique_id=1193479745]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_747pc")
 
-[node name="Button" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer2/Sync" unique_id=970417372]
+[node name="Button" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer2/Transfer" unique_id=970417372]
 layout_mode = 2
 theme = ExtResource("1_hjwoy")
 
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/VBoxContainer/HBoxContainer2/Sync" unique_id=365085579]
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/VBoxContainer/HBoxContainer2/Transfer" unique_id=365085579]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 16
@@ -188,25 +188,25 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer/HBoxContainer2/Sync/MarginContainer" unique_id=1614716814]
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer/HBoxContainer2/Transfer/MarginContainer" unique_id=1614716814]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="CenterContainer/VBoxContainer/HBoxContainer2/Sync/MarginContainer/HBoxContainer" unique_id=917644382]
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/VBoxContainer/HBoxContainer2/Transfer/MarginContainer/HBoxContainer" unique_id=917644382]
 custom_minimum_size = Vector2(40, 40)
 custom_maximum_size = Vector2(40, 40)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
-texture = ExtResource("5_uu5lf")
+texture = ExtResource("6_ptakd")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/HBoxContainer2/Sync/MarginContainer/HBoxContainer" unique_id=182888561]
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/HBoxContainer2/Transfer/MarginContainer/HBoxContainer" unique_id=182888561]
 layout_mode = 2
-text = "Sync"
+text = "Transfer"
 horizontal_alignment = 1
 
 [node name="Settings" type="PanelContainer" parent="CenterContainer/VBoxContainer/HBoxContainer2" unique_id=824673731]
@@ -290,6 +290,6 @@ horizontal_alignment = 1
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/Teams/Button" to="." method="_on_teams_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/Matches/Button" to="." method="_on_matches_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/Leaderboard/Button" to="." method="_on_leaderboard_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer2/Sync/Button" to="." method="_on_sync_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer2/Transfer/Button" to="." method="_on_transfer_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer2/Settings/Button" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer2/Quit/Button" to="." method="_on_quit_pressed"]
