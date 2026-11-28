@@ -19,7 +19,7 @@ func populate_teams_list() -> void:
 	for team: StarlingTeam in StarlingSessionStorage.teams.values():
 		var team_selector_card_instance: StarlingUITeamSelectorCard = team_selector_card_scene.instantiate()
 		team_selector_card_instance.set_data(team)
-		team_selector_card_instance.pressed.emit(_on_team_selected.bind(team))
+		team_selector_card_instance.pressed.connect(_on_team_selected.bind(team))
 		teams_list.add_child(team_selector_card_instance)
 
 
