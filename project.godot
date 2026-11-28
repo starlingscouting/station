@@ -18,11 +18,12 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+StarlingGlobalReady="*uid://n3a0klbltpra"
+StarlingConstants="*uid://p47bpxyescbr"
+StarlingEnums="*uid://q6htgq6glie2"
 TheBlueAllianceAPI="*uid://7gjarglq4p6b"
 StarlingSessionConfig="*uid://drrcfa6lbaqe2"
 StarlingSessionStorage="*uid://b2kipstm87f2j"
-StarlingEnums="*uid://q6htgq6glie2"
-StarlingConstants="*uid://p47bpxyescbr"
 
 [display]
 
