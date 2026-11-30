@@ -10,6 +10,7 @@ signal going_back()
 
 func _ready() -> void:
 	team_info_section.visible = false
+	populate_teams_list()
 
 
 func populate_teams_list() -> void:
