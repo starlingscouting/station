@@ -1,5 +1,5 @@
 class_name StarlingScoutingDataRebuilt
-extends RefCounted
+extends StarlingScoutingData
 
 const VERSION: int = 1
 
