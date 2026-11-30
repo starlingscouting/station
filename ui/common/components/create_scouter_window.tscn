@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bob2geet4b0a3"]
+
+[ext_resource type="Script" uid="uid://nip7bkc4h1m1" path="res://ui/common/components/create_scouter_window.gd" id="1_ndmlc"]
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="2_ftnlc"]
+
+[node name="CreateScouterWindow" type="Window" unique_id=759358866 node_paths=PackedStringArray("scouter_name_edit")]
+oversampling_override = 1.0
+title = "Create team - Starling Station"
+initial_position = 1
+size = Vector2i(800, 450)
+force_native = true
+script = ExtResource("1_ndmlc")
+scouter_name_edit = NodePath("MarginContainer/VBoxContainer/ScouterNameEdit")
+
+[node name="BG" type="ColorRect" parent="." unique_id=576157728]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=215377565]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1409789136]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1265717236]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Create scouter"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1133198696]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ScouterNameEdit" type="LineEdit" parent="MarginContainer/VBoxContainer" unique_id=644078179]
+layout_mode = 2
+theme = ExtResource("2_ftnlc")
+placeholder_text = "Scouter name"
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1873905502]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme = ExtResource("2_ftnlc")
+text = "Create"
+
+[connection signal="close_requested" from="." to="." method="hide"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Button" to="." method="create_scouter"]
