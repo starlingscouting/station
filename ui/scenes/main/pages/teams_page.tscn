@@ -4,9 +4,9 @@
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="2_e7xxj"]
 [ext_resource type="Texture2D" uid="uid://c4mixagfbwt68" path="res://ui/common/assets/icons/back.svg" id="3_81mfs"]
 [ext_resource type="Texture2D" uid="uid://c2fksvevik84m" path="res://ui/common/assets/icons/add.svg" id="4_j5sd5"]
-[ext_resource type="PackedScene" uid="uid://buo3mouf4jau7" path="res://ui/common/components/team_info_section.tscn" id="5_gk1p0"]
-[ext_resource type="PackedScene" uid="uid://djpaoaa002j15" path="res://ui/common/components/team_selector_card.tscn" id="5_j5sd5"]
-[ext_resource type="PackedScene" uid="uid://dg0qpvlfby7ev" path="res://ui/common/components/create_team_window.tscn" id="7_uugtr"]
+[ext_resource type="PackedScene" uid="uid://buo3mouf4jau7" path="res://ui/common/components/team_info_section/team_info_section.tscn" id="5_gk1p0"]
+[ext_resource type="PackedScene" uid="uid://djpaoaa002j15" path="res://ui/common/components/team_selector_card/team_selector_card.tscn" id="5_j5sd5"]
+[ext_resource type="PackedScene" uid="uid://dg0qpvlfby7ev" path="res://ui/common/components/create_team_window/create_team_window.tscn" id="7_uugtr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16gl3"]
 bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)

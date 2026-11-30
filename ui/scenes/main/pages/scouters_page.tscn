@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bi6imqqkghadf" path="res://ui/scenes/main/pages/scouters_page.gd" id="1_fjhom"]
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="3_wq13p"]
-[ext_resource type="PackedScene" uid="uid://da5pquorgim5r" path="res://ui/common/components/scouter_selector_card.tscn" id="4_6aqt4"]
+[ext_resource type="PackedScene" uid="uid://da5pquorgim5r" path="res://ui/common/components/scouter_selector_card/scouter_selector_card.tscn" id="4_6aqt4"]
 [ext_resource type="Texture2D" uid="uid://c4mixagfbwt68" path="res://ui/common/assets/icons/back.svg" id="4_hxit4"]
 [ext_resource type="Texture2D" uid="uid://c2fksvevik84m" path="res://ui/common/assets/icons/add.svg" id="5_aa88t"]
-[ext_resource type="PackedScene" uid="uid://bob2geet4b0a3" path="res://ui/common/components/create_scouter_window.tscn" id="6_lpcfm"]
+[ext_resource type="PackedScene" uid="uid://bob2geet4b0a3" path="res://ui/common/components/create_scouter_window/create_scouter_window.tscn" id="6_lpcfm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uugtr"]
 content_margin_left = 4.0

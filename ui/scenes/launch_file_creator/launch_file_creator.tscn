@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://lp4bsdawjuj2" path="res://ui/scenes/launch_file_creator/launch_file_creator.gd" id="1_s0t57"]
 [ext_resource type="Script" uid="uid://bu0shnskca7gq" path="res://ui/scenes/launch_file_creator/pages/data_source_page.gd" id="2_g58y6"]
 [ext_resource type="Texture2D" uid="uid://pss4f8ns6xpx" path="res://ui/common/assets/icons/load_file.svg" id="3_s0t57"]
-[ext_resource type="PackedScene" uid="uid://bxuo1a13uur10" path="res://ui/common/components/loading_spinner.tscn" id="4_5bar0"]
+[ext_resource type="PackedScene" uid="uid://bxuo1a13uur10" path="res://ui/common/components/loading_spinner/loading_spinner.tscn" id="4_5bar0"]
 [ext_resource type="Script" uid="uid://dsov4yn4eqmhx" path="res://ui/scenes/launch_file_creator/pages/loading_progress_page.gd" id="4_fndgy"]
 [ext_resource type="Texture2D" uid="uid://c318uor3287yh" path="res://ui/common/assets/icons/internet.svg" id="4_g58y6"]
 [ext_resource type="Script" uid="uid://bpu4ohl0efolw" path="res://ui/scenes/launch_file_creator/pages/loading_indeterminate.gd" id="6_mt00w"]
