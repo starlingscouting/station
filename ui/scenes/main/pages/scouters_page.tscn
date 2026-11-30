@@ -107,5 +107,6 @@ layout_mode = 2
 [node name="CreateScouterWindow" parent="." unique_id=759358866 instance=ExtResource("6_lpcfm")]
 force_native = false
 
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Create" to="CreateScouterWindow" method="popup_centered"]
 [connection signal="scouter_created" from="CreateScouterWindow" to="." method="_on_create_scouter_window_scouter_created"]
