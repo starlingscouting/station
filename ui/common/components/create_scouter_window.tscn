@@ -8,6 +8,7 @@ oversampling_override = 1.0
 title = "Create team - Starling Station"
 initial_position = 1
 size = Vector2i(800, 450)
+visible = false
 force_native = true
 script = ExtResource("1_ndmlc")
 scouter_name_edit = NodePath("MarginContainer/VBoxContainer/ScouterNameEdit")
