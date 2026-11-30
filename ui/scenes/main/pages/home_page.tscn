@@ -323,6 +323,7 @@ All data will be saved."
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/Teams/Button" to="." method="_on_teams_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/Matches/Button" to="." method="_on_matches_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/Leaderboard/Button" to="." method="_on_leaderboard_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer2/Scouters/Button" to="." method="_on_scouters_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer2/Transfer/Button" to="." method="_on_transfer_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer2/Settings/Button" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Quit/Button" to="Quit/QuitDialog" method="popup_centered"]

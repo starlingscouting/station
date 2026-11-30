@@ -6,7 +6,8 @@ enum Page {
 	TEAMS,
 	MATCHES,
 	LEADERBOARD,
-	SYNC,
+	SCOUTERS,
+	TRANSFER,
 	SETTINGS,
 }
 
@@ -15,11 +16,13 @@ enum Page {
 @export_group("Pages", "page")
 @export var page_home: StarlingUIMainHomePage
 @export var page_teams: StarlingUIMainTeamsPage
+@export var page_scouters: StarlingUIMainScoutersPage
 
 
 @onready var pages: Dictionary[Page, Control] = {
 	Page.HOME: page_home,
 	Page.TEAMS: page_teams,
+	Page.SCOUTERS: page_scouters,
 }
 
 
@@ -41,5 +44,13 @@ func _on_home_going_to_teams() -> void:
 	_switch_to_page(Page.TEAMS)
 
 
+func _on_home_going_to_scouters() -> void:
+	_switch_to_page(Page.SCOUTERS)
+
+
 func _on_teams_going_back() -> void:
+	_switch_to_page(Page.HOME)
+
+
+func _on_scouters_going_back() -> void:
 	_switch_to_page(Page.HOME)
