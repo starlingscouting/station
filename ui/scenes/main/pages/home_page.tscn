@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bmoribi5mi5um" path="res://ui/common/assets/icons/team.svg" id="2_ptakd"]
 [ext_resource type="Texture2D" uid="uid://gh3l03l5bcys" path="res://ui/common/assets/icons/match.svg" id="3_ak2tn"]
 [ext_resource type="Texture2D" uid="uid://cm1g2kc7hjxiu" path="res://ui/common/assets/icons/leaderboard.svg" id="4_ol5be"]
+[ext_resource type="Texture2D" uid="uid://ck0m5kd867ssj" path="res://ui/common/assets/icons/person.svg" id="6_ak2tn"]
 [ext_resource type="Texture2D" uid="uid://dhyrycmxnnhf4" path="res://ui/common/assets/icons/transfer.svg" id="6_ptakd"]
 [ext_resource type="Texture2D" uid="uid://cfv7vn50d1oov" path="res://ui/common/assets/icons/settings.svg" id="6_vb82v"]
 [ext_resource type="Texture2D" uid="uid://bocj24l4prrcq" path="res://ui/common/assets/icons/close.svg" id="7_mcwo7"]
@@ -170,6 +171,45 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_constants/separation = 16
 
+[node name="Scouters" type="PanelContainer" parent="CenterContainer/VBoxContainer/HBoxContainer2" unique_id=889032252]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_747pc")
+
+[node name="Button" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer2/Scouters" unique_id=1412507030]
+layout_mode = 2
+theme = ExtResource("1_hjwoy")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/VBoxContainer/HBoxContainer2/Scouters" unique_id=380846848]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer/HBoxContainer2/Scouters/MarginContainer" unique_id=916176727]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/VBoxContainer/HBoxContainer2/Scouters/MarginContainer/HBoxContainer" unique_id=671851277]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("6_ak2tn")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/HBoxContainer2/Scouters/MarginContainer/HBoxContainer" unique_id=818706095]
+layout_mode = 2
+text = "Scouters"
+horizontal_alignment = 1
+
 [node name="Transfer" type="PanelContainer" parent="CenterContainer/VBoxContainer/HBoxContainer2" unique_id=1193479745]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
@@ -248,48 +288,42 @@ layout_mode = 2
 text = "Settings"
 horizontal_alignment = 1
 
-[node name="Quit" type="PanelContainer" parent="CenterContainer/VBoxContainer/HBoxContainer2" unique_id=2007685920]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
+[node name="Quit" type="PanelContainer" parent="." unique_id=2007685920]
+custom_minimum_size = Vector2(24, 24)
+custom_maximum_size = Vector2(24, 24)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -72.0
+offset_top = -72.0
+grow_horizontal = 0
+grow_vertical = 0
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_747pc")
 
-[node name="Button" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer2/Quit" unique_id=205090368]
+[node name="Button" type="Button" parent="Quit" unique_id=205090368]
 layout_mode = 2
 theme = ExtResource("1_hjwoy")
+icon = ExtResource("7_mcwo7")
+expand_icon = true
 
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/VBoxContainer/HBoxContainer2/Quit" unique_id=498542737]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer/HBoxContainer2/Quit/MarginContainer" unique_id=921913174]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="TextureRect" type="TextureRect" parent="CenterContainer/VBoxContainer/HBoxContainer2/Quit/MarginContainer/HBoxContainer" unique_id=1798108036]
-custom_minimum_size = Vector2(40, 40)
-custom_maximum_size = Vector2(40, 40)
-layout_mode = 2
-size_flags_horizontal = 4
-mouse_filter = 2
-texture = ExtResource("7_mcwo7")
-expand_mode = 4
-stretch_mode = 4
-
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/HBoxContainer2/Quit/MarginContainer/HBoxContainer" unique_id=1487116420]
-layout_mode = 2
-text = "Quit"
-horizontal_alignment = 1
+[node name="QuitDialog" type="ConfirmationDialog" parent="Quit" unique_id=1650985555]
+oversampling_override = 1.0
+title = "Starling Station"
+position = Vector2i(0, 36)
+size = Vector2i(252, 106)
+force_native = true
+ok_button_text = "Quit"
+dialog_text = "Are you sure you want to quit?
+All data will be saved."
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/Teams/Button" to="." method="_on_teams_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/Matches/Button" to="." method="_on_matches_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/Leaderboard/Button" to="." method="_on_leaderboard_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer2/Transfer/Button" to="." method="_on_transfer_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer2/Settings/Button" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer2/Quit/Button" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Quit/Button" to="Quit/QuitDialog" method="popup_centered"]
+[connection signal="confirmed" from="Quit/QuitDialog" to="." method="_on_quit_dialog_confirmed"]

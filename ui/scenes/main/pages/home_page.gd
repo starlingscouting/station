@@ -28,6 +28,6 @@ func _on_settings_pressed() -> void:
 	going_to_settings.emit()
 
 
-func _on_quit_pressed() -> void:
+func _on_quit_dialog_confirmed() -> void:
 	# TODO: save dataset to temporary file
 	get_tree().quit()
