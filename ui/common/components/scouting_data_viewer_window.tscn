@@ -1,0 +1,331 @@
+[gd_scene format=3 uid="uid://dsojt2salvfrd"]
+
+[node name="ScoutingDataViewerWindow" type="Window" unique_id=1189127114]
+oversampling_override = 1.0
+title = "Scouting data viewer"
+position = Vector2i(0, 36)
+size = Vector2i(1000, 600)
+force_native = true
+
+[node name="BG" type="ColorRect" parent="." unique_id=624084511]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.22670749, 0.22670749, 0.22670746, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1156424552]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer" unique_id=694728473]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer" unique_id=1601439584]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Overall" type="VBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=1184459122]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SectionLabel" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Overall" unique_id=1493241359]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Overall/SectionLabel" unique_id=1795852370]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Overall"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer/Overall/SectionLabel" unique_id=828041869]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DriverStation" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Overall" unique_id=1132275367]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Overall/DriverStation" unique_id=990564668]
+layout_mode = 2
+text = "Driver station"
+
+[node name="Value" type="OptionButton" parent="MarginContainer/ScrollContainer/VBoxContainer/Overall/DriverStation" unique_id=989750859]
+layout_mode = 2
+size_flags_horizontal = 10
+selected = 0
+item_count = 3
+popup/item_0/text = "Station 1"
+popup/item_0/id = 0
+popup/item_1/text = "Station 2"
+popup/item_1/id = 0
+popup/item_2/text = "Station 3"
+popup/item_2/id = 0
+
+[node name="Fouls" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Overall" unique_id=236800478]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Overall/Fouls" unique_id=1423700077]
+layout_mode = 2
+text = "Fouls"
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Overall/Fouls" unique_id=35766886]
+layout_mode = 2
+size_flags_horizontal = 10
+rounded = true
+alignment = 2
+
+[node name="FinalClimbLevel" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Overall" unique_id=207189556]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Overall/FinalClimbLevel" unique_id=321545599]
+layout_mode = 2
+text = "Final climb level"
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Overall/FinalClimbLevel" unique_id=755948064]
+layout_mode = 2
+size_flags_horizontal = 10
+rounded = true
+alignment = 2
+
+[node name="Autonomous" type="VBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=1437477659]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SectionLabel" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Autonomous" unique_id=523439174]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Autonomous/SectionLabel" unique_id=810195534]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Autonomous"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer/Autonomous/SectionLabel" unique_id=924515576]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LeftStartingPosition" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Autonomous" unique_id=676116268]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Autonomous/LeftStartingPosition" unique_id=424429957]
+layout_mode = 2
+text = "Left starting position"
+
+[node name="Value" type="CheckBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Autonomous/LeftStartingPosition" unique_id=1306480008]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="FueledFrom" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Autonomous" unique_id=566622575]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Autonomous/FueledFrom" unique_id=687888331]
+layout_mode = 2
+text = "Fueled from"
+
+[node name="OutpostValue" type="CheckBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Autonomous/FueledFrom" unique_id=657371279]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Outpost"
+
+[node name="DepotValue" type="CheckBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Autonomous/FueledFrom" unique_id=700085705]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Depot"
+
+[node name="CenterValue" type="CheckBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Autonomous/FueledFrom" unique_id=1035744429]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Center"
+
+[node name="Scored" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Autonomous" unique_id=430292164]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Autonomous/Scored" unique_id=1700952490]
+layout_mode = 2
+text = "Scored"
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Autonomous/Scored" unique_id=396839289]
+layout_mode = 2
+size_flags_horizontal = 10
+rounded = true
+alignment = 2
+
+[node name="ClimbLevel" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Autonomous" unique_id=670812420]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Autonomous/ClimbLevel" unique_id=948984129]
+layout_mode = 2
+text = "Climb level"
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Autonomous/ClimbLevel" unique_id=359391276]
+layout_mode = 2
+size_flags_horizontal = 10
+rounded = true
+alignment = 2
+
+[node name="Teleop1" type="VBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=1362767675]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SectionLabel" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1" unique_id=1123503177]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/SectionLabel" unique_id=1178769256]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Teleop phase 1"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/SectionLabel" unique_id=781867177]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ActiveHub" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1" unique_id=1939790265]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/ActiveHub" unique_id=118246976]
+layout_mode = 2
+text = "Active hub"
+
+[node name="Value" type="OptionButton" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/ActiveHub" unique_id=760402534]
+layout_mode = 2
+size_flags_horizontal = 10
+item_count = 2
+popup/item_0/text = "Red"
+popup/item_0/id = 0
+popup/item_1/text = "Blue"
+popup/item_1/id = 0
+
+[node name="LeftStartingPosition" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1" unique_id=1032399224]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/LeftStartingPosition" unique_id=855880326]
+layout_mode = 2
+text = "Left starting position"
+
+[node name="Value" type="CheckBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/LeftStartingPosition" unique_id=1997254753]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="EnteredCenterFrom" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1" unique_id=763011264]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/EnteredCenterFrom" unique_id=667990539]
+layout_mode = 2
+text = "Entered center from"
+
+[node name="BumpValue" type="CheckBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/EnteredCenterFrom" unique_id=1979534735]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Bump"
+
+[node name="TrenchValue" type="CheckBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/EnteredCenterFrom" unique_id=1087883791]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Trench"
+
+[node name="ExitedCenterFrom" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1" unique_id=1904769777]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/ExitedCenterFrom" unique_id=1779559502]
+layout_mode = 2
+text = "Exited center from"
+
+[node name="BumpValue" type="CheckBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/ExitedCenterFrom" unique_id=1983325571]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Bump"
+
+[node name="TrenchValue" type="CheckBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/ExitedCenterFrom" unique_id=310813466]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Trench"
+
+[node name="FueledFrom" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1" unique_id=435734593]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/FueledFrom" unique_id=673078915]
+layout_mode = 2
+text = "Fueled from"
+
+[node name="OutpostValue" type="CheckBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/FueledFrom" unique_id=388264009]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Outpost"
+
+[node name="DepotValue" type="CheckBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/FueledFrom" unique_id=653782484]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Depot"
+
+[node name="CenterValue" type="CheckBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/FueledFrom" unique_id=240353068]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Center"
+
+[node name="Scored" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1" unique_id=1730907394]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/Scored" unique_id=571316624]
+layout_mode = 2
+text = "Scored"
+
+[node name="DepotValue" type="CheckBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/Scored" unique_id=177413838]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "While still"
+
+[node name="CenterValue" type="CheckBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/Scored" unique_id=633281992]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "While moving"
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/ScrollContainer/VBoxContainer/Teleop1/Scored" unique_id=1061176059]
+layout_mode = 2
+size_flags_horizontal = 8
+rounded = true
+alignment = 2
+
+[node name="Notes" type="VBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=1059568149]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SectionLabel" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer/Notes" unique_id=1069187030]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/Notes/SectionLabel" unique_id=1245141071]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Notes"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer/Notes/SectionLabel" unique_id=1116794612]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Value" type="TextEdit" parent="MarginContainer/ScrollContainer/VBoxContainer/Notes" unique_id=1898062027]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+placeholder_text = "Notepad"
