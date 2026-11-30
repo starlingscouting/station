@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bmnurhsch2i04"]
 
-[ext_resource type="Script" uid="uid://dhrkcud0kf653" path="res://ui/common/components/team_note_scouter_card.gd" id="1_c2bwv"]
+[ext_resource type="Script" uid="uid://dhrkcud0kf653" path="res://ui/common/components/team_note_scouter_card/team_note_scouter_card.gd" id="1_c2bwv"]
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="2_5xw38"]
 [ext_resource type="Texture2D" uid="uid://ck0m5kd867ssj" path="res://ui/common/assets/icons/person.svg" id="3_0ycvj"]
 

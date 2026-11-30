@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dg0qpvlfby7ev"]
 
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="1_71lc6"]
-[ext_resource type="Script" uid="uid://cotus1beg6yjc" path="res://ui/common/components/create_team_window.gd" id="1_kgf5f"]
+[ext_resource type="Script" uid="uid://cotus1beg6yjc" path="res://ui/common/components/create_team_window/create_team_window.gd" id="1_kgf5f"]
 
 [node name="CreateTeamWindow" type="Window" unique_id=759358866 node_paths=PackedStringArray("team_name_edit", "team_number_edit", "team_location_edit")]
 oversampling_override = 1.0

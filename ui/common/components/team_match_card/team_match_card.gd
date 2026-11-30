@@ -10,7 +10,7 @@ extends PanelContainer
 
 func set_data(match_obj: StarlingMatch, team: StarlingTeam) -> void:
 	match_name_label.text = match_obj.match_name
-	match_scouting_status_label.text = "Scouted" if match_obj.scouting_data.get(team) else "Not scouted"
+	match_scouting_status_label.text = "Scouted" if match_obj.scouting_records.get(team) else "Not scouted"
 	
 	for child: Node in team_slot_container.get_children():
 		child.queue_free()

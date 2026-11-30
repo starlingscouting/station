@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://vq3ekfhr62aw"]
 
-[ext_resource type="Script" uid="uid://cxb20i077kaye" path="res://ui/common/components/team_match_board.gd" id="1_yjxnf"]
-[ext_resource type="PackedScene" uid="uid://r87egcfcuovm" path="res://ui/common/components/team_match_card.tscn" id="2_6eixa"]
+[ext_resource type="Script" uid="uid://cxb20i077kaye" path="res://ui/common/components/team_match_board/team_match_board.gd" id="1_yjxnf"]
+[ext_resource type="PackedScene" uid="uid://r87egcfcuovm" path="res://ui/common/components/team_match_card/team_match_card.tscn" id="2_6eixa"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gms50"]
 bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)

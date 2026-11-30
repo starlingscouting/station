@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://buo3mouf4jau7"]
 
-[ext_resource type="Script" uid="uid://b0onb6u3gjlvs" path="res://ui/common/components/team_info_section.gd" id="1_d6jn3"]
+[ext_resource type="Script" uid="uid://b0onb6u3gjlvs" path="res://ui/common/components/team_info_section/team_info_section.gd" id="1_d6jn3"]
 [ext_resource type="Texture2D" uid="uid://bmoribi5mi5um" path="res://ui/common/assets/icons/team.svg" id="2_nqwti"]
 [ext_resource type="Texture2D" uid="uid://ctdi17yi1px36" path="res://ui/common/assets/icons/hashtag.svg" id="3_nqwti"]
 [ext_resource type="Texture2D" uid="uid://u1qnwt8r44d3" path="res://ui/common/assets/icons/home_location.svg" id="3_qw6he"]
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="4_bicdv"]
 [ext_resource type="Texture2D" uid="uid://co8rr2b35unyd" path="res://ui/common/assets/icons/edit.svg" id="5_oythf"]
-[ext_resource type="PackedScene" uid="uid://vq3ekfhr62aw" path="res://ui/common/components/team_match_board.tscn" id="6_4ejp0"]
-[ext_resource type="PackedScene" uid="uid://cmr4csbi6wcot" path="res://ui/common/components/team_notes_board.tscn" id="7_t438o"]
+[ext_resource type="PackedScene" uid="uid://vq3ekfhr62aw" path="res://ui/common/components/team_match_board/team_match_board.tscn" id="6_4ejp0"]
+[ext_resource type="PackedScene" uid="uid://cmr4csbi6wcot" path="res://ui/common/components/team_notes_board/team_notes_board.tscn" id="7_t438o"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_loao6"]
 content_margin_left = 16.0

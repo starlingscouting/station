@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cmr4csbi6wcot"]
 
-[ext_resource type="Script" uid="uid://cjjskvkwn3m32" path="res://ui/common/components/team_notes_board.gd" id="1_y6lcv"]
-[ext_resource type="PackedScene" uid="uid://bmnurhsch2i04" path="res://ui/common/components/team_note_scouter_card.tscn" id="2_ajp2k"]
-[ext_resource type="Script" uid="uid://c1d2lbq45ikl8" path="res://ui/common/components/team_notes_board_editor.gd" id="3_s2omv"]
+[ext_resource type="Script" uid="uid://cjjskvkwn3m32" path="res://ui/common/components/team_notes_board/team_notes_board.gd" id="1_y6lcv"]
+[ext_resource type="PackedScene" uid="uid://bmnurhsch2i04" path="res://ui/common/components/team_note_scouter_card/team_note_scouter_card.tscn" id="2_ajp2k"]
+[ext_resource type="Script" uid="uid://c1d2lbq45ikl8" path="res://ui/common/components/team_notes_board/team_notes_board_editor.gd" id="3_s2omv"]
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="4_v6gqf"]
 [ext_resource type="Texture2D" uid="uid://c4mixagfbwt68" path="res://ui/common/assets/icons/back.svg" id="5_obytx"]
 [ext_resource type="Texture2D" uid="uid://bbxcdkdv7uni1" path="res://ui/common/assets/icons/save.svg" id="6_2rf6s"]

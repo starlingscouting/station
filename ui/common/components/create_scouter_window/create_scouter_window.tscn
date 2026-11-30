@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bob2geet4b0a3"]
 
-[ext_resource type="Script" uid="uid://nip7bkc4h1m1" path="res://ui/common/components/create_scouter_window.gd" id="1_ndmlc"]
+[ext_resource type="Script" uid="uid://nip7bkc4h1m1" path="res://ui/common/components/create_scouter_window/create_scouter_window.gd" id="1_ndmlc"]
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="2_ftnlc"]
 
 [node name="CreateScouterWindow" type="Window" unique_id=759358866 node_paths=PackedStringArray("scouter_name_edit")]

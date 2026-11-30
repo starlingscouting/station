@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://r87egcfcuovm"]
 
-[ext_resource type="Script" uid="uid://egfp46ll1e5o" path="res://ui/common/components/team_match_card.gd" id="1_wqvyg"]
-[ext_resource type="PackedScene" uid="uid://d0ivri2y1n6mj" path="res://ui/common/components/team_slot.tscn" id="1_ww6xi"]
+[ext_resource type="Script" uid="uid://egfp46ll1e5o" path="res://ui/common/components/team_match_card/team_match_card.gd" id="1_wqvyg"]
+[ext_resource type="PackedScene" uid="uid://d0ivri2y1n6mj" path="res://ui/common/components/team_slot/team_slot.tscn" id="1_ww6xi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_71dti"]
 content_margin_left = 8.0

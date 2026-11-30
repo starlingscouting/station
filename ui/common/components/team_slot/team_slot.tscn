@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d0ivri2y1n6mj"]
 
-[ext_resource type="Script" uid="uid://bgw48pjr4jrrd" path="res://ui/common/components/team_slot.gd" id="1_wpy0d"]
+[ext_resource type="Script" uid="uid://bgw48pjr4jrrd" path="res://ui/common/components/team_slot/team_slot.gd" id="1_wpy0d"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dc7e2"]
 bg_color = Color(0.627451, 0, 0, 1)
