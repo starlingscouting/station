@@ -6,3 +6,5 @@ var scouted_match: StarlingMatch
 var scouted_team: StarlingTeam
 
 var scouting_data: StarlingScoutingData
+
+var notes: String = ""
