@@ -7,3 +7,4 @@ extends VBoxContainer
 
 func set_data(scouting_data: StarlingScoutingDataRebuilt) -> void:
 	final_climb_level_spinbox.value = scouting_data.final_climb_level
+	fouls_spinbox.value = scouting_data.fouls
