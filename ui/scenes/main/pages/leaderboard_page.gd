@@ -1,0 +1,52 @@
+class_name StarlingUIMainLeaderboardPage
+extends Control
+
+signal going_back()
+
+@export var scouters_list: VBoxContainer
+@export var scouter_rank_card_scene: PackedScene
+
+
+func _ready() -> void:
+	populate_scouter_list()
+
+
+func populate_scouter_list() -> void:
+	for child: Node in scouters_list.get_children():
+		child.queue_free()
+	
+	var scouter_scores: Dictionary[StarlingScouter, int] = {}
+
+	for scouter: StarlingScouter in StarlingSessionStorage.scouters:
+		scouter_scores[scouter] = 0
+
+	for match_obj: StarlingMatch in StarlingSessionStorage.matches.values():
+		for record: StarlingScoutingRecord in match_obj.scouting_records.values():
+			if scouter_scores.has(record.scouter):
+				scouter_scores[record.scouter] += 1
+	
+	for team: StarlingTeam in StarlingSessionStorage.teams.values():
+		for note: StarlingTeamNote in team.notes:
+			if scouter_scores.has(note.author):
+				scouter_scores[note.author] += 1
+	
+	var sorted_scouters: Array[StarlingScouter] = scouter_scores.keys()
+	sorted_scouters.sort_custom(func(a: StarlingScouter, b: StarlingScouter) -> bool:
+		var score_a: int = scouter_scores[a]
+		var score_b: int = scouter_scores[b]
+
+		if score_a == score_b:
+			return a.scouter_name.naturalnocasecmp_to(b.name) < 0
+
+		return score_a > score_b
+	)
+	
+	for scouter: StarlingScouter in sorted_scouters:
+		var scouter_rank_card_instance: StarlingUIScouterRankCard = scouter_rank_card_scene.instantiate()
+		scouter_rank_card_instance.set_data(scouter, sorted_scouters.find(scouter) + 1)
+		scouters_list.add_child(scouter_rank_card_instance)
+
+
+func _on_back_pressed() -> void:
+	going_back.emit()
+
