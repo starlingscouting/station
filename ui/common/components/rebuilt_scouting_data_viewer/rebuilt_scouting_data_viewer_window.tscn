@@ -12,6 +12,7 @@ oversampling_override = 1.0
 title = "Scouting record viewer - REBUILT"
 initial_position = 1
 size = Vector2i(800, 450)
+visible = false
 script = ExtResource("1_c3bqn")
 page_label = NodePath("MarginContainer/VBoxContainer/Controls/PageLabel")
 previous_button = NodePath("MarginContainer/VBoxContainer/Controls/Previous")

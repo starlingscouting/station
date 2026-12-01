@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cxb20i077kaye" path="res://ui/common/components/team_match_board/team_match_board.gd" id="1_yjxnf"]
 [ext_resource type="PackedScene" uid="uid://r87egcfcuovm" path="res://ui/common/components/team_match_card/team_match_card.tscn" id="2_6eixa"]
+[ext_resource type="PackedScene" uid="uid://dsojt2salvfrd" path="res://ui/common/components/rebuilt_scouting_data_viewer/rebuilt_scouting_data_viewer_window.tscn" id="3_3d3t3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gms50"]
 bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)
@@ -10,11 +11,13 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="TeamMatchBoard" type="PanelContainer" unique_id=608722798]
+[node name="TeamMatchBoard" type="PanelContainer" unique_id=608722798 node_paths=PackedStringArray("team_match_card_list")]
 custom_minimum_size = Vector2(300, 381)
 theme_override_styles/panel = SubResource("StyleBoxFlat_gms50")
 script = ExtResource("1_yjxnf")
+team_match_card_list = NodePath("MarginContainer/ScrollContainer/VBoxContainer")
 team_match_card_scene = ExtResource("2_6eixa")
+rebuilt_scouting_data_viewer_window_scene = ExtResource("3_3d3t3")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1291434890]
 layout_mode = 2

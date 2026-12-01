@@ -1,6 +1,8 @@
 class_name StarlingUITeamMatchCard
 extends PanelContainer
 
+signal pressed()
+
 @export var team_slot_container: HBoxContainer
 @export var team_slot_scene: PackedScene
 
@@ -34,3 +36,7 @@ func set_data(match_obj: StarlingMatch, team: StarlingTeam) -> void:
 		if competing_team.team_number == team.team_number:
 			team_slot_instance.set_highlighted(true)
 		team_slot_container.add_child(team_slot_instance)
+
+
+func _on_button_pressed() -> void:
+	pressed.emit()
