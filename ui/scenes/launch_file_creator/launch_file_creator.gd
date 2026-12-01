@@ -11,7 +11,6 @@ enum Page {
 	TBA_READY,
 }
 
-@export var bg_particles: GPUParticles2D
 @export var animator: AnimationPlayer
 @export var api_event_team_communicator: HTTPRequest
 
@@ -36,16 +35,8 @@ enum Page {
 
 
 func _ready() -> void:
-	_on_scene_resize()
-	resized.connect(_on_scene_resize)
 	_switch_to_page(Page.DATA_SOURCE)
 	animator.play("appear_window")
-
-
-func _on_scene_resize() -> void:
-	bg_particles.position = size / 2.0
-	(bg_particles.process_material as ParticleProcessMaterial).emission_box_extents.x = size.x / 2.0
-	(bg_particles.process_material as ParticleProcessMaterial).emission_box_extents.y = size.y / 2.0
 
 
 func _hide_all_pages() -> void:

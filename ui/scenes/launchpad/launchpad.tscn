@@ -8,30 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://c318uor3287yh" path="res://ui/common/assets/icons/internet.svg" id="4_646m6"]
 [ext_resource type="Texture2D" uid="uid://cshew4m4eaccr" path="res://ui/common/assets/icons/history.svg" id="5_vd7k8"]
 
-[sub_resource type="Gradient" id="Gradient_23d14"]
-offsets = PackedFloat32Array(0.33734939, 1)
-colors = PackedColorArray(1, 1, 1, 0.5019608, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_60as7"]
-gradient = SubResource("Gradient_23d14")
-width = 4
-height = 4
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-
-[sub_resource type="Gradient" id="Gradient_rgdrw"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_lo7wf"]
-gradient = SubResource("Gradient_rgdrw")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jop2u"]
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(576, 324, 1)
-gravity = Vector3(0, 0, 0)
-color_ramp = SubResource("GradientTexture1D_lo7wf")
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_23d14"]
 bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
 corner_radius_top_left = 8
@@ -63,14 +39,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
-
-[node name="BGParticles" type="GPUParticles2D" parent="." unique_id=680785775]
-position = Vector2(576, 324)
-amount = 80
-texture = SubResource("GradientTexture2D_60as7")
-lifetime = 8.0
-visibility_rect = Rect2(576, 324, 1152, 648)
-process_material = SubResource("ParticleProcessMaterial_jop2u")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1983482768]
 layout_mode = 1

@@ -15,30 +15,6 @@
 [ext_resource type="Script" uid="uid://o14im1np27ks" path="res://ui/scenes/launch_file_creator/pages/tba_ready_page.gd" id="12_6etmv"]
 [ext_resource type="Texture2D" uid="uid://b3xt8q50nqp03" path="res://ui/common/assets/icons/write_file.svg" id="12_emh3h"]
 
-[sub_resource type="Gradient" id="Gradient_23d14"]
-offsets = PackedFloat32Array(0.33734939, 1)
-colors = PackedColorArray(1, 1, 1, 0.5019608, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_cbm7q"]
-gradient = SubResource("Gradient_23d14")
-width = 4
-height = 4
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-
-[sub_resource type="Gradient" id="Gradient_47e3k"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_646m6"]
-gradient = SubResource("Gradient_47e3k")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_emh3h"]
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(576, 324, 1)
-gravity = Vector3(0, 0, 0)
-color_ramp = SubResource("GradientTexture1D_646m6")
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3yhoy"]
 bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
 corner_radius_top_left = 8
@@ -137,7 +113,7 @@ _data = {
 &"appear_window": SubResource("Animation_vd7k8")
 }
 
-[node name="LaunchFileCreator" type="Control" unique_id=1746368927 node_paths=PackedStringArray("bg_particles", "animator", "page_data_source", "page_csv_file_select", "page_api_key_entry", "page_loading_progress", "page_loading_indeterminate", "page_event_key_entry", "page_tba_ready")]
+[node name="LaunchFileCreator" type="Control" unique_id=1746368927 node_paths=PackedStringArray("animator", "page_data_source", "page_csv_file_select", "page_api_key_entry", "page_loading_progress", "page_loading_indeterminate", "page_event_key_entry", "page_tba_ready")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -145,7 +121,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_s0t57")
-bg_particles = NodePath("BGParticles")
 animator = NodePath("AnimationPlayer")
 page_data_source = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/DataSource")
 page_csv_file_select = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/CSVFileSelect")
@@ -163,14 +138,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
-
-[node name="BGParticles" type="GPUParticles2D" parent="." unique_id=1426215391]
-position = Vector2(576, 324)
-amount = 80
-texture = SubResource("GradientTexture2D_cbm7q")
-lifetime = 8.0
-visibility_rect = Rect2(576, 324, 1152, 648)
-process_material = SubResource("ParticleProcessMaterial_emh3h")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2091500212]
 layout_mode = 1

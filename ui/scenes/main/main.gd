@@ -11,8 +11,6 @@ enum Page {
 	SETTINGS,
 }
 
-@export var bg_particles: GPUParticles2D
-
 @export_group("Pages", "page")
 @export var page_home: StarlingUIMainHomePage
 @export var page_teams: StarlingUIMainTeamsPage
