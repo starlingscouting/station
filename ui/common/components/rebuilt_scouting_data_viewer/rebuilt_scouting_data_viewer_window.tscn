@@ -7,12 +7,24 @@
 [ext_resource type="Script" uid="uid://cxvolesrobrdl" path="res://ui/common/components/rebuilt_scouting_data_viewer/pages/end_page.gd" id="5_mlh07"]
 [ext_resource type="Script" uid="uid://dqkhsxsnllmhk" path="res://ui/common/components/rebuilt_scouting_data_viewer/pages/notes_page.gd" id="6_gkgfv"]
 
-[node name="RebuiltScoutingDataViewerWindow" type="Window" unique_id=1189127114]
+[node name="RebuiltScoutingDataViewerWindow" type="Window" unique_id=1189127114 node_paths=PackedStringArray("page_label", "previous_button", "next_button", "start_page", "auto_page", "teleop_page_1", "teleop_page_2", "teleop_page_3", "teleop_page_4", "teleop_page_5", "end_page", "notes_page")]
 oversampling_override = 1.0
 title = "Scouting record viewer - REBUILT"
-position = Vector2i(0, 36)
+initial_position = 1
 size = Vector2i(800, 450)
 script = ExtResource("1_c3bqn")
+page_label = NodePath("MarginContainer/VBoxContainer/Controls/PageLabel")
+previous_button = NodePath("MarginContainer/VBoxContainer/Controls/Previous")
+next_button = NodePath("MarginContainer/VBoxContainer/Controls/Next")
+start_page = NodePath("MarginContainer/VBoxContainer/Content/Start")
+auto_page = NodePath("MarginContainer/VBoxContainer/Content/Autonomous")
+teleop_page_1 = NodePath("MarginContainer/VBoxContainer/Content/Teleop1")
+teleop_page_2 = NodePath("MarginContainer/VBoxContainer/Content/Teleop2")
+teleop_page_3 = NodePath("MarginContainer/VBoxContainer/Content/Teleop3")
+teleop_page_4 = NodePath("MarginContainer/VBoxContainer/Content/Teleop4")
+teleop_page_5 = NodePath("MarginContainer/VBoxContainer/Content/Teleop5")
+end_page = NodePath("MarginContainer/VBoxContainer/Content/End")
+notes_page = NodePath("MarginContainer/VBoxContainer/Content/Notes")
 
 [node name="BG" type="ColorRect" parent="." unique_id=624084511]
 anchors_preset = 15
@@ -297,3 +309,6 @@ text = "Previous"
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Next"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Controls/Previous" to="." method="_on_previous_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Controls/Next" to="." method="_on_next_pressed"]
