@@ -8,7 +8,7 @@ var avatar_image: Image
 var notes: Array[StarlingTeamNote] = []
 
 
-static func from_dict(simple_data: Dictionary) -> StarlingTeam:
+static func from_tba_dict(simple_data: Dictionary) -> StarlingTeam:
 	var team: StarlingTeam = StarlingTeam.new()
 	
 	team.team_number = simple_data.get("team_number", 0)
@@ -56,14 +56,15 @@ func fetch_avatar(communicator: HTTPRequest) -> Image:
 
 static func fetch_team(communicator: HTTPRequest, number: int, cache_mode: StarlingEnums.CacheMode = StarlingEnums.CacheMode.INCLUSIVE) -> StarlingTeam:
 	if cache_mode != StarlingEnums.CacheMode.DISABLED:
-		if StarlingSessionStorage.teams.has(number):
-			return StarlingSessionStorage.teams.get(number)
+		var cached_teams: Dictionary = StarlingSessionStorage.get("teams")
+		if cached_teams.has(number):
+			return cached_teams.get(number)
 		elif cache_mode == StarlingEnums.CacheMode.EXCLUSIVE:
 			return
 	var url: String = TheBlueAllianceAPI.BASE_URL + "/team/" + _get_team_key(number)
 	var data: Dictionary = await TheBlueAllianceAPI.fetch_tba_dictionary(communicator, url)
 	if data is Dictionary and not data.is_empty():
-		return StarlingTeam.from_dict(data)
+		return StarlingTeam.from_tba_dict(data)
 	
 	print("Failed to fetch team" + _get_team_key(number))
 	return StarlingTeam.new()
