@@ -247,8 +247,8 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Starling Satellite Lite can only use QR Codes or files for transfer.
-Keep in mind that most FRC events prohibit teams from hosting wireless hotspots.
-If you want to use the Wi-Fi option, use the event's provided access point, if it is available."
+If you want to use the Wi-Fi option, use the event's provided access point, if it is available.
+FRC game rules strictly prohibit the hosting of any wireless hotspots."
 horizontal_alignment = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="TransferMethod" unique_id=1906228300]
