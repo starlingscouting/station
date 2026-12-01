@@ -11,7 +11,6 @@ enum Page {
 	TBA_READY,
 }
 
-@export var animator: AnimationPlayer
 @export var api_event_team_communicator: HTTPRequest
 
 @export_group("Pages", "page")
@@ -36,7 +35,6 @@ enum Page {
 
 func _ready() -> void:
 	_switch_to_page(Page.DATA_SOURCE)
-	animator.play("appear_window")
 
 
 func _hide_all_pages() -> void:
