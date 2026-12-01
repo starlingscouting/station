@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://c4mixagfbwt68" path="res://ui/common/assets/icons/back.svg" id="4_201gt"]
 [ext_resource type="Texture2D" uid="uid://7x76pw034721" path="res://ui/common/assets/icons/qr_code.svg" id="6_201gt"]
 [ext_resource type="Texture2D" uid="uid://c8vumw7hp18xn" path="res://ui/common/assets/icons/bluetooth.svg" id="7_6aadl"]
+[ext_resource type="Texture2D" uid="uid://c318uor3287yh" path="res://ui/common/assets/icons/internet.svg" id="8_6aadl"]
+[ext_resource type="Texture2D" uid="uid://cmqflii38igdd" path="res://ui/common/assets/icons/file.svg" id="9_if6mx"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6s57n"]
 
@@ -43,7 +45,7 @@ horizontal_alignment = 1
 [node name="Label2" type="Label" parent="TransferDirection/VBoxContainer" unique_id=1190000135]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "The Sync option requires a Bluetooth connection."
+text = "The Sync option requires a Bluetooth or Wi-Fi connection."
 horizontal_alignment = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="TransferDirection" unique_id=80836641]
@@ -244,7 +246,9 @@ horizontal_alignment = 1
 [node name="Label2" type="Label" parent="TransferMethod/VBoxContainer" unique_id=1818307750]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "Starling Satellite Lite cannot use Bluetooth for transfer."
+text = "Starling Satellite Lite can only use QR Codes or files for transfer.
+Keep in mind that most FRC events prohibit teams from hosting wireless hotspots.
+If you want to use the Wi-Fi option, use the event's provided access point, if it is available."
 horizontal_alignment = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="TransferMethod" unique_id=1906228300]
@@ -338,6 +342,82 @@ stretch_mode = 4
 [node name="Label" type="Label" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/Bluetooth/MarginContainer/VBoxContainer" unique_id=691802888]
 layout_mode = 2
 text = "Bluetooth"
+horizontal_alignment = 1
+
+[node name="WiFi" type="PanelContainer" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer" unique_id=152052738]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_6s57n")
+
+[node name="Button" type="Button" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/WiFi" unique_id=1216554507]
+layout_mode = 2
+theme = ExtResource("1_78dkv")
+
+[node name="MarginContainer" type="MarginContainer" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/WiFi" unique_id=1142690826]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/WiFi/MarginContainer" unique_id=1866134538]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/WiFi/MarginContainer/VBoxContainer" unique_id=952358338]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("8_6aadl")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/WiFi/MarginContainer/VBoxContainer" unique_id=112760390]
+layout_mode = 2
+text = "Wi-Fi"
+horizontal_alignment = 1
+
+[node name="File" type="PanelContainer" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1005298994]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_6s57n")
+
+[node name="Button" type="Button" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/File" unique_id=478831537]
+layout_mode = 2
+theme = ExtResource("1_78dkv")
+
+[node name="MarginContainer" type="MarginContainer" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/File" unique_id=91830042]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/File/MarginContainer" unique_id=1851401119]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/File/MarginContainer/VBoxContainer" unique_id=687322819]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("9_if6mx")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="TransferMethod/CenterContainer/VBoxContainer/HBoxContainer/File/MarginContainer/VBoxContainer" unique_id=1564747047]
+layout_mode = 2
+text = "File"
 horizontal_alignment = 1
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="TransferMethod/CenterContainer/VBoxContainer" unique_id=197888648]
