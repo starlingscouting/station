@@ -42,11 +42,20 @@ func _on_home_going_to_teams() -> void:
 	_switch_to_page(Page.TEAMS)
 
 
+func _on_home_going_to_leaderboard() -> void:
+	_switch_to_page(Page.LEADERBOARD)
+	(pages[Page.LEADERBOARD] as StarlingUIMainLeaderboardPage).populate_scouter_list()
+
+
 func _on_home_going_to_scouters() -> void:
 	_switch_to_page(Page.SCOUTERS)
 
 
 func _on_teams_going_back() -> void:
+	_switch_to_page(Page.HOME)
+
+
+func _on_leaderboard_going_back() -> void:
 	_switch_to_page(Page.HOME)
 
 

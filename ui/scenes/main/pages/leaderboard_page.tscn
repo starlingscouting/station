@@ -44,6 +44,7 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_n8c0c")
 scouters_list = NodePath("MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer")
+scouter_rank_card_scene = ExtResource("4_n8c0c")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1811917134]
 layout_mode = 1

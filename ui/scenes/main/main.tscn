@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://esg6qqtuv2h7" path="res://ui/scenes/main/pages/home_page.tscn" id="1_mwc4o"]
 [ext_resource type="Script" uid="uid://buwib271dn1qj" path="res://ui/scenes/main/main.gd" id="1_wubji"]
+[ext_resource type="PackedScene" uid="uid://dp3lnh8i06b4e" path="res://ui/scenes/main/pages/leaderboard_page.tscn" id="4_gfryl"]
 [ext_resource type="PackedScene" uid="uid://87ngqmcoyqnu" path="res://ui/scenes/main/pages/scouters_page.tscn" id="4_ty66i"]
 [ext_resource type="PackedScene" uid="uid://baocn7kaeesi7" path="res://ui/scenes/main/pages/settings_page.tscn" id="4_vboh2"]
 [ext_resource type="PackedScene" uid="uid://by3ej2cbbfafl" path="res://ui/scenes/main/pages/teams_page.tscn" id="8_unm2u"]
@@ -110,7 +111,11 @@ layout_mode = 2
 visible = false
 layout_mode = 2
 
-[node name="Scouters" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=662100148 instance=ExtResource("4_ty66i")]
+[node name="Leaderboard" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=662100148 instance=ExtResource("4_gfryl")]
+visible = false
+layout_mode = 2
+
+[node name="Scouters" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=805572969 instance=ExtResource("4_ty66i")]
 visible = false
 layout_mode = 2
 
@@ -118,7 +123,9 @@ layout_mode = 2
 visible = false
 layout_mode = 2
 
+[connection signal="going_to_leaderboard" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Home" to="." method="_on_home_going_to_leaderboard"]
 [connection signal="going_to_scouters" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Home" to="." method="_on_home_going_to_scouters"]
 [connection signal="going_to_teams" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Home" to="." method="_on_home_going_to_teams"]
 [connection signal="going_back" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Teams" to="." method="_on_teams_going_back"]
+[connection signal="going_back" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Leaderboard" to="." method="_on_leaderboard_going_back"]
 [connection signal="going_back" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Scouters" to="." method="_on_scouters_going_back"]
