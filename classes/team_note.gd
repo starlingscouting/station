@@ -1,9 +1,12 @@
 class_name StarlingTeamNote
-extends StarlingNote
+extends RefCounted
 
+var author: StarlingScouter
+var note_content: String
 var team: StarlingTeam
 
 
 func _init(scouter: StarlingScouter, ref_team: StarlingTeam) -> void:
-	super._init(scouter)
+	author = scouter
 	team = ref_team
+
