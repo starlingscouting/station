@@ -36,14 +36,21 @@ func populate_scouter_list() -> void:
 		var score_b: int = scouter_scores[b]
 
 		if score_a == score_b:
-			return a.scouter_name.naturalnocasecmp_to(b.name) < 0
+			return a.scouter_name.naturalnocasecmp_to(b.scouter_name) < 0
 
 		return score_a > score_b
 	)
-	
-	for scouter: StarlingScouter in sorted_scouters:
+
+	var current_rank: int = 1
+
+	for i: int in range(sorted_scouters.size()):
+		var scouter: StarlingScouter = sorted_scouters[i]
+
+		if i > 0 and scouter_scores[scouter] < scouter_scores[sorted_scouters[i - 1]]:
+			current_rank += 1
+		
 		var scouter_rank_card_instance: StarlingUIScouterRankCard = scouter_rank_card_scene.instantiate()
-		scouter_rank_card_instance.set_data(scouter, sorted_scouters.find(scouter) + 1)
+		scouter_rank_card_instance.set_data(scouter, current_rank)
 		scouters_list.add_child(scouter_rank_card_instance)
 
 
