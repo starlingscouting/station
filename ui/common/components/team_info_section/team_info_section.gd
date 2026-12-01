@@ -19,4 +19,5 @@ func set_data(team: StarlingTeam) -> void:
 		if icon_texture:
 			team_icon_texturerect.texture = icon_texture
 	
+	team_match_board.populate_list(team)
 	team_notes_board.populate_list(team)
