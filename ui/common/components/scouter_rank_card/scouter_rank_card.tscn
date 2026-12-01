@@ -1,35 +1,37 @@
 [gd_scene format=3 uid="uid://b4t18f0cjhu8r"]
 
-[ext_resource type="Script" uid="uid://cl6hwycm2611j" path="res://ui/common/components/scouter_rank_card/scouter_rank_card.gd" id="1_4lkyk"]
+[ext_resource type="Script" uid="uid://d1cwxhdgjqs8p" path="res://ui/common/components/scouter_rank_card/scouter_rank_card.gd" id="1_4lkyk"]
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="2_dvn4s"]
 [ext_resource type="Texture2D" uid="uid://ck0m5kd867ssj" path="res://ui/common/assets/icons/person.svg" id="3_wy0l1"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_747pc"]
 
-[node name="HBoxContainer" type="HBoxContainer" unique_id=1061275250]
+[node name="ScouterRankCard" type="HBoxContainer" unique_id=1061275250 node_paths=PackedStringArray("scouter_rank_label", "scouter_icon_texturerect", "scouter_name_label", "scouter_rank_details_label")]
 offset_right = 284.0
 offset_bottom = 56.0
 theme_override_constants/separation = 24
+script = ExtResource("1_4lkyk")
+scouter_rank_label = NodePath("Rank")
+scouter_icon_texturerect = NodePath("PanelContainer/MarginContainer/HBoxContainer/ScouterIcon")
+scouter_name_label = NodePath("PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/ScouterName")
+scouter_rank_details_label = NodePath("PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/ScouterRankDetails")
 
-[node name="Label" type="Label" parent="." unique_id=696231946]
+[node name="Rank" type="Label" parent="." unique_id=696231946]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "#0."
 
-[node name="ScouterRankCard" type="PanelContainer" parent="." unique_id=87320314 node_paths=PackedStringArray("scouter_icon_texturerect", "scouter_name_label")]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=87320314]
 custom_minimum_size = Vector2(284, 64)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_747pc")
-script = ExtResource("1_4lkyk")
-scouter_icon_texturerect = NodePath("MarginContainer/HBoxContainer/ScouterIcon")
-scouter_name_label = NodePath("MarginContainer/HBoxContainer/VBoxContainer/ScouterName")
 
-[node name="Button" type="Button" parent="ScouterRankCard" unique_id=1834956699]
+[node name="Button" type="Button" parent="PanelContainer" unique_id=1834956699]
 layout_mode = 2
 theme = ExtResource("2_dvn4s")
 
-[node name="MarginContainer" type="MarginContainer" parent="ScouterRankCard" unique_id=131047657]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=131047657]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 8
@@ -37,12 +39,12 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ScouterRankCard/MarginContainer" unique_id=1362154653]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1362154653]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="ScouterIcon" type="TextureRect" parent="ScouterRankCard/MarginContainer/HBoxContainer" unique_id=1628883760]
+[node name="ScouterIcon" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1628883760]
 custom_minimum_size = Vector2(40, 40)
 custom_maximum_size = Vector2(40, 40)
 layout_mode = 2
@@ -53,21 +55,21 @@ texture = ExtResource("3_wy0l1")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ScouterRankCard/MarginContainer/HBoxContainer" unique_id=846193329]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=846193329]
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = 0
 alignment = 1
 
-[node name="ScouterName" type="Label" parent="ScouterRankCard/MarginContainer/HBoxContainer/VBoxContainer" unique_id=736926777]
+[node name="ScouterName" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=736926777]
 layout_mode = 2
 text = "Scouter Name"
 horizontal_alignment = 1
 
-[node name="Label" type="Label" parent="ScouterRankCard/MarginContainer/HBoxContainer/VBoxContainer" unique_id=655364138]
+[node name="ScouterRankDetails" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=655364138]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "0 matches scouted"
 
-[connection signal="pressed" from="ScouterRankCard/Button" to="ScouterRankCard" method="_on_button_pressed"]
+[connection signal="pressed" from="PanelContainer/Button" to="PanelContainer" method="_on_button_pressed"]

@@ -1,5 +1,5 @@
 class_name StarlingUIScouterRankCard
-extends PanelContainer
+extends HBoxContainer
 
 signal pressed()
 
@@ -19,7 +19,13 @@ func set_data(scouter: StarlingScouter, rank: int) -> void:
 			if record.scouter == scouter:
 				scouted_matches += 1
 	
-	scouter_rank_details_label.text = str(scouted_matches) + " matches scouted"
+	var notes_authored: int = 0
+	for team: StarlingTeam in StarlingSessionStorage.teams.values():
+		for note: StarlingTeamNote in team.notes:
+			if note.author == scouter:
+				notes_authored += 1
+	
+	scouter_rank_details_label.text = str(scouted_matches) + " matches scouted  |  " + str(notes_authored) + " team notes"
 
 
 func _on_button_pressed() -> void:
