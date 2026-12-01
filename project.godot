@@ -14,6 +14,7 @@ config/name="Starling Station"
 run/main_scene="uid://c3hknc70iad4p"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/low_processor_mode=true
+run/low_processor_mode_sleep_usec=16000
 config/icon="res://icon.svg"
 
 [autoload]
@@ -63,6 +64,7 @@ texture={
 
 [physics]
 
+common/physics_ticks_per_second=1
 2d/physics_engine="Dummy"
 3d/physics_engine="Dummy"
 
