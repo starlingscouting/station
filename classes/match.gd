@@ -37,3 +37,10 @@ func contains_team(team: StarlingTeam) -> bool:
 	):
 		return true
 	return false
+
+
+static func find_by_uuid(search_uuid: String) -> StarlingMatch:
+	for match_obj: StarlingMatch in StarlingSessionStorage.matches.values():
+		if match_obj.uuid == search_uuid:
+			return match_obj
+	return null
