@@ -23,12 +23,14 @@ func populate_scouter_list() -> void:
 	for match_obj: StarlingMatch in StarlingSessionStorage.matches.values():
 		for record: StarlingScoutingRecord in match_obj.scouting_records.values():
 			if scouter_scores.has(record.scouter):
-				scouter_scores[record.scouter] += 1
+				var scouter: StarlingScouter = StarlingScouter.find_by_uuid(record.scouter)
+				scouter_scores[scouter] += 1
 	
 	for team: StarlingTeam in StarlingSessionStorage.teams.values():
 		for note: StarlingTeamNote in team.notes:
 			if scouter_scores.has(note.author):
-				scouter_scores[note.author] += 1
+				var author: StarlingScouter = StarlingScouter.find_by_uuid(note.author)
+				scouter_scores[author] += 1
 	
 	var sorted_scouters: Array[StarlingScouter] = scouter_scores.keys()
 	sorted_scouters.sort_custom(func(a: StarlingScouter, b: StarlingScouter) -> bool:
@@ -56,4 +58,3 @@ func populate_scouter_list() -> void:
 
 func _on_back_pressed() -> void:
 	going_back.emit()
-

@@ -22,15 +22,17 @@ func set_data(match_obj: StarlingMatch) -> void:
 	for child: Node in team_slot_container.get_children():
 		child.queue_free()
 	
-	for competing_team: StarlingTeam in match_obj.red_alliance.teams:
+	for competing_team_number: int in match_obj.red_alliance.team_numbers:
+		var competing_team: StarlingTeam = StarlingSessionStorage.teams.get(competing_team_number)
 		var team_slot_instance: StarlingUITeamSlot = team_slot_scene.instantiate()
-		var team_index: int = match_obj.red_alliance.teams.find(competing_team)
+		var team_index: int = match_obj.red_alliance.team_numbers.find(competing_team_number)
 		team_slot_instance.set_team(competing_team, StarlingEnums.AllianceColor.RED, team_index, total_teams)
 		team_slot_container.add_child(team_slot_instance)
 	
-	for competing_team: StarlingTeam in match_obj.blue_alliance.teams:
+	for competing_team_number: int in match_obj.blue_alliance.team_numbers:
+		var competing_team: StarlingTeam = StarlingSessionStorage.teams.get(competing_team_number)
 		var team_slot_instance: StarlingUITeamSlot = team_slot_scene.instantiate()
-		var team_index: int = match_obj.blue_alliance.teams.find(competing_team) + total_red_teams
+		var team_index: int = match_obj.blue_alliance.team_numbers.find(competing_team_number) + total_red_teams
 		team_slot_instance.set_team(competing_team, StarlingEnums.AllianceColor.BLUE, team_index, total_teams)
 		team_slot_container.add_child(team_slot_instance)
 
