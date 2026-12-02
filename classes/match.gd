@@ -11,7 +11,7 @@ var end_timestamp: int
 var scouting_records: Dictionary[int, StarlingScoutingRecord] = {}
 
 
-static func from_dict(data: Dictionary) -> StarlingMatch:
+static func from_tba_dict(data: Dictionary) -> StarlingMatch:
 	var match_obj: StarlingMatch = StarlingMatch.new()
 	
 	if data.get("winning_alliance") == "blue":
@@ -22,10 +22,10 @@ static func from_dict(data: Dictionary) -> StarlingMatch:
 	var alliances_data: Dictionary = data.get("alliances", {})
 	if alliances_data.has("red"):
 		var alliance_data: Dictionary = alliances_data["red"]
-		match_obj.red_alliance = await StarlingMatchAlliance.from_dict(alliance_data)
+		match_obj.red_alliance = StarlingMatchAlliance.from_tba_dict(alliance_data)
 	if alliances_data.has("blue"):
 		var alliance_data: Dictionary = alliances_data["blue"]
-		match_obj.blue_alliance = await StarlingMatchAlliance.from_dict(alliance_data)
+		match_obj.blue_alliance = StarlingMatchAlliance.from_tba_dict(alliance_data)
 	
 	return match_obj
 
