@@ -51,6 +51,5 @@ theme_override_constants/separation = 0
 [node name="ScouterName" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=736926777]
 layout_mode = 2
 text = "Scouter Name"
-horizontal_alignment = 1
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
