@@ -7,27 +7,6 @@ var matches: Dictionary[StarlingMatchIdentifier, StarlingMatch] = {}
 var scouters: Dictionary[String, StarlingScouter] = {}
 
 
-func from_transfer_dict(data: Dictionary) -> void:
-	if data.get("version", 0) != VERSION:
-		push_error("cannot load session from datatype version " + str(data.get("version", 0)))
-		return
-
-	for team_data: Dictionary in data.get("teams", []):
-		var team: StarlingTeam = StarlingTeam.from_transfer_dict(team_data)
-		if team:
-			teams[team.team_number] = team
-	
-	for match_data: Dictionary in data.get("matches", []):
-		var match_obj: StarlingMatch = StarlingMatch.from_transfer_dict(match_data)
-		if match_obj:
-			matches[match_obj.match_key] = match_obj
-
-	for scouter_data: Dictionary in data.get("scouters", []):
-		var scouter: StarlingScouter = StarlingScouter.from_transfer_dict(scouter_data)
-		if scouter:
-			scouters.set(scouter.uuid, scouter)
-
-
 func to_transfer_dict() -> Dictionary:
 	var team_data_array: Array = []
 	var match_data_array: Array = []
