@@ -28,10 +28,3 @@ func to_transfer_dict() -> Dictionary:
 		"uuid": uuid,
 		"scouter_name": scouter_name,
 	}
-
-
-static func find_by_uuid(search_uuid: String) -> StarlingScouter:
-	for scouter: StarlingScouter in StarlingSessionStorage.scouters:
-		if scouter.uuid == search_uuid:
-			return scouter
-	return null

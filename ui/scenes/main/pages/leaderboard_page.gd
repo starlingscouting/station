@@ -17,19 +17,19 @@ func populate_scouter_list() -> void:
 	
 	var scouter_scores: Dictionary[StarlingScouter, int] = {}
 
-	for scouter: StarlingScouter in StarlingSessionStorage.scouters:
+	for scouter: StarlingScouter in StarlingSessionStorage.scouters.values():
 		scouter_scores[scouter] = 0
 
 	for match_obj: StarlingMatch in StarlingSessionStorage.matches.values():
 		for record: StarlingScoutingRecord in match_obj.scouting_records.values():
 			if scouter_scores.has(record.scouter):
-				var scouter: StarlingScouter = StarlingScouter.find_by_uuid(record.scouter)
+				var scouter: StarlingScouter = StarlingSessionStorage.scouters.get(record.scouter)
 				scouter_scores[scouter] += 1
 	
 	for team: StarlingTeam in StarlingSessionStorage.teams.values():
 		for note: StarlingTeamNote in team.notes:
 			if scouter_scores.has(note.author):
-				var author: StarlingScouter = StarlingScouter.find_by_uuid(note.author)
+				var author: StarlingScouter = StarlingSessionStorage.scouters.get(note.author)
 				scouter_scores[author] += 1
 	
 	var sorted_scouters: Array[StarlingScouter] = scouter_scores.keys()

@@ -10,12 +10,12 @@ func create_scouter() -> void:
 	var scouter: StarlingScouter = StarlingScouter.new()
 	scouter.scouter_name = scouter_name_edit.text
 	
-	var existing_index: int = StarlingSessionStorage.scouters.find_custom(func(existing_scouter: StarlingScouter): return existing_scouter.scouter_name == scouter.scouter_name)
+	var existing_scouter: StarlingScouter = StarlingSessionStorage.scouters.get(scouter.uuid)
 
-	if existing_index != -1:
-		StarlingSessionStorage.scouters[existing_index] = scouter
+	if existing_scouter:
+		StarlingSessionStorage.scouters[scouter.uuid] = scouter
 	else:
-		StarlingSessionStorage.scouters.append(scouter)
+		StarlingSessionStorage.scouters.set(scouter.uuid, scouter)
 
 	scouter_created.emit()
 	hide()

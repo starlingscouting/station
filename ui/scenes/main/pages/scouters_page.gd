@@ -15,7 +15,7 @@ func populate_scouter_list() -> void:
 	for child: Node in scouters_list.get_children():
 		child.queue_free()
 	
-	for scouter: StarlingScouter in StarlingSessionStorage.scouters:
+	for scouter: StarlingScouter in StarlingSessionStorage.scouters.values():
 		var scouter_selector_card_instance: StarlingUIScouterSelectorCard = scouter_selector_card_scene.instantiate()
 		scouter_selector_card_instance.set_data(scouter)
 		scouters_list.add_child(scouter_selector_card_instance)

@@ -4,7 +4,7 @@ const VERSION: int = 1
 
 var teams: Dictionary[int, StarlingTeam] = {}
 var matches: Dictionary[String, StarlingMatch] = {}
-var scouters: Array[StarlingScouter] = []
+var scouters: Dictionary[String, StarlingScouter] = {}
 
 
 func from_transfer_dict(data: Dictionary) -> void:
@@ -25,7 +25,7 @@ func from_transfer_dict(data: Dictionary) -> void:
 	for scouter_data: Dictionary in data.get("scouters", []):
 		var scouter: StarlingScouter = StarlingScouter.from_transfer_dict(scouter_data)
 		if scouter:
-			scouters.append(scouter)
+			scouters.set(scouter.uuid, scouter)
 
 
 func to_transfer_dict() -> Dictionary:
@@ -39,7 +39,7 @@ func to_transfer_dict() -> Dictionary:
 	for match_obj: StarlingMatch in matches.values():
 		match_data_array.append(match_obj.to_transfer_dict())
 
-	for scouter: StarlingScouter in scouters:
+	for scouter: StarlingScouter in scouters.values():
 		scouter_data_array.append(scouter.to_transfer_dict())
 
 	return {
