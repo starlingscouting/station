@@ -8,7 +8,7 @@ var blue_alliance: StarlingMatchAlliance
 var winning_alliance: StarlingEnums.AllianceColor
 var start_timestamp: int
 var end_timestamp: int
-var scouting_records: Dictionary[StarlingTeam, StarlingScoutingRecord] = {}
+var scouting_records: Dictionary[int, StarlingScoutingRecord] = {}
 
 
 static func from_dict(data: Dictionary) -> StarlingMatch:
