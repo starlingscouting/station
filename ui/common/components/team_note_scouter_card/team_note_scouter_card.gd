@@ -9,7 +9,7 @@ signal pressed()
 
 
 func set_data(note: StarlingTeamNote) -> void:
-	scouter_name_label.text = note.author.scouter_name
+	scouter_name_label.text = StarlingScouter.find_by_uuid(note.author_uuid).scouter_name
 	note_length_label.text = "Note length: " + str(note.note_content.length())
 
 
