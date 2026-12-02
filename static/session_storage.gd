@@ -3,7 +3,7 @@ extends Node
 const VERSION: int = 1
 
 var teams: Dictionary[int, StarlingTeam] = {}
-var matches: Dictionary[String, StarlingMatch] = {}
+var matches: Dictionary[StarlingMatchIdentifier, StarlingMatch] = {}
 var scouters: Dictionary[String, StarlingScouter] = {}
 
 

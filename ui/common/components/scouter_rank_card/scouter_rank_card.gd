@@ -16,13 +16,13 @@ func set_data(scouter: StarlingScouter, rank: int) -> void:
 	var scouted_matches: int = 0
 	for match_obj: StarlingMatch in StarlingSessionStorage.matches.values():
 		for record: StarlingScoutingRecord in match_obj.scouting_records.values():
-			if StarlingScouter.find_by_uuid(record.scouter) == scouter:
+			if StarlingSessionStorage.scouters[record.scouter] == scouter:
 				scouted_matches += 1
 	
 	var notes_authored: int = 0
 	for team: StarlingTeam in StarlingSessionStorage.teams.values():
 		for note: StarlingTeamNote in team.notes:
-			if StarlingScouter.find_by_uuid(note.author) == scouter:
+			if StarlingSessionStorage.scouters[note.author] == scouter:
 				notes_authored += 1
 	
 	scouter_rank_details_label.text = str(scouted_matches) + " matches scouted  |  " + str(notes_authored) + " team notes"

@@ -1,10 +1,23 @@
 class_name StarlingMatch
 extends RefCounted
 
-const VERSION: int = 1
+const VERSION: int = 2
 
-var uuid: String = StarlingUUID.v4()
-var match_name: String
+var match_identifier: StarlingMatchIdentifier
+var match_name: String:
+	get:
+		if match_identifier != null:
+			var comp_level_str: String = ""
+			match match_identifier.comp_level:
+				StarlingMatchIdentifier.CompLevel.QUALIFICATION:
+					comp_level_str = "Qual "
+				StarlingMatchIdentifier.CompLevel.SEMIFINAL:
+					comp_level_str = "Semi "
+				StarlingMatchIdentifier.CompLevel.FINAL:
+					comp_level_str = "Final "
+			return comp_level_str + str(match_identifier.match_number)
+		else:
+			return ""
 var red_alliance: StarlingMatchAlliance
 var blue_alliance: StarlingMatchAlliance
 var winning_alliance: StarlingEnums.AllianceColor
@@ -38,8 +51,13 @@ static func from_tba_dict(data: Dictionary) -> StarlingMatch:
 
 static func from_transfer_dict(data: Dictionary) -> StarlingMatch:
 	var match_obj: StarlingMatch = StarlingMatch.new()
-	match_obj.uuid = data.get("uuid", StarlingUUID.v4())
-	match_obj.match_name = data.get("match_name", "")
+	
+	var match_identifier_data: Dictionary = data.get("match_identifier", {})
+	if not match_identifier_data.is_empty():
+		match_obj.match_identifier = StarlingMatchIdentifier.from_transfer_dict(match_identifier_data)
+	else:
+		return
+
 	match_obj.winning_alliance = data.get("winning_alliance", StarlingEnums.AllianceColor.RED)
 	match_obj.start_timestamp = data.get("start_timestamp", 0)
 	match_obj.end_timestamp = data.get("end_timestamp", 0)
@@ -57,8 +75,7 @@ static func from_transfer_dict(data: Dictionary) -> StarlingMatch:
 func to_transfer_dict() -> Dictionary:
 	return {
 		"version": VERSION,
-		"uuid": uuid,
-		"match_name": match_name,
+		"match_identifier": match_identifier.to_transfer_dict() if match_identifier != null else {},
 		"red_alliance": red_alliance.to_transfer_dict() if red_alliance != null else {},
 		"blue_alliance": blue_alliance.to_transfer_dict() if blue_alliance != null else {},
 		"winning_alliance": winning_alliance,
@@ -75,9 +92,3 @@ func contains_team(team: StarlingTeam) -> bool:
 		return true
 	return false
 
-
-static func find_by_uuid(search_uuid: String) -> StarlingMatch:
-	for match_obj: StarlingMatch in StarlingSessionStorage.matches.values():
-		if match_obj.uuid == search_uuid:
-			return match_obj
-	return null
