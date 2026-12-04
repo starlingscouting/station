@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ce371fw7iuxkv"]
 
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="1_78dkv"]
-[ext_resource type="Script" path="res://ui/scenes/main/pages/transfer_page.gd" id="1_gaqg7"]
+[ext_resource type="Script" uid="uid://d00rskb0fm7h7" path="res://ui/scenes/main/pages/transfer_page/transfer_page.gd" id="1_682ga"]
 [ext_resource type="Texture2D" uid="uid://g21ox8xwh8vh" path="res://ui/common/assets/icons/receive.svg" id="2_1pd6s"]
 [ext_resource type="Texture2D" uid="uid://dxjeqhyhtscrg" path="res://ui/common/assets/icons/send.svg" id="3_5wmc8"]
 [ext_resource type="Texture2D" uid="uid://c4mixagfbwt68" path="res://ui/common/assets/icons/back.svg" id="4_201gt"]
@@ -20,13 +20,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_gaqg7")
+script = ExtResource("1_682ga")
 page_transfer_method = NodePath("TransferMethod")
 page_transfer_direction = NodePath("TransferDirection")
 page_wifi_transfer = NodePath("WifiTransfer")
 
 [node name="TransferMethod" type="Control" parent="." unique_id=582846768]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
