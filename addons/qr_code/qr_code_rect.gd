@@ -96,6 +96,7 @@ func set_data(new_data: Variant) -> void:
         QRCode.Mode.BYTE:
             if typeof(new_data) == TYPE_PACKED_BYTE_ARRAY || !self.use_eci:
                 self._qr.put_byte(new_data)
+                self._update_qr()
                 return
             match self.eci_value:
                 QRCode.ECI.ISO_8859_1:
