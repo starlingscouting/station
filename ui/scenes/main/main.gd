@@ -17,6 +17,7 @@ enum Page {
 @export var page_matches: StarlingUIMainMatchesPage
 @export var page_leaderboard: StarlingUIMainLeaderboardPage
 @export var page_scouters: StarlingUIMainScoutersPage
+@export var page_transfer: StarlingUIMainTransferPage
 
 
 @onready var pages: Dictionary[Page, Control] = {
@@ -25,6 +26,7 @@ enum Page {
 	Page.MATCHES: page_matches,
 	Page.LEADERBOARD: page_leaderboard,
 	Page.SCOUTERS: page_scouters,
+	Page.TRANSFER: page_transfer,
 }
 
 
@@ -60,6 +62,11 @@ func _on_home_going_to_leaderboard() -> void:
 func _on_home_going_to_scouters() -> void:
 	_switch_to_page(Page.SCOUTERS)
 	(pages[Page.SCOUTERS] as StarlingUIMainScoutersPage).populate_scouter_list()
+
+
+func _on_home_going_to_transfer() -> void:
+	_switch_to_page(Page.TRANSFER)
+	page_transfer.start_transfer()
 
 
 func _on_teams_going_back() -> void:
