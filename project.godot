@@ -32,6 +32,10 @@ StarlingNetworkTransferManager="*uid://cg10wbglvhi32"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/qr_code/plugin.cfg")
+
 [importer_defaults]
 
 texture={

@@ -29,7 +29,8 @@ var transfer_method: TransferMethod
 
 
 func _ready() -> void:
-	_switch_to_page(Page.TRANSFER_METHOD)
+	# _switch_to_page(Page.TRANSFER_METHOD)
+	pass
 
 
 func _hide_all_pages() -> void:
