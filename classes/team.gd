@@ -1,7 +1,7 @@
 class_name StarlingTeam
 extends RefCounted
 
-const VERSION: int = 1
+const VERSION: int = 2
 
 var team_number: int = 0
 var team_name: String = ""
@@ -81,7 +81,10 @@ static func from_transfer_dict(data: Dictionary) -> StarlingTeam:
 	team.team_number = data.get("team_number", 0)
 	team.team_name = data.get("team_name", "")
 	team.location = data.get("location", "")
-	team.avatar_image = data.get("avatar_image", Image.new())
+	var avatar_image_data: PackedByteArray = data.get("avatar_image")
+	if avatar_image_data:
+		team.avatar_image = Image.new()
+		team.avatar_image.load_webp_from_buffer(avatar_image_data)
 
 
 	for note_data in data.get("notes", []):
@@ -98,17 +101,20 @@ func to_transfer_dict() -> Dictionary:
 	for note in notes:
 		note_data_array.append(note.to_transfer_dict())
 	
-	var base64_avatar_image: String = ""
+	var avatar_image_data: PackedByteArray
 
 	if avatar_image:
-		base64_avatar_image = Marshalls.raw_to_base64(avatar_image.save_png_to_buffer())
+		var image: Image = avatar_image.duplicate()
+		if image.get_width() > 256 or image.get_height() > 256:
+			image.resize(256, 256, Image.INTERPOLATE_LANCZOS)
+		avatar_image_data = avatar_image.save_webp_to_buffer(false, 0.85)
 
 	return {
 		"version": VERSION,
 		"team_number": team_number,
 		"team_name": team_name,
 		"location": location,
-		"avatar_image": base64_avatar_image,
+		"avatar_image": avatar_image_data,
 		"notes": note_data_array,
 	}
 
