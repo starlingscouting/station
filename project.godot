@@ -25,6 +25,7 @@ StarlingEnums="*uid://q6htgq6glie2"
 TheBlueAllianceAPI="*uid://7gjarglq4p6b"
 StarlingSessionConfig="*uid://drrcfa6lbaqe2"
 StarlingSessionStorage="*uid://b2kipstm87f2j"
+StarlingNetworkTransferManager="*uid://cg10wbglvhi32"
 
 [display]
 

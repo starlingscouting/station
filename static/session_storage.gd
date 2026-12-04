@@ -7,6 +7,10 @@ var matches: Dictionary[StarlingMatchIdentifier, StarlingMatch] = {}
 var scouters: Dictionary[String, StarlingScouter] = {}
 
 
+func _ready() -> void:
+	StarlingNetworkTransferManager.exchange_handler = _on_satellite_wifi_exchange
+
+
 func from_transfer_dict(data: Dictionary) -> void:
 	if data.get("version", 0) != VERSION:
 		push_error("cannot load storage from datatype version " + str(data.get("version", 0)))
@@ -46,7 +50,7 @@ func from_transfer_dict(data: Dictionary) -> void:
 	validate_storage()
 
 
-func to_transfer_dict() -> void:
+func to_transfer_dict() -> Dictionary:
 	var team_data_array: Array[Dictionary] = []
 	
 	for team: StarlingTeam in teams.values():
@@ -65,6 +69,12 @@ func to_transfer_dict() -> void:
 	for scouter: StarlingScouter in scouters.values():
 		if not scouter.validate_scouter(): continue
 		scouter_data_array.append(scouter.to_transfer_dict())
+	
+	return {
+		"teams": team_data_array,
+		"matches": match_data_array,
+		"scouters": scouter_data_array,
+	}
 
 
 func validate_storage() -> void:
@@ -102,3 +112,8 @@ func validate_storage() -> void:
 	
 	for invalid_scouter: String in invalid_scouters:
 		scouters.erase(invalid_scouter)
+
+
+func _on_satellite_wifi_exchange(from_satellite_dict: Dictionary) -> Dictionary:
+	from_transfer_dict(from_satellite_dict)
+	return to_transfer_dict()
