@@ -43,12 +43,14 @@ static func load_sample_data() -> void:
 
 		var red_alliance: StarlingMatchAlliance = StarlingMatchAlliance.new()
 		while red_alliance.teams.size() < 3:
-			red_alliance.append(available_teams.pop_back())
+			red_alliance.teams.append(available_teams.pop_back())
 		
 		var blue_alliance: StarlingMatchAlliance = StarlingMatchAlliance.new()
 		while blue_alliance.teams.size() < 3:
-			blue_alliance.append(available_teams.pop_back())
+			blue_alliance.teams.append(available_teams.pop_back())
 		
+		match_obj.red_alliance = red_alliance
+		match_obj.blue_alliance = blue_alliance
 		match_obj.winning_alliance = (randi_range(0, 1) as StarlingEnums.AllianceColor)
 		
 		for team: int in red_alliance.teams:
@@ -61,7 +63,7 @@ static func load_sample_data() -> void:
 			scouting_data.auton_data.fueled_from_outpost = randi() % 2 == 0
 			scouting_data.auton_data.fueled_from_depot = randi() % 2 == 0
 			scouting_data.auton_data.fueled_from_center = randi() % 2 == 0
-			scouting_data.scored = randi_range(25, 350)
+			scouting_data.auton_data.scored = randi_range(25, 350)
 			scouting_data.auton_data.climb_level = randi_range(0, 3)
 
 			var last_teleop_zone: int = 0
@@ -101,7 +103,7 @@ static func load_sample_data() -> void:
 			scouting_data.auton_data.fueled_from_outpost = randi() % 2 == 0
 			scouting_data.auton_data.fueled_from_depot = randi() % 2 == 0
 			scouting_data.auton_data.fueled_from_center = randi() % 2 == 0
-			scouting_data.scored = randi_range(25, 350)
+			scouting_data.auton_data.scored = randi_range(25, 350)
 			scouting_data.auton_data.climb_level = randi_range(0, 3)
 
 			var last_teleop_zone: int = 0
