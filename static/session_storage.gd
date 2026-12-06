@@ -16,9 +16,9 @@ func from_transfer_dict(data: Dictionary) -> void:
 		push_error("cannot load storage from datatype version " + str(data.get("version", 0)))
 		return
 
-	var team_data_array: Array[Dictionary] = data.get("teams", [])
-	var match_data_array: Array[Dictionary] = data.get("matches", [])
-	var scouter_data_array: Array[Dictionary] = data.get("scouters", [])
+	var team_data_array: Array = data.get("teams", [])
+	var match_data_array: Array = data.get("matches", [])
+	var scouter_data_array: Array = data.get("scouters", [])
 
 	for team_data: Dictionary in team_data_array:
 		var team: StarlingTeam = StarlingTeam.from_transfer_dict(team_data)
@@ -71,6 +71,7 @@ func to_transfer_dict() -> Dictionary:
 		scouter_data_array.append(scouter.to_transfer_dict())
 	
 	return {
+		"version": VERSION,
 		"teams": team_data_array,
 		"matches": match_data_array,
 		"scouters": scouter_data_array,
