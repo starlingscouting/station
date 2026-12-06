@@ -17,22 +17,22 @@ func set_data(match_obj: StarlingMatch) -> void:
 	var total_blue_teams: int = match_obj.blue_alliance.teams.size()
 	var total_teams: int = total_red_teams + total_blue_teams
 
-	match_scouting_status_label.text = "%d of %d teams scouted" % [match_obj.scouted_teams.size(), total_teams]
+	match_scouting_status_label.text = "%d of %d teams scouted" % [match_obj.scouting_records.size(), total_teams]
 	
 	for child: Node in team_slot_container.get_children():
 		child.queue_free()
 	
-	for competing_team_number: int in match_obj.red_alliance.team_numbers:
+	for competing_team_number: int in match_obj.red_alliance.teams:
 		var competing_team: StarlingTeam = StarlingSessionStorage.teams.get(competing_team_number)
 		var team_slot_instance: StarlingUITeamSlot = team_slot_scene.instantiate()
-		var team_index: int = match_obj.red_alliance.team_numbers.find(competing_team_number)
+		var team_index: int = match_obj.red_alliance.teams.find(competing_team_number)
 		team_slot_instance.set_team(competing_team, StarlingEnums.AllianceColor.RED, team_index, total_teams)
 		team_slot_container.add_child(team_slot_instance)
 	
-	for competing_team_number: int in match_obj.blue_alliance.team_numbers:
+	for competing_team_number: int in match_obj.blue_alliance.teams:
 		var competing_team: StarlingTeam = StarlingSessionStorage.teams.get(competing_team_number)
 		var team_slot_instance: StarlingUITeamSlot = team_slot_scene.instantiate()
-		var team_index: int = match_obj.blue_alliance.team_numbers.find(competing_team_number) + total_red_teams
+		var team_index: int = match_obj.blue_alliance.teams.find(competing_team_number) + total_red_teams
 		team_slot_instance.set_team(competing_team, StarlingEnums.AllianceColor.BLUE, team_index, total_teams)
 		team_slot_container.add_child(team_slot_instance)
 

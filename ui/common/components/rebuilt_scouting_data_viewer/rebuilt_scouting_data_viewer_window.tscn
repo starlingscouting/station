@@ -210,7 +210,7 @@ layout_mode = 1
 visible = false
 layout_mode = 1
 
-[node name="End" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Content" unique_id=211620850]
+[node name="End" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Content" unique_id=211620850 node_paths=PackedStringArray("final_climb_level_spinbox", "fouls_spinbox")]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -220,6 +220,8 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 script = ExtResource("5_mlh07")
+final_climb_level_spinbox = NodePath("FinalClimbLevel/Value")
+fouls_spinbox = NodePath("Fouls/Value")
 
 [node name="SectionLabel" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Content/End" unique_id=652277458]
 layout_mode = 2
@@ -264,7 +266,7 @@ rounded = true
 alignment = 2
 editable = false
 
-[node name="Notes" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Content" unique_id=1059568149]
+[node name="Notes" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Content" unique_id=1059568149 node_paths=PackedStringArray("notes_textedit")]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -274,6 +276,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 script = ExtResource("6_gkgfv")
+notes_textedit = NodePath("Value")
 
 [node name="SectionLabel" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Content/Notes" unique_id=1069187030]
 layout_mode = 2
@@ -311,5 +314,6 @@ layout_mode = 2
 size_flags_horizontal = 8
 text = "Next"
 
+[connection signal="close_requested" from="." to="." method="hide"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Controls/Previous" to="." method="_on_previous_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Controls/Next" to="." method="_on_next_pressed"]

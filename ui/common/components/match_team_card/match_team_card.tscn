@@ -14,7 +14,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="MatchTeamCard" type="PanelContainer" unique_id=87320314 node_paths=PackedStringArray("team_icon_texturerect", "team_name_label", "team_number_label")]
+[node name="MatchTeamCard" type="PanelContainer" unique_id=87320314 node_paths=PackedStringArray("team_icon_texturerect", "team_name_label", "team_number_label", "team_scouting_status_label")]
 custom_minimum_size = Vector2(284, 40)
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_747pc")
@@ -22,6 +22,7 @@ script = ExtResource("1_mvxa8")
 team_icon_texturerect = NodePath("MarginContainer/HBoxContainer/TeamIcon")
 team_name_label = NodePath("MarginContainer/HBoxContainer/VBoxContainer/TeamName")
 team_number_label = NodePath("MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/TeamNumber")
+team_scouting_status_label = NodePath("MarginContainer/HBoxContainer/ScoutingStatus/Label")
 
 [node name="Button" type="Button" parent="." unique_id=1834956699]
 layout_mode = 2

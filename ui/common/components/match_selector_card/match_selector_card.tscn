@@ -13,10 +13,14 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="MatchSelectorCard" type="PanelContainer" unique_id=1151075178]
+[node name="MatchSelectorCard" type="PanelContainer" unique_id=1151075178 node_paths=PackedStringArray("team_slot_container", "match_name_label", "match_scouting_status_label")]
 custom_minimum_size = Vector2(0, 60)
 theme_override_styles/panel = SubResource("StyleBoxEmpty_rxa4u")
 script = ExtResource("1_foenu")
+team_slot_container = NodePath("MarginContainer/VBoxContainer/TeamSlotContainer")
+team_slot_scene = ExtResource("2_bv150")
+match_name_label = NodePath("MarginContainer/VBoxContainer/MatchInfo/MatchName")
+match_scouting_status_label = NodePath("MarginContainer/VBoxContainer/MatchInfo/ScoutingStatus/Label")
 
 [node name="Button" type="Button" parent="." unique_id=591400569]
 layout_mode = 2

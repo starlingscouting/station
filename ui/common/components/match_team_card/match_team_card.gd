@@ -18,7 +18,7 @@ func set_data(team: StarlingTeam, match_obj: StarlingMatch) -> void:
 		if icon_texture:
 			team_icon_texturerect.texture = icon_texture
 	
-	if match_obj.scouting_records.has(team):
+	if match_obj.scouting_records.has(team.team_number):
 		team_scouting_status_label.text = "Scouted"
 	else:
 		team_scouting_status_label.text = "Not scouted"
