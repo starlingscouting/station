@@ -9,7 +9,7 @@ static func load_sample_data() -> void:
 	
 	for i: int in 6:
 		var scouter: StarlingScouter = StarlingScouter.new()
-		scouter.scouter_name = "Sample scouter " + str(i)
+		scouter.scouter_name = "Sample scouter " + str(i + 1)
 		StarlingSessionStorage.scouters.set(scouter.uuid, scouter)
 
 	var sample_team_numbers: Array[int] = []

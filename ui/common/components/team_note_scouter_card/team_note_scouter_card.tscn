@@ -27,10 +27,13 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="ScouterCard" type="PanelContainer" unique_id=354542710]
+[node name="ScouterCard" type="PanelContainer" unique_id=354542710 node_paths=PackedStringArray("scouter_icon_texturerect", "scouter_name_label", "note_length_label")]
 custom_minimum_size = Vector2(0, 60)
 theme_override_styles/panel = SubResource("StyleBoxEmpty_gms50")
 script = ExtResource("1_c2bwv")
+scouter_icon_texturerect = NodePath("MarginContainer/HBoxContainer/ScouterIcon")
+scouter_name_label = NodePath("MarginContainer/HBoxContainer/VBoxContainer/ScouterName")
+note_length_label = NodePath("MarginContainer/HBoxContainer/VBoxContainer/NoteLength")
 
 [node name="Button" type="Button" parent="." unique_id=1676459719]
 layout_mode = 2
@@ -41,6 +44,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_rqeur")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=771527470]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 10
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=642321092]

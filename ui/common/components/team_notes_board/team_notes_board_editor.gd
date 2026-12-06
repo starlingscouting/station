@@ -19,3 +19,4 @@ func _on_back_pressed() -> void:
 
 func _on_save_pressed() -> void:
 	active_note.note_content = note_text_field.text
+	going_back.emit()

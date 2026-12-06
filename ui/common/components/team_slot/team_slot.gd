@@ -16,9 +16,9 @@ func set_team(team: StarlingTeam, alliance: StarlingEnums.AllianceColor, index: 
 	
 	if index == 0:
 		current_style.set_corner_radius(CORNER_TOP_LEFT, 8)
-		current_style.set_corner_radius(CORNER_TOP_RIGHT, 8)
-	elif index == end_index:
 		current_style.set_corner_radius(CORNER_BOTTOM_LEFT, 8)
+	elif index == end_index:
+		current_style.set_corner_radius(CORNER_TOP_RIGHT, 8)
 		current_style.set_corner_radius(CORNER_BOTTOM_RIGHT, 8)
 	
 	add_theme_stylebox_override("panel", current_style)

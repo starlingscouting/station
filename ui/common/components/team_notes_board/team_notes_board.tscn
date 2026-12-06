@@ -69,22 +69,26 @@ visible = false
 layout_mode = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/ScouterSelector" unique_id=472867866]
-layout_mode = 0
-offset_right = 464.0
-offset_bottom = 377.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ScouterSelector/ScrollContainer" unique_id=911965876]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/separation = 16
+theme_override_constants/separation = 4
 
 [node name="TeamScouterCard" parent="MarginContainer/ScouterSelector/ScrollContainer/VBoxContainer" unique_id=354542710 instance=ExtResource("2_ajp2k")]
 layout_mode = 2
 
-[node name="NoteEditor" type="Control" parent="MarginContainer" unique_id=508344932]
+[node name="NoteEditor" type="Control" parent="MarginContainer" unique_id=508344932 node_paths=PackedStringArray("note_text_field")]
 layout_mode = 2
 script = ExtResource("3_s2omv")
+note_text_field = NodePath("VBoxContainer/TextEdit")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/NoteEditor" unique_id=111238014]
 layout_mode = 1

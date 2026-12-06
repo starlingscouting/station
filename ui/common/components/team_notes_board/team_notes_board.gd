@@ -18,12 +18,16 @@ enum Page {
 	Page.NOTE_EDITOR: page_note_editor,
 }
 
+var team: StarlingTeam
+
 
 func _ready() -> void:
 	_switch_to_page(Page.SCOUTER_SELECTOR)
 
 
-func populate_list(team: StarlingTeam) -> void:
+func populate_list(new_team: StarlingTeam) -> void:
+	team = new_team
+
 	for child: Node in scouter_selector_list.get_children():
 		child.queue_free()
 	
@@ -51,3 +55,4 @@ func _switch_to_page(page: Page) -> void:
 
 func _on_note_editor_going_back() -> void:
 	_switch_to_page(Page.SCOUTER_SELECTOR)
+	populate_list(team)

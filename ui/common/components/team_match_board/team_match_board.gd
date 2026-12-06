@@ -3,7 +3,7 @@ extends PanelContainer
 
 @export var team_match_card_list: VBoxContainer
 @export var team_match_card_scene: PackedScene
-@export var rebuilt_scouting_data_viewer_window_scene: PackedScene
+@export var rebuilt_scouting_data_viewer_window: StarlingRebuiltScoutingDataViewer
 
 
 func populate_list(team: StarlingTeam) -> void:
@@ -19,8 +19,7 @@ func populate_list(team: StarlingTeam) -> void:
 
 
 func _on_match_card_pressed(match_obj: StarlingMatch, team: StarlingTeam) -> void:
-	var scouting_record: StarlingScoutingRecord = match_obj.scouting_records.get(team)
+	var scouting_record: StarlingScoutingRecord = match_obj.scouting_records.get(team.team_number)
 	if scouting_record:
-		var rebuilt_scouting_data_viewer_window: StarlingRebuiltScoutingDataViewer = rebuilt_scouting_data_viewer_window_scene.instantiate()
 		rebuilt_scouting_data_viewer_window.set_data(scouting_record)
 		rebuilt_scouting_data_viewer_window.popup_centered()
