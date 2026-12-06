@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://bctckdb20y4ir"]
+
+[ext_resource type="Script" uid="uid://xe60e2mohg27" path="res://ui/common/components/scouter_team_notes_board/scouter_team_notes_board.gd" id="1_lqun3"]
+[ext_resource type="Script" uid="uid://6mss4pdfggex" path="res://ui/common/components/scouter_team_notes_board/scouter_team_notes_board_editor.gd" id="3_gj5l4"]
+[ext_resource type="PackedScene" uid="uid://djpaoaa002j15" path="res://ui/common/components/team_selector_card/team_selector_card.tscn" id="3_ts2u5"]
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="4_4o1vf"]
+[ext_resource type="Texture2D" uid="uid://c4mixagfbwt68" path="res://ui/common/assets/icons/back.svg" id="5_p74wb"]
+[ext_resource type="Texture2D" uid="uid://bbxcdkdv7uni1" path="res://ui/common/assets/icons/save.svg" id="6_mp0dp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jxaab"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u46f5"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ckllf"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a3up2"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="ScouterTeamNotesBoard" type="PanelContainer" unique_id=920150737 node_paths=PackedStringArray("team_selector_list", "page_team_selector", "page_note_editor")]
+custom_minimum_size = Vector2(300, 381)
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_jxaab")
+script = ExtResource("1_lqun3")
+team_selector_list = NodePath("MarginContainer/TeamSelector/ScrollContainer/VBoxContainer")
+team_selector_card = ExtResource("3_ts2u5")
+page_team_selector = NodePath("MarginContainer/TeamSelector")
+page_note_editor = NodePath("MarginContainer/NoteEditor")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=909878420]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="TeamSelector" type="Control" parent="MarginContainer" unique_id=1101319987]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/TeamSelector" unique_id=472867866]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/TeamSelector/ScrollContainer" unique_id=911965876]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="TeamSelectorCard" parent="MarginContainer/TeamSelector/ScrollContainer/VBoxContainer" unique_id=87320314 instance=ExtResource("3_ts2u5")]
+layout_mode = 2
+
+[node name="NoteEditor" type="Control" parent="MarginContainer" unique_id=508344932 node_paths=PackedStringArray("note_text_field")]
+visible = false
+layout_mode = 2
+script = ExtResource("3_gj5l4")
+note_text_field = NodePath("VBoxContainer/TextEdit")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/NoteEditor" unique_id=111238014]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/NoteEditor/VBoxContainer" unique_id=885004567]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="MarginContainer/NoteEditor/VBoxContainer/HBoxContainer" unique_id=1777303875]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+theme = ExtResource("4_4o1vf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_u46f5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ckllf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_a3up2")
+icon = ExtResource("5_p74wb")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Save" type="Button" parent="MarginContainer/NoteEditor/VBoxContainer/HBoxContainer" unique_id=1615962604]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
+size_flags_horizontal = 10
+theme = ExtResource("4_4o1vf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_u46f5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ckllf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_a3up2")
+icon = ExtResource("6_mp0dp")
+icon_alignment = 1
+expand_icon = true
+
+[node name="TextEdit" type="TextEdit" parent="MarginContainer/NoteEditor/VBoxContainer" unique_id=715672044]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 12
+placeholder_text = "Enter note here..."
+
+[connection signal="going_back" from="MarginContainer/NoteEditor" to="." method="_on_note_editor_going_back"]
+[connection signal="pressed" from="MarginContainer/NoteEditor/VBoxContainer/HBoxContainer/Back" to="MarginContainer/NoteEditor" method="_on_back_pressed"]
+[connection signal="pressed" from="MarginContainer/NoteEditor/VBoxContainer/HBoxContainer/Save" to="MarginContainer/NoteEditor" method="_on_save_pressed"]

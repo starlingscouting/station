@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://da5pquorgim5r" path="res://ui/common/components/scouter_selector_card/scouter_selector_card.tscn" id="4_6aqt4"]
 [ext_resource type="Texture2D" uid="uid://c4mixagfbwt68" path="res://ui/common/assets/icons/back.svg" id="4_hxit4"]
 [ext_resource type="Texture2D" uid="uid://c2fksvevik84m" path="res://ui/common/assets/icons/add.svg" id="5_aa88t"]
+[ext_resource type="PackedScene" uid="uid://c4nqstc35fovo" path="res://ui/common/components/scouter_info_section/scouter_info_section.tscn" id="6_kdv3t"]
 [ext_resource type="PackedScene" uid="uid://bob2geet4b0a3" path="res://ui/common/components/create_scouter_window/create_scouter_window.tscn" id="6_lpcfm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16gl3"]
@@ -44,7 +45,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="Scouters" type="MarginContainer" unique_id=1999860828 node_paths=PackedStringArray("scouters_list")]
+[node name="Scouters" type="MarginContainer" unique_id=1999860828 node_paths=PackedStringArray("scouters_list", "scouter_info_section")]
 custom_minimum_size = Vector2(1088, 497)
 theme_override_constants/margin_left = -16
 theme_override_constants/margin_top = -16
@@ -53,6 +54,7 @@ theme_override_constants/margin_bottom = -16
 script = ExtResource("1_fjhom")
 scouters_list = NodePath("HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer")
 scouter_selector_card_scene = ExtResource("4_6aqt4")
+scouter_info_section = NodePath("HBoxContainer/ScouterInfoSection")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2114029259]
 layout_mode = 2
@@ -113,6 +115,9 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="ScouterSelectorCard" parent="HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=87320314 instance=ExtResource("4_6aqt4")]
+layout_mode = 2
+
+[node name="ScouterInfoSection" parent="HBoxContainer" unique_id=697255352 instance=ExtResource("6_kdv3t")]
 layout_mode = 2
 
 [node name="CreateScouterWindow" parent="." unique_id=779032029 instance=ExtResource("6_lpcfm")]
