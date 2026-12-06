@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://c8hid84je4rym"]
 
-[ext_resource type="PackedScene" uid="uid://esg6qqtuv2h7" path="res://ui/scenes/main/pages/home_page.tscn" id="1_mwc4o"]
+[ext_resource type="PackedScene" uid="uid://esg6qqtuv2h7" path="res://ui/scenes/main/pages/home_page/home_page.tscn" id="1_mwc4o"]
 [ext_resource type="Script" uid="uid://buwib271dn1qj" path="res://ui/scenes/main/main.gd" id="1_wubji"]
-[ext_resource type="PackedScene" uid="uid://s1u7novhxt4s" path="res://ui/scenes/main/pages/matches_page.tscn" id="4_16gl3"]
-[ext_resource type="PackedScene" uid="uid://dp3lnh8i06b4e" path="res://ui/scenes/main/pages/leaderboard_page.tscn" id="4_gfryl"]
-[ext_resource type="PackedScene" uid="uid://87ngqmcoyqnu" path="res://ui/scenes/main/pages/scouters_page.tscn" id="4_ty66i"]
+[ext_resource type="PackedScene" uid="uid://s1u7novhxt4s" path="res://ui/scenes/main/pages/matches_page/matches_page.tscn" id="4_16gl3"]
+[ext_resource type="PackedScene" uid="uid://dp3lnh8i06b4e" path="res://ui/scenes/main/pages/leaderboard_page/leaderboard_page.tscn" id="4_gfryl"]
+[ext_resource type="PackedScene" uid="uid://87ngqmcoyqnu" path="res://ui/scenes/main/pages/scouters_page/scouters_page.tscn" id="4_ty66i"]
 [ext_resource type="PackedScene" uid="uid://baocn7kaeesi7" path="res://ui/scenes/main/pages/settings_page.tscn" id="4_vboh2"]
 [ext_resource type="PackedScene" uid="uid://ce371fw7iuxkv" path="res://ui/scenes/main/pages/transfer_page/transfer_page.tscn" id="7_unm2u"]
-[ext_resource type="PackedScene" uid="uid://by3ej2cbbfafl" path="res://ui/scenes/main/pages/teams_page.tscn" id="8_unm2u"]
+[ext_resource type="PackedScene" uid="uid://by3ej2cbbfafl" path="res://ui/scenes/main/pages/teams_page/teams_page.tscn" id="8_unm2u"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cxjfg"]
 bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)

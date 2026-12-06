@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://c4nqstc35fovo"]
+
+[ext_resource type="Script" uid="uid://bxvr5qwhefl3n" path="res://ui/scenes/main/pages/scouters_page/components/scouter_info_section/scouter_info_section.gd" id="1_2e7gj"]
+[ext_resource type="PackedScene" uid="uid://b7yew3lorla3o" path="res://ui/scenes/main/pages/scouters_page/components/scouter_match_board/scouter_match_board.tscn" id="4_quxgs"]
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="5_dkgom"]
+[ext_resource type="PackedScene" uid="uid://bctckdb20y4ir" path="res://ui/scenes/main/pages/scouters_page/components/scouter_team_notes_board/scouter_team_notes_board.tscn" id="5_quxgs"]
+[ext_resource type="Texture2D" uid="uid://co8rr2b35unyd" path="res://ui/common/assets/icons/edit.svg" id="6_vtpwl"]
+
+[sub_resource type="FontVariation" id="FontVariation_cxjfg"]
+variation_transform = Transform2D(1, 0.22, 0, 1, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_747pc"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dc7e2"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4renc"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="ScouterInfoSection" type="MarginContainer" unique_id=697255352 node_paths=PackedStringArray("scouter_match_board", "scouter_notes_board")]
+custom_minimum_size = Vector2(820, 529)
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("1_2e7gj")
+scouter_match_board = NodePath("VBoxContainer/HBoxContainer/ScouterMatchBoard")
+scouter_notes_board = NodePath("VBoxContainer/HBoxContainer/VBoxContainer/ScouterTeamNotesBoard")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=197212748]
+layout_mode = 2
+
+[node name="EditSection" type="HBoxContainer" parent="VBoxContainer" unique_id=736339750]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="VBoxContainer/EditSection" unique_id=1855383441]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.33333334)
+theme_override_fonts/font = SubResource("FontVariation_cxjfg")
+theme_override_font_sizes/font_size = 12
+text = "Incorrect information?"
+
+[node name="Button" type="Button" parent="VBoxContainer/EditSection" unique_id=1889337687]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+theme = ExtResource("5_dkgom")
+theme_override_styles/normal = SubResource("StyleBoxFlat_747pc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dc7e2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4renc")
+icon = ExtResource("6_vtpwl")
+icon_alignment = 1
+expand_icon = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=598901774]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="ScouterMatchBoard" parent="VBoxContainer/HBoxContainer" unique_id=608722798 instance=ExtResource("4_quxgs")]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=154583019]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ScouterTeamNotesBoard" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=920150737 instance=ExtResource("5_quxgs")]
+layout_mode = 2
