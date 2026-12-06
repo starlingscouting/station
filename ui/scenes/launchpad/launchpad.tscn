@@ -126,33 +126,35 @@ theme_override_font_sizes/font_size = 12
 text = "A launch file is a file that contains event data, created before an event so the Station can operate without an internet connection."
 horizontal_alignment = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" unique_id=1241242583]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" unique_id=1483378857]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -316.0
+offset_top = -150.0
+offset_right = 316.0
+offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_vertical = 3
+theme_override_constants/separation = 16
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer" unique_id=159364654]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2" unique_id=92432523]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer" unique_id=1112854802]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="CreateLaunchFile" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer" unique_id=951190560]
+[node name="CreateLaunchFile" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer" unique_id=951190560]
 custom_minimum_size = Vector2(200, 142)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_646m6")
 
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer/CreateLaunchFile" unique_id=342504838]
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/CreateLaunchFile" unique_id=342504838]
 layout_mode = 2
 theme = ExtResource("1_4yycw")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer/CreateLaunchFile" unique_id=1663206097]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/CreateLaunchFile" unique_id=1663206097]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 16
@@ -160,13 +162,13 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer/CreateLaunchFile/MarginContainer" unique_id=123663100]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/CreateLaunchFile/MarginContainer" unique_id=123663100]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer/CreateLaunchFile/MarginContainer/VBoxContainer" unique_id=736963687]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/CreateLaunchFile/MarginContainer/VBoxContainer" unique_id=736963687]
 custom_minimum_size = Vector2(64, 64)
 custom_maximum_size = Vector2(64, 64)
 layout_mode = 2
@@ -176,21 +178,21 @@ texture = ExtResource("2_23d14")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer/CreateLaunchFile/MarginContainer/VBoxContainer" unique_id=1388927597]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/CreateLaunchFile/MarginContainer/VBoxContainer" unique_id=1388927597]
 layout_mode = 2
 text = "Create launch file"
 horizontal_alignment = 1
 
-[node name="LoadLaunchFile" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer" unique_id=1875117585]
+[node name="LoadLaunchFile" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer" unique_id=1875117585]
 custom_minimum_size = Vector2(200, 142)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_646m6")
 
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer/LoadLaunchFile" unique_id=2136224426]
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/LoadLaunchFile" unique_id=2136224426]
 layout_mode = 2
 theme = ExtResource("1_4yycw")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer/LoadLaunchFile" unique_id=1813244972]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/LoadLaunchFile" unique_id=1813244972]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 16
@@ -198,13 +200,13 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer/LoadLaunchFile/MarginContainer" unique_id=1081593352]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/LoadLaunchFile/MarginContainer" unique_id=1081593352]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer/LoadLaunchFile/MarginContainer/VBoxContainer" unique_id=1720889897]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/LoadLaunchFile/MarginContainer/VBoxContainer" unique_id=1720889897]
 custom_minimum_size = Vector2(64, 64)
 custom_maximum_size = Vector2(64, 64)
 propagate_maximum_size = true
@@ -215,25 +217,21 @@ texture = ExtResource("3_lo7wf")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer/LoadLaunchFile/MarginContainer/VBoxContainer" unique_id=875124177]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/LoadLaunchFile/MarginContainer/VBoxContainer" unique_id=875124177]
 layout_mode = 2
 text = "Load launch file"
 horizontal_alignment = 1
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer" unique_id=1138891435]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="ReloadPrevious" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer2" unique_id=1832365106]
+[node name="ReloadPrevious" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer" unique_id=1832365106]
 custom_minimum_size = Vector2(200, 142)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_646m6")
 
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer2/ReloadPrevious" unique_id=1363290789]
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/ReloadPrevious" unique_id=1363290789]
 layout_mode = 2
 theme = ExtResource("1_4yycw")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer2/ReloadPrevious" unique_id=1337582773]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/ReloadPrevious" unique_id=1337582773]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 16
@@ -241,13 +239,13 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer2/ReloadPrevious/MarginContainer" unique_id=154530220]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/ReloadPrevious/MarginContainer" unique_id=154530220]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer2/ReloadPrevious/MarginContainer/VBoxContainer" unique_id=1906840989]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/ReloadPrevious/MarginContainer/VBoxContainer" unique_id=1906840989]
 custom_minimum_size = Vector2(64, 64)
 custom_maximum_size = Vector2(64, 64)
 propagate_maximum_size = true
@@ -258,21 +256,25 @@ texture = ExtResource("5_vd7k8")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer2/ReloadPrevious/MarginContainer/VBoxContainer" unique_id=1264962071]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/ReloadPrevious/MarginContainer/VBoxContainer" unique_id=1264962071]
 layout_mode = 2
 text = "Reload previous"
 horizontal_alignment = 1
 
-[node name="StartFromSampleData" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer2" unique_id=823355622]
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2" unique_id=2051507154]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="StartFromSampleData" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2" unique_id=823355622]
 custom_minimum_size = Vector2(200, 142)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_646m6")
 
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer2/StartFromSampleData" unique_id=633115477]
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromSampleData" unique_id=633115477]
 layout_mode = 2
 theme = ExtResource("1_4yycw")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer2/StartFromSampleData" unique_id=119192086]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromSampleData" unique_id=119192086]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 16
@@ -280,13 +282,13 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer2/StartFromSampleData/MarginContainer" unique_id=112708523]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromSampleData/MarginContainer" unique_id=112708523]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer2/StartFromSampleData/MarginContainer/VBoxContainer" unique_id=1485814939]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromSampleData/MarginContainer/VBoxContainer" unique_id=1485814939]
 custom_minimum_size = Vector2(64, 64)
 custom_maximum_size = Vector2(64, 64)
 propagate_maximum_size = true
@@ -297,21 +299,21 @@ texture = ExtResource("8_vd7k8")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer2/StartFromSampleData/MarginContainer/VBoxContainer" unique_id=1596252959]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromSampleData/MarginContainer/VBoxContainer" unique_id=1596252959]
 layout_mode = 2
 text = "Start from sample"
 horizontal_alignment = 1
 
-[node name="StartUsingInternet" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer" unique_id=1485958212]
-custom_minimum_size = Vector2(200, 300)
+[node name="StartUsingInternet" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2" unique_id=1485958212]
+custom_minimum_size = Vector2(200, 142)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_646m6")
 
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartUsingInternet" unique_id=707132844]
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartUsingInternet" unique_id=707132844]
 layout_mode = 2
 theme = ExtResource("1_4yycw")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartUsingInternet" unique_id=2010245444]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartUsingInternet" unique_id=2010245444]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 16
@@ -319,14 +321,14 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartUsingInternet/MarginContainer" unique_id=884402903]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartUsingInternet/MarginContainer" unique_id=884402903]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartUsingInternet/MarginContainer/VBoxContainer" unique_id=1835851746]
-custom_minimum_size = Vector2(128, 128)
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartUsingInternet/MarginContainer/VBoxContainer" unique_id=1835851746]
+custom_minimum_size = Vector2(64, 64)
 custom_maximum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -335,21 +337,21 @@ texture = ExtResource("4_646m6")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartUsingInternet/MarginContainer/VBoxContainer" unique_id=1979042835]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartUsingInternet/MarginContainer/VBoxContainer" unique_id=1979042835]
 layout_mode = 2
 text = "Start using internet"
 horizontal_alignment = 1
 
-[node name="StartFromNothing" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer" unique_id=492655247]
-custom_minimum_size = Vector2(200, 300)
+[node name="StartFromNothing" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2" unique_id=492655247]
+custom_minimum_size = Vector2(200, 142)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_646m6")
 
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing" unique_id=1528652974]
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing" unique_id=1528652974]
 layout_mode = 2
 theme = ExtResource("1_4yycw")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing" unique_id=1434531787]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing" unique_id=1434531787]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 16
@@ -357,14 +359,14 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing/MarginContainer" unique_id=1497063823]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing/MarginContainer" unique_id=1497063823]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing/MarginContainer/VBoxContainer" unique_id=2133857802]
-custom_minimum_size = Vector2(128, 128)
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing/MarginContainer/VBoxContainer" unique_id=2133857802]
+custom_minimum_size = Vector2(64, 64)
 custom_maximum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -373,12 +375,12 @@ texture = ExtResource("9_jkp1p")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing/MarginContainer/VBoxContainer" unique_id=1936800823]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing/MarginContainer/VBoxContainer" unique_id=1936800823]
 layout_mode = 2
 text = "Start from nothing"
 horizontal_alignment = 1
 
-[node name="ConfirmationDialog" type="ConfirmationDialog" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing" unique_id=999967958]
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing" unique_id=999967958]
 title = "Starling Station"
 initial_position = 1
 force_native = true
@@ -388,10 +390,10 @@ Are you sure you want to start from nothing?"
 cancel_button_text = "No"
 
 [connection signal="launch_source_selected" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" to="." method="_on_launch_source_selected"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer/CreateLaunchFile/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_create_launch_file_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer/LoadLaunchFile/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_load_launch_file_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer2/ReloadPrevious/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_reload_previous_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/VBoxContainer2/StartFromSampleData/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_start_from_sample_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartUsingInternet/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_start_using_internet_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing/ConfirmationDialog" method="popup_centered"]
-[connection signal="confirmed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/CenterContainer/HBoxContainer/StartFromNothing/ConfirmationDialog" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_start_from_nothing_confirmed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/CreateLaunchFile/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_create_launch_file_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/LoadLaunchFile/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_load_launch_file_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/ReloadPrevious/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_reload_previous_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromSampleData/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_start_from_sample_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartUsingInternet/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_start_using_internet_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing/ConfirmationDialog" method="popup_centered"]
+[connection signal="confirmed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing/ConfirmationDialog" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_start_from_nothing_confirmed"]
