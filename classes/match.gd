@@ -86,8 +86,8 @@ func to_transfer_dict() -> Dictionary:
 
 func contains_team(team: StarlingTeam) -> bool:
 	if (
-		red_alliance.teams.has(team) or
-		blue_alliance.teams.has(team)
+		red_alliance.teams.has(team.team_number) or
+		blue_alliance.teams.has(team.team_number)
 	):
 		return true
 	return false
