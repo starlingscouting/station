@@ -12,13 +12,18 @@ func _on_load_launch_file_pressed() -> void:
 	launch_source_selected.emit(2)
 
 
-func _on_start_using_internet_pressed() -> void:
+func _on_reload_previous_pressed() -> void:
 	launch_source_selected.emit(3)
 
 
-func _on_start_from_dataset_pressed() -> void:
+func _on_start_from_sample_pressed() -> void:
 	launch_source_selected.emit(4)
 
 
-func _on_start_from_nothing_confirmed() -> void:
+func _on_start_using_internet_pressed() -> void:
 	launch_source_selected.emit(5)
+
+
+func _on_start_from_nothing_confirmed() -> void:
+	launch_source_selected.emit(6)
+
