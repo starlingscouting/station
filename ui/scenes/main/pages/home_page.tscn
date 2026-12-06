@@ -289,8 +289,8 @@ text = "Settings"
 horizontal_alignment = 1
 
 [node name="Quit" type="PanelContainer" parent="." unique_id=2007685920]
-custom_minimum_size = Vector2(24, 24)
-custom_maximum_size = Vector2(-1, 24)
+custom_minimum_size = Vector2(96, 36)
+custom_maximum_size = Vector2(-1, 36)
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
