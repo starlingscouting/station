@@ -78,4 +78,5 @@ func _on_transfer_direction_selected(direction: int) -> void:
 
 
 func _on_back_pressed() -> void:
-	pass
+	# TODO: ensure transfer is stopped before going back
+	going_back.emit()
