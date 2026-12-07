@@ -83,3 +83,7 @@ func _on_leaderboard_going_back() -> void:
 
 func _on_scouters_going_back() -> void:
 	_switch_to_page(Page.HOME)
+
+
+func _on_transfer_going_back() -> void:
+	_switch_to_page(Page.HOME)

@@ -1,5 +1,7 @@
 class_name StarlingUIMainTransferPage
-extends Control
+extends PanelContainer
+
+signal going_back()
 
 enum Page {
 	TRANSFER_METHOD,
@@ -73,3 +75,7 @@ func _on_transfer_direction_selected(direction: int) -> void:
 					page_qr_transfer_to_satellite.begin_transfer()
 				TransferMethod.FILE:
 					pass
+
+
+func _on_back_pressed() -> void:
+	pass

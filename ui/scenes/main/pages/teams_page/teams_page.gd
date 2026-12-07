@@ -1,5 +1,5 @@
 class_name StarlingUIMainTeamsPage
-extends MarginContainer
+extends PanelContainer
 
 signal going_back()
 

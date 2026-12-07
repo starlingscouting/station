@@ -1,5 +1,5 @@
 class_name StarlingUIMainLeaderboardPage
-extends Control
+extends PanelContainer
 
 signal going_back()
 

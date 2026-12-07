@@ -9,18 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://ce371fw7iuxkv" path="res://ui/scenes/main/pages/transfer_page/transfer_page.tscn" id="7_unm2u"]
 [ext_resource type="PackedScene" uid="uid://by3ej2cbbfafl" path="res://ui/scenes/main/pages/teams_page/teams_page.tscn" id="8_unm2u"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cxjfg"]
-bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r2g2j"]
-bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-
 [node name="Main" type="Control" unique_id=476894284 node_paths=PackedStringArray("page_home", "page_teams", "page_matches", "page_leaderboard", "page_scouters", "page_transfer")]
 custom_minimum_size = Vector2(1152, 648)
 layout_mode = 3
@@ -30,12 +18,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_wubji")
-page_home = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Home")
-page_teams = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Teams")
-page_matches = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Matches")
-page_leaderboard = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Leaderboard")
-page_scouters = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Scouters")
-page_transfer = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Transfer")
+page_home = NodePath("MarginContainer/VBoxContainer/Content/Home")
+page_teams = NodePath("MarginContainer/VBoxContainer/Content/Teams")
+page_matches = NodePath("MarginContainer/VBoxContainer/Content/Matches")
+page_leaderboard = NodePath("MarginContainer/VBoxContainer/Content/Leaderboard")
+page_scouters = NodePath("MarginContainer/VBoxContainer/Content/Scouters")
+page_transfer = NodePath("MarginContainer/VBoxContainer/Content/Transfer")
 
 [node name="BG" type="ColorRect" parent="." unique_id=1469123541]
 layout_mode = 1
@@ -46,62 +34,39 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=757127239]
+[node name="Title" type="MarginContainer" parent="." unique_id=718521993]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_right = 1152.0
+offset_bottom = 34.0
 theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
+theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_bottom = 12
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=289882446]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Title" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=718521993]
+[node name="HBoxContainer" type="HBoxContainer" parent="Title" unique_id=1050795313]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Title" unique_id=1050795313]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Title/HBoxContainer" unique_id=1780853297]
+[node name="Label" type="Label" parent="Title/HBoxContainer" unique_id=1780853297]
 layout_mode = 2
 offset_transform_position = Vector2(8, 0)
 theme_override_font_sizes/font_size = 24
 text = "Starling Station"
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1650733155]
-layout_mode = 2
-size_flags_vertical = 3
-offset_transform_enabled = true
-theme_override_styles/panel = SubResource("StyleBoxFlat_cxjfg")
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=757127239]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -609.0
+grow_horizontal = 2
+grow_vertical = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer" unique_id=912337654]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=289882446]
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 16
 
-[node name="PanelBar" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1145581815]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_r2g2j")
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelBar" unique_id=716439923]
-layout_mode = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelBar/MarginContainer" unique_id=854082303]
-layout_mode = 2
-size_flags_horizontal = 0
-theme_override_font_sizes/font_size = 12
-text = "Station"
-
-[node name="Content" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=361196451]
+[node name="Content" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=361196451]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 16
@@ -109,39 +74,41 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="Home" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=486822163 instance=ExtResource("1_mwc4o")]
+[node name="Home" parent="MarginContainer/VBoxContainer/Content" unique_id=486822163 instance=ExtResource("1_mwc4o")]
 layout_mode = 2
 
-[node name="Teams" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1999860828 instance=ExtResource("8_unm2u")]
+[node name="Teams" parent="MarginContainer/VBoxContainer/Content" unique_id=1999860828 instance=ExtResource("8_unm2u")]
 visible = false
 layout_mode = 2
 
-[node name="Matches" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1763755910 instance=ExtResource("4_16gl3")]
+[node name="Matches" parent="MarginContainer/VBoxContainer/Content" unique_id=1763755910 instance=ExtResource("4_16gl3")]
 visible = false
 layout_mode = 2
 
-[node name="Leaderboard" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=662100148 instance=ExtResource("4_gfryl")]
+[node name="Leaderboard" parent="MarginContainer/VBoxContainer/Content" unique_id=662100148 instance=ExtResource("4_gfryl")]
 visible = false
 layout_mode = 2
 
-[node name="Scouters" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=805572969 instance=ExtResource("4_ty66i")]
+[node name="Scouters" parent="MarginContainer/VBoxContainer/Content" unique_id=805572969 instance=ExtResource("4_ty66i")]
 visible = false
 layout_mode = 2
 
-[node name="Transfer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=655244175 instance=ExtResource("7_unm2u")]
+[node name="Transfer" parent="MarginContainer/VBoxContainer/Content" unique_id=655244175 instance=ExtResource("7_unm2u")]
 visible = false
 layout_mode = 2
 
-[node name="Settings" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1564478383 instance=ExtResource("4_vboh2")]
+[node name="Settings" parent="MarginContainer/VBoxContainer/Content" unique_id=1564478383 instance=ExtResource("4_vboh2")]
 visible = false
 layout_mode = 2
 
-[connection signal="going_to_leaderboard" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Home" to="." method="_on_home_going_to_leaderboard"]
-[connection signal="going_to_matches" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Home" to="." method="_on_home_going_to_matches"]
-[connection signal="going_to_scouters" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Home" to="." method="_on_home_going_to_scouters"]
-[connection signal="going_to_teams" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Home" to="." method="_on_home_going_to_teams"]
-[connection signal="going_to_transfer" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Home" to="." method="_on_home_going_to_transfer"]
-[connection signal="going_back" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Teams" to="." method="_on_teams_going_back"]
-[connection signal="going_back" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Matches" to="." method="_on_matches_going_back"]
-[connection signal="going_back" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Leaderboard" to="." method="_on_leaderboard_going_back"]
-[connection signal="going_back" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Scouters" to="." method="_on_scouters_going_back"]
+[connection signal="going_to_leaderboard" from="MarginContainer/VBoxContainer/Content/Home" to="." method="_on_home_going_to_leaderboard"]
+[connection signal="going_to_matches" from="MarginContainer/VBoxContainer/Content/Home" to="." method="_on_home_going_to_matches"]
+[connection signal="going_to_scouters" from="MarginContainer/VBoxContainer/Content/Home" to="." method="_on_home_going_to_scouters"]
+[connection signal="going_to_settings" from="MarginContainer/VBoxContainer/Content/Home" to="." method="_on_home_going_to_settings"]
+[connection signal="going_to_teams" from="MarginContainer/VBoxContainer/Content/Home" to="." method="_on_home_going_to_teams"]
+[connection signal="going_to_transfer" from="MarginContainer/VBoxContainer/Content/Home" to="." method="_on_home_going_to_transfer"]
+[connection signal="going_back" from="MarginContainer/VBoxContainer/Content/Teams" to="." method="_on_teams_going_back"]
+[connection signal="going_back" from="MarginContainer/VBoxContainer/Content/Matches" to="." method="_on_matches_going_back"]
+[connection signal="going_back" from="MarginContainer/VBoxContainer/Content/Leaderboard" to="." method="_on_leaderboard_going_back"]
+[connection signal="going_back" from="MarginContainer/VBoxContainer/Content/Scouters" to="." method="_on_scouters_going_back"]
+[connection signal="going_back" from="MarginContainer/VBoxContainer/Content/Transfer" to="." method="_on_transfer_going_back"]

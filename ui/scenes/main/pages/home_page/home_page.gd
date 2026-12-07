@@ -1,5 +1,5 @@
 class_name StarlingUIMainHomePage
-extends Control
+extends PanelContainer
 
 signal going_to_teams()
 signal going_to_matches()
