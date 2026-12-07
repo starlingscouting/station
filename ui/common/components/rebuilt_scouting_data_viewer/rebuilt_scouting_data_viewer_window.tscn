@@ -9,7 +9,7 @@
 
 [node name="RebuiltScoutingDataViewerWindow" type="Window" unique_id=1189127114 node_paths=PackedStringArray("page_label", "previous_button", "next_button", "start_page", "auto_page", "teleop_page_1", "teleop_page_2", "teleop_page_3", "teleop_page_4", "teleop_page_5", "end_page", "notes_page")]
 oversampling_override = 1.0
-title = "Scouting record viewer - REBUILT"
+title = "Scouting record viewer (REBUILT) - Starling Station"
 initial_position = 1
 size = Vector2i(800, 450)
 visible = false
@@ -56,7 +56,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Start" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Content" unique_id=1184459122]
+[node name="Start" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Content" unique_id=1184459122 node_paths=PackedStringArray("driver_station_option")]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -66,6 +66,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 script = ExtResource("2_2ie8t")
+driver_station_option = NodePath("DriverStation/Value")
 
 [node name="SectionLabel" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Content/Start" unique_id=1343697576]
 layout_mode = 2
@@ -101,7 +102,7 @@ popup/item_1/id = 0
 popup/item_2/text = "Station 3"
 popup/item_2/id = 0
 
-[node name="Autonomous" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Content" unique_id=1437477659]
+[node name="Autonomous" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Content" unique_id=1437477659 node_paths=PackedStringArray("left_starting_position_button", "fueled_from_outpost_button", "fueled_from_depot_button", "fueled_from_center_button", "scored_spinbox", "climb_level_spinbox")]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -111,6 +112,12 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 script = ExtResource("3_mlh07")
+left_starting_position_button = NodePath("LeftStartingPosition/Value")
+fueled_from_outpost_button = NodePath("FueledFrom/OutpostValue")
+fueled_from_depot_button = NodePath("FueledFrom/DepotValue")
+fueled_from_center_button = NodePath("FueledFrom/CenterValue")
+scored_spinbox = NodePath("Scored/Value")
+climb_level_spinbox = NodePath("ClimbLevel/Value")
 
 [node name="SectionLabel" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Content/Autonomous" unique_id=523439174]
 layout_mode = 2

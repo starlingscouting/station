@@ -59,6 +59,7 @@ static func load_sample_data() -> void:
 			scouting_record.scouted_match = match_obj.match_name
 			scouting_record.scouted_team = team
 			var scouting_data: StarlingScoutingDataRebuilt = StarlingScoutingDataRebuilt.new()
+			scouting_data.driver_station = randi_range(1, 3)
 			scouting_data.auton_data.left_starting_zone = randi() % 2 == 0
 			scouting_data.auton_data.fueled_from_outpost = randi() % 2 == 0
 			scouting_data.auton_data.fueled_from_depot = randi() % 2 == 0
