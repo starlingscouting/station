@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cmqflii38igdd" path="res://ui/common/assets/icons/file.svg" id="9_if6mx"]
 [ext_resource type="Script" uid="uid://byxr86t6rh74p" path="res://ui/scenes/main/pages/transfer_page/transfer_direction_page.gd" id="9_o01nk"]
 [ext_resource type="PackedScene" uid="uid://ccxhnufg3v6cd" path="res://ui/scenes/main/pages/transfer_page/qr_transfer_to_satellite_page.tscn" id="13_3hn3w"]
+[ext_resource type="Script" uid="uid://b2dubupf05nxm" path="res://ui/scenes/main/pages/transfer_page/qr_transfer_from_satellite_page.gd" id="13_ggiwl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3hn3w"]
 bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
@@ -504,6 +505,10 @@ size_flags_vertical = 3
 
 [node name="LoadingSpinner" parent="VBoxContainer/Content/WifiTransfer/CenterContainer" unique_id=1514260520 instance=ExtResource("9_gaqg7")]
 layout_mode = 2
+
+[node name="QRTransferFromSatellite" type="Control" parent="VBoxContainer/Content" unique_id=1040105307]
+layout_mode = 2
+script = ExtResource("13_ggiwl")
 
 [node name="QRTransferToSatellite" parent="VBoxContainer/Content" unique_id=1057287024 instance=ExtResource("13_3hn3w")]
 layout_mode = 2
