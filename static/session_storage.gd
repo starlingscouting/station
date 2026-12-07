@@ -1,5 +1,11 @@
 extends Node
 
+signal conflicting_data(
+	teams: Dictionary[StarlingTeam, StarlingTeam],
+	matches: Dictionary[StarlingMatch, StarlingMatch],
+	scouting_records: Dictionary[StarlingScoutingRecord, StarlingScoutingRecord]
+)
+
 const VERSION: int = 1
 
 var teams: Dictionary[int, StarlingTeam] = {}
@@ -20,12 +26,38 @@ func from_transfer_dict(data: Dictionary) -> void:
 	var match_data_array: Array = data.get("matches", [])
 	var scouter_data_array: Array = data.get("scouters", [])
 
+	var conflicting_teams: Dictionary[StarlingTeam, StarlingTeam] = {}
+	var conflicting_matches: Dictionary[StarlingMatch, StarlingMatch] = {}
+	var conflicting_scouting_records: Dictionary[StarlingScoutingRecord, StarlingScoutingRecord] = {}
+
 	for team_data: Dictionary in team_data_array:
 		var team: StarlingTeam = StarlingTeam.from_transfer_dict(team_data)
 		if team:
 			if teams.has(team.team_number):
-				# TODO: merge
-				pass
+				var existing_team: StarlingTeam = teams[team.team_number]
+				if team.team_name != existing_team.team_name:
+					conflicting_teams.set(existing_team, team)
+					continue
+				if team.location != existing_team.location:
+					conflicting_teams.set(existing_team, team)
+					pass
+				if team.avatar_image != existing_team.avatar_image:
+					conflicting_teams.set(existing_team, team)
+					pass
+				
+				for note: StarlingTeamNote in team.notes:
+					var matching_note: StarlingTeamNote
+					for existing_note: StarlingTeamNote in existing_team.notes:
+						if (
+							note.author == existing_note.author
+							and note.team_number == existing_note.team_number
+							and note.note_content == existing_note.note_content
+						):
+							matching_note = existing_note
+							break
+					if matching_note:
+						continue
+					existing_team.notes.append(note)
 			else:
 				teams.set(team.team_number, team)
 	
@@ -33,11 +65,20 @@ func from_transfer_dict(data: Dictionary) -> void:
 		var match_obj: StarlingMatch = StarlingMatch.from_transfer_dict(match_data)
 		if match_obj:
 			if match_obj.match_identifier:
-				if matches.has(match_obj.match_identifier):
-					# TODO: merge
-					pass
+				if matches.has(match_obj.match_name):
+					var existing_match: StarlingMatch = matches[match_obj.match_name]
+					var existing_scouting_records: Array[int] = existing_match.scouting_records.keys()
+					var scouting_records: Array[int] = match_obj.scouting_records.keys()
+
+					for record: int in scouting_records:
+						if existing_scouting_records.has(record):
+							if existing_match.scouting_records[record].to_transfer_dict() != match_obj.scouting_records[record].to_transfer_dict():
+								conflicting_scouting_records.set(existing_match.scouting_records[record], match_obj.scouting_records[record])
+								continue
+						else:
+							existing_match.scouting_records.set(record, match_obj.scouting_records[record])
 				else:
-					matches.set(match_obj.match_identifier, match_obj)
+					matches.set(match_obj.match_name, match_obj)
 	
 	for scouter_data: Dictionary in scouter_data_array:
 		var scouter: StarlingScouter = StarlingScouter.from_transfer_dict(scouter_data)
@@ -47,6 +88,10 @@ func from_transfer_dict(data: Dictionary) -> void:
 		else:
 			push_error("failed to import scouter: " + scouter_data.get("uuid", "(unknown uuid)"))
 	
+	if conflicting_teams.size() > 0 or conflicting_matches.size() > 0 or conflicting_scouting_records.size() > 0:
+		conflicting_data.emit(conflicting_teams, conflicting_matches, conflicting_scouting_records)
+		return
+
 	validate_storage()
 
 
@@ -87,7 +132,7 @@ func validate_storage() -> void:
 	
 	for invalid_team: int in invalid_teams:
 		teams.erase(invalid_team)
-	
+
 	var invalid_matches: Array[String] = []
 	for match_name: String in matches.keys():
 		var match_obj: StarlingMatch = matches.get(match_name)
