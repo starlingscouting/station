@@ -505,6 +505,9 @@ size_flags_vertical = 3
 [node name="LoadingSpinner" parent="VBoxContainer/Content/WifiTransfer/CenterContainer" unique_id=1514260520 instance=ExtResource("9_gaqg7")]
 layout_mode = 2
 
+[node name="QRTransferFromSatellite" type="Control" parent="VBoxContainer/Content" unique_id=1040105307]
+layout_mode = 2
+
 [node name="QRTransferToSatellite" parent="VBoxContainer/Content" unique_id=1057287024 instance=ExtResource("13_3hn3w")]
 layout_mode = 2
 
