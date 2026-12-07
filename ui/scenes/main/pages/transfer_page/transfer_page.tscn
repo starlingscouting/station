@@ -508,7 +508,10 @@ layout_mode = 2
 
 [node name="QRTransferFromSatellite" type="Control" parent="VBoxContainer/Content" unique_id=1040105307]
 layout_mode = 2
+<<<<<<< HEAD
 script = ExtResource("13_ggiwl")
+=======
+>>>>>>> 58e4f42024f9401984b4f014f2847cb1440ef87c
 
 [node name="QRTransferToSatellite" parent="VBoxContainer/Content" unique_id=1057287024 instance=ExtResource("13_3hn3w")]
 layout_mode = 2
