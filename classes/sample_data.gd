@@ -56,7 +56,7 @@ static func load_sample_data() -> void:
 		for team: int in red_alliance.teams:
 			var scouting_record: StarlingScoutingRecord = StarlingScoutingRecord.new()
 			scouting_record.scouter = StarlingSessionStorage.scouters.keys()[randi_range(0, StarlingSessionStorage.scouters.size() - 1)]
-			scouting_record.scouted_match = match_obj.match_identifier
+			scouting_record.scouted_match = match_obj.match_name
 			scouting_record.scouted_team = team
 			var scouting_data: StarlingScoutingDataRebuilt = StarlingScoutingDataRebuilt.new()
 			scouting_data.auton_data.left_starting_zone = randi() % 2 == 0
@@ -96,7 +96,7 @@ static func load_sample_data() -> void:
 		for team: int in blue_alliance.teams:
 			var scouting_record: StarlingScoutingRecord = StarlingScoutingRecord.new()
 			scouting_record.scouter = StarlingSessionStorage.scouters.keys()[randi_range(0, StarlingSessionStorage.scouters.size() - 1)]
-			scouting_record.scouted_match = match_obj.match_identifier
+			scouting_record.scouted_match = match_obj.match_name
 			scouting_record.scouted_team = team
 			var scouting_data: StarlingScoutingDataRebuilt = StarlingScoutingDataRebuilt.new()
 			scouting_data.auton_data.left_starting_zone = randi() % 2 == 0
@@ -133,4 +133,4 @@ static func load_sample_data() -> void:
 			scouting_record.scouting_data = scouting_data
 			match_obj.scouting_records.set(team, scouting_record)
 		
-		StarlingSessionStorage.matches.set(match_obj.match_identifier, match_obj)				
+		StarlingSessionStorage.matches.set(match_obj.match_name, match_obj)				

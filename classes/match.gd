@@ -4,6 +4,7 @@ extends RefCounted
 const VERSION: int = 3
 
 var match_identifier: StarlingMatchIdentifier
+
 var match_name: String:
 	get:
 		if match_identifier != null:
@@ -18,6 +19,26 @@ var match_name: String:
 			return comp_level_str + str(match_identifier.match_number)
 		else:
 			return ""
+	set(new_name):
+		var parts: PackedStringArray = new_name.split(" ")
+		var comp_level: StarlingMatchIdentifier.CompLevel
+		match parts[0]:
+			"Qual":
+				comp_level = StarlingMatchIdentifier.CompLevel.QUALIFICATION
+			"Semi":
+				comp_level = StarlingMatchIdentifier.CompLevel.SEMIFINAL
+			"Final":
+				comp_level = StarlingMatchIdentifier.CompLevel.FINAL
+		var match_number: int = int(parts[1])
+		if match_identifier != null and (match_identifier.comp_level != comp_level or match_identifier.match_number != match_number):
+			push_error("cannot set match name to something that does not match the identifier.")
+			return
+		var new_match_identifier: StarlingMatchIdentifier = StarlingMatchIdentifier.new()
+		new_match_identifier.comp_level = comp_level
+		new_match_identifier.match_number = match_number
+		match_identifier = new_match_identifier
+		match_name = new_name
+
 var red_alliance: StarlingMatchAlliance
 var blue_alliance: StarlingMatchAlliance
 var winning_alliance: StarlingEnums.AllianceColor
@@ -52,11 +73,7 @@ static func from_tba_dict(data: Dictionary) -> StarlingMatch:
 static func from_transfer_dict(data: Dictionary) -> StarlingMatch:
 	var match_obj: StarlingMatch = StarlingMatch.new()
 	
-	var match_identifier_data: Dictionary = data.get("match_identifier", {})
-	if not match_identifier_data.is_empty():
-		match_obj.match_identifier = StarlingMatchIdentifier.from_transfer_dict(match_identifier_data)
-	else:
-		return
+	match_obj.match_name = data.get("match_name", "")
 
 	match_obj.winning_alliance = data.get("winning_alliance", StarlingEnums.AllianceColor.RED)
 	match_obj.start_timestamp = data.get("start_timestamp", 0)
@@ -69,6 +86,20 @@ static func from_transfer_dict(data: Dictionary) -> StarlingMatch:
 	if not blue_alliance_data.is_empty():
 		match_obj.blue_alliance = StarlingMatchAlliance.from_transfer_dict(blue_alliance_data)
 	
+	var scouting_records_data: Dictionary = data.get("scouting_records", {})
+	print("keys: ", scouting_records_data.keys())
+
+	if not scouting_records_data.is_empty():
+		for scouting_record_team_number: int in scouting_records_data.keys():
+			var scouting_record_data: Dictionary = scouting_records_data[scouting_record_team_number]
+			var scouting_record: StarlingScoutingRecord = StarlingScoutingRecord.from_transfer_dict(scouting_record_data)
+			if scouting_record.scouted_match:
+				match_obj.scouting_records.set(scouting_record_team_number, scouting_record)
+			else:
+				printerr("failed to import scouting record for team ", str(scouting_record_team_number), " in match ", match_obj.match_name)
+				continue
+	
+	print("scouting records: ", str(match_obj.scouting_records.keys().size()))
 	return match_obj
 
 
@@ -82,13 +113,13 @@ func to_transfer_dict() -> Dictionary:
 
 	return {
 		"version": VERSION,
-		"match_identifier": match_identifier.to_transfer_dict() if match_identifier != null else {},
+		"match_name": match_name,
 		"red_alliance": red_alliance.to_transfer_dict() if red_alliance != null else {},
 		"blue_alliance": blue_alliance.to_transfer_dict() if blue_alliance != null else {},
 		"winning_alliance": winning_alliance,
 		"start_timestamp": start_timestamp,
 		"end_timestamp": end_timestamp,
-		"scouting_records": scouting_records_data
+		"scouting_records": scouting_records_data,
 	}
 
 

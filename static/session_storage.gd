@@ -3,7 +3,7 @@ extends Node
 const VERSION: int = 1
 
 var teams: Dictionary[int, StarlingTeam] = {}
-var matches: Dictionary[StarlingMatchIdentifier, StarlingMatch] = {}
+var matches: Dictionary[String, StarlingMatch] = {}
 var scouters: Dictionary[String, StarlingScouter] = {}
 
 
@@ -88,21 +88,13 @@ func validate_storage() -> void:
 	for invalid_team: int in invalid_teams:
 		teams.erase(invalid_team)
 	
-	var invalid_match_identifiers: Array[StarlingMatchIdentifier] = []
-	for match_identifier: StarlingMatchIdentifier in matches.keys():
-		if not match_identifier.validate_match_identifier():
-			invalid_match_identifiers.append(match_identifier)
-	
-	for invalid_match_identifier: StarlingMatchIdentifier in invalid_match_identifiers:
-		matches.erase(invalid_match_identifier)
-
-	var invalid_matches: Array[StarlingMatchIdentifier] = []
-	for match_identifier: StarlingMatchIdentifier in matches.keys():
-		var match_obj: StarlingMatch = matches.get(match_identifier)
+	var invalid_matches: Array[String] = []
+	for match_name: String in matches.keys():
+		var match_obj: StarlingMatch = matches.get(match_name)
 		if match_obj == null or not match_obj.validate_match():
-			invalid_matches.append(match_identifier)
+			invalid_matches.append(match_name)
 	
-	for invalid_match: StarlingMatchIdentifier in invalid_matches:
+	for invalid_match: String in invalid_matches:
 		matches.erase(invalid_match)
 	
 	var invalid_scouters: Array[String] = []
