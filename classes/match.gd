@@ -1,7 +1,7 @@
 class_name StarlingMatch
 extends RefCounted
 
-const VERSION: int = 2
+const VERSION: int = 3
 
 var match_identifier: StarlingMatchIdentifier
 var match_name: String:
@@ -73,6 +73,13 @@ static func from_transfer_dict(data: Dictionary) -> StarlingMatch:
 
 
 func to_transfer_dict() -> Dictionary:
+	var scouting_records_data: Dictionary[int, Dictionary] = {}
+
+	for scouting_record_team_number: int in scouting_records.keys():
+		var scouting_record: StarlingScoutingRecord = scouting_records[scouting_record_team_number]
+		var scouting_record_data: Dictionary = scouting_record.to_transfer_dict()
+		scouting_records_data.set(scouting_record_team_number, scouting_record_data)
+
 	return {
 		"version": VERSION,
 		"match_identifier": match_identifier.to_transfer_dict() if match_identifier != null else {},
@@ -81,6 +88,7 @@ func to_transfer_dict() -> Dictionary:
 		"winning_alliance": winning_alliance,
 		"start_timestamp": start_timestamp,
 		"end_timestamp": end_timestamp,
+		"scouting_records": scouting_records_data
 	}
 
 
