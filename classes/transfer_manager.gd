@@ -81,16 +81,18 @@ func load_incoming_data(incoming: Dictionary) -> void:
 	
 	StarlingSessionStorage.from_transfer_dict(data_to_load, StarlingSessionStorage.ConflictResolutionMode.OVERWRITE_EXISTING)
 
+	return
+
 
 static func from_save_file() -> Error:
-	return from_file("user://starling_temporary_storage.strl")
+	return await from_file("user://starling_temporary_storage.strl")
 
 
 static func to_save_file() -> Error:
 	return to_file("user://starling_temporary_storage.strl")
 
 
-static func from_file(path: String) -> Error:
+static func from_file(path: String, transfer_manager: StarlingTransferManager = null) -> Error:
 	if not FileAccess.file_exists(path):
 		printerr("file does not exist.")
 		return Error.ERR_FILE_NOT_FOUND
@@ -102,7 +104,10 @@ static func from_file(path: String) -> Error:
 	
 	var session_storage: Dictionary = file.get_var()
 
-	StarlingSessionStorage.from_transfer_dict(session_storage)
+	if path == "user://starling_temporary_storage.strl":
+		StarlingSessionStorage.from_transfer_dict(session_storage)
+	else:
+		await transfer_manager.load_incoming_data(session_storage)
 
 	return OK
 
