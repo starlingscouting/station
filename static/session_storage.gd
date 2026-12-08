@@ -1,10 +1,12 @@
 extends Node
 
-signal conflicting_data(
-	teams: Dictionary[StarlingTeam, StarlingTeam],
-	matches: Dictionary[StarlingMatch, StarlingMatch],
-	scouting_records: Dictionary[StarlingScoutingRecord, StarlingScoutingRecord]
-)
+## Modes for resolving conflict when using [method from_transfer_dict()].
+enum ConflictResolutionMode {
+	## The calling [StarlingTransferManager] will prompt the user to resolve a conflict if one exists.
+	PROMPT,
+	## If a conflict exists, the incoming data will overwrite the existing data.
+	OVERWRITE_EXISTING,
+}
 
 const VERSION: int = 1
 
@@ -17,10 +19,9 @@ func _ready() -> void:
 	StarlingNetworkTransferManager.exchange_handler = _on_satellite_wifi_exchange
 
 
-func from_transfer_dict(data: Dictionary) -> void:
-	if data.get("version", 0) != VERSION:
-		push_error("cannot load storage from datatype version " + str(data.get("version", 0)))
-		return
+## Loads data into storage. Returns conflicting data (which is empty if [param conflict_resolution_mode] is not set to [code]PROMPT[/code])
+func from_transfer_dict(data: Dictionary, conflict_resolution_mode: ConflictResolutionMode = ConflictResolutionMode.PROMPT) -> Dictionary[String, Dictionary]:
+	assert(data.get("version", 0) == VERSION, "cannot load storage from datatype version " + str(data.get("version", 0)))
 
 	var team_data_array: Array = data.get("teams", [])
 	var match_data_array: Array = data.get("matches", [])
@@ -36,14 +37,23 @@ func from_transfer_dict(data: Dictionary) -> void:
 			if teams.has(team.team_number):
 				var existing_team: StarlingTeam = teams[team.team_number]
 				if team.team_name != existing_team.team_name:
-					conflicting_teams.set(existing_team, team)
-					continue
+					if conflict_resolution_mode == ConflictResolutionMode.OVERWRITE_EXISTING:
+						existing_team.team_name = team.team_name
+					elif conflict_resolution_mode == ConflictResolutionMode.PROMPT:
+						conflicting_teams.set(existing_team, team)
+						continue
 				if team.location != existing_team.location:
-					conflicting_teams.set(existing_team, team)
-					pass
+					if conflict_resolution_mode == ConflictResolutionMode.OVERWRITE_EXISTING:
+						existing_team.location = team.location
+					elif conflict_resolution_mode == ConflictResolutionMode.PROMPT:
+						conflicting_teams.set(existing_team, team)
+						continue
 				if team.avatar_image != existing_team.avatar_image:
-					conflicting_teams.set(existing_team, team)
-					pass
+					if conflict_resolution_mode == ConflictResolutionMode.OVERWRITE_EXISTING:
+						existing_team.avatar_image = team.avatar_image
+					elif conflict_resolution_mode == ConflictResolutionMode.PROMPT:
+						conflicting_teams.set(existing_team, team)
+						continue
 				
 				for note: StarlingTeamNote in team.notes:
 					var matching_note: StarlingTeamNote
@@ -73,8 +83,11 @@ func from_transfer_dict(data: Dictionary) -> void:
 					for record: int in scouting_records:
 						if existing_scouting_records.has(record):
 							if existing_match.scouting_records[record].to_transfer_dict() != match_obj.scouting_records[record].to_transfer_dict():
-								conflicting_scouting_records.set(existing_match.scouting_records[record], match_obj.scouting_records[record])
-								continue
+								if conflict_resolution_mode == ConflictResolutionMode.OVERWRITE_EXISTING:
+									existing_match.scouting_records[record] = match_obj.scouting_records[record]
+								elif conflict_resolution_mode == ConflictResolutionMode.PROMPT:
+									conflicting_scouting_records.set(existing_match.scouting_records[record], match_obj.scouting_records[record])
+									continue
 						else:
 							existing_match.scouting_records.set(record, match_obj.scouting_records[record])
 				else:
@@ -87,14 +100,17 @@ func from_transfer_dict(data: Dictionary) -> void:
 				scouters.set(scouter.uuid, scouter)
 		else:
 			push_error("failed to import scouter: " + scouter_data.get("uuid", "(unknown uuid)"))
-	
-	if conflicting_teams.size() > 0 or conflicting_matches.size() > 0 or conflicting_scouting_records.size() > 0:
-		conflicting_data.emit(conflicting_teams, conflicting_matches, conflicting_scouting_records)
-		return
 
 	validate_storage()
 
+	return {
+		"teams": conflicting_teams,
+		"matches": conflicting_matches,
+		"scouting_records": conflicting_scouting_records,
+	}
 
+
+## Returns storage as transfer dictionary.
 func to_transfer_dict() -> Dictionary:
 	var team_data_array: Array[Dictionary] = []
 	
@@ -123,6 +139,7 @@ func to_transfer_dict() -> Dictionary:
 	}
 
 
+## Removes invalid data from storage.
 func validate_storage() -> void:
 	var invalid_teams: Array[int] = []
 	for team_number: int in teams.keys():

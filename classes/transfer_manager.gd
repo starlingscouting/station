@@ -1,4 +1,85 @@
 class_name StarlingTransferManager
+extends Node
+
+@export var team_conflict_resolver: Control
+@export var match_conflict_resolver: Control
+@export var scouting_record_conflict_resolver: Control
+
+
+func load_incoming_data(incoming: Dictionary) -> void:
+	var conflicting_data: Dictionary[String, Dictionary] = StarlingSessionStorage.from_transfer_dict(incoming)
+	
+	var conflicting_teams: Dictionary[StarlingTeam, StarlingTeam] = conflicting_data.get("teams", {})
+	var conflicting_matches: Dictionary[StarlingMatch, StarlingMatch] = conflicting_data.get("matches", {})
+	var conflicting_scouting_records: Dictionary[StarlingScoutingRecord, StarlingScoutingRecord] = conflicting_data.get("scouting_records", {})
+
+	var teams_to_keep: Array[StarlingTeam] = []
+	var teams_to_overwrite: Array[StarlingTeam] = []
+	var matches_to_keep: Array[StarlingMatch] = []
+	var matches_to_overwrite: Array[StarlingMatch] = []
+	var scouting_records_to_keep: Array[StarlingScoutingRecord] = []
+	var scouting_records_to_overwrite: Array[StarlingScoutingRecord] = []
+
+	for conflicting_team: StarlingTeam in conflicting_teams.keys():
+		# TODO: show conflict resolver
+		var resolver_response: int = 1 # TODO: await conflict resolver response
+		match resolver_response:
+			1:
+				teams_to_keep.append(conflicting_team)
+			2:
+				teams_to_overwrite.append(conflicting_teams[conflicting_team])
+			_:
+				push_error("unexpected response from team resolver: ", resolver_response)
+	
+	for conflicting_match: StarlingMatch in conflicting_matches.keys():
+		# TODO: show conflict resolver
+		var resolver_response: int = 1 # TODO: await conflict resolver response
+		match resolver_response:
+			1:
+				matches_to_keep.append(conflicting_match)
+			2:
+				matches_to_overwrite.append(conflicting_matches[conflicting_match])
+			_:
+				push_error("unexpected response from match resolver: ", resolver_response)
+	
+	for conflicting_scouting_record: StarlingScoutingRecord in conflicting_scouting_records.keys():
+		# TODO: show conflict resolver
+		var resolver_response: int = 1 # TODO: await conflict resolver response
+		match resolver_response:
+			1:
+				scouting_records_to_keep.append(conflicting_scouting_record)
+			2:
+				scouting_records_to_overwrite.append(conflicting_scouting_records[conflicting_scouting_record])
+			_:
+				push_error("unexpected response from scouting record resolver: ", resolver_response)
+
+	var data_to_load: Dictionary[String, Array]
+
+	data_to_load.set("teams", [])
+	data_to_load.set("matches", [])
+	data_to_load.set("scouters", [])
+
+	for team: StarlingTeam in teams_to_keep:
+		data_to_load["teams"].append(team.to_transfer_dict())
+
+	for match_obj: StarlingMatch in matches_to_keep:
+		for scouting_record: StarlingScoutingRecord in scouting_records_to_overwrite:
+			if scouting_record.scouted_match == match_obj.match_name:
+				match_obj.scouting_records.set(scouting_record.scouted_team, scouting_record)
+		
+		data_to_load["matches"].append(match_obj.to_transfer_dict())
+	
+	for team: StarlingTeam in teams_to_overwrite:
+		data_to_load["teams"].append(team.to_transfer_dict())
+	
+	for match_obj: StarlingMatch in matches_to_overwrite:
+		for scouting_record: StarlingScoutingRecord in scouting_records_to_keep:
+			if scouting_record.scouted_match == match_obj.match_name:
+				match_obj.scouting_records.set(scouting_record.scouted_team, scouting_record)
+		
+		data_to_load["matches"].append(match_obj.to_transfer_dict())
+	
+	StarlingSessionStorage.from_transfer_dict(data_to_load, StarlingSessionStorage.ConflictResolutionMode.OVERWRITE_EXISTING)
 
 
 static func from_save_file() -> Error:
