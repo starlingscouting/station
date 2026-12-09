@@ -15,13 +15,16 @@
 [ext_resource type="PackedScene" uid="uid://ccxhnufg3v6cd" path="res://ui/scenes/main/pages/transfer_page/qr_transfer_to_satellite_page.tscn" id="13_3hn3w"]
 [ext_resource type="Script" uid="uid://b2dubupf05nxm" path="res://ui/scenes/main/pages/transfer_page/qr_transfer_from_satellite_page.gd" id="13_ggiwl"]
 [ext_resource type="Texture2D" uid="uid://bmoribi5mi5um" path="res://ui/common/assets/icons/team.svg" id="15_o01nk"]
+[ext_resource type="Script" uid="uid://5jt34ty1m10o" path="res://ui/scenes/main/pages/transfer_page/team_conflict_detected_page.gd" id="15_peomv"]
 [ext_resource type="Texture2D" uid="uid://ctdi17yi1px36" path="res://ui/common/assets/icons/hashtag.svg" id="16_gj2vt"]
 [ext_resource type="Texture2D" uid="uid://u1qnwt8r44d3" path="res://ui/common/assets/icons/home_location.svg" id="17_p40s3"]
 [ext_resource type="Texture2D" uid="uid://gh3l03l5bcys" path="res://ui/common/assets/icons/match.svg" id="18_3wlm2"]
+[ext_resource type="Script" uid="uid://dde3nm0yy6fr3" path="res://ui/scenes/main/pages/transfer_page/match_conflict_detected_page.gd" id="19_3dsge"]
 [ext_resource type="PackedScene" uid="uid://d0ivri2y1n6mj" path="res://ui/common/components/team_slot/team_slot.tscn" id="19_pwbqj"]
 [ext_resource type="Texture2D" uid="uid://bh6vrini2fcor" path="res://ui/common/assets/icons/scouting_record.svg" id="20_mvpom"]
-[ext_resource type="Texture2D" uid="uid://ck0m5kd867ssj" path="res://ui/common/assets/icons/person.svg" id="21_h7m7x"]
+[ext_resource type="Script" uid="uid://qy0as20blwgn" path="res://ui/scenes/main/pages/transfer_page/scouting_record_conflict_detected_page.gd" id="22_b4sf8"]
 [ext_resource type="PackedScene" uid="uid://dsojt2salvfrd" path="res://ui/common/components/rebuilt_scouting_data_viewer/rebuilt_scouting_data_viewer_window.tscn" id="22_h7m7x"]
+[ext_resource type="Script" uid="uid://dfumjq3onkbhi" path="res://classes/transfer_manager.gd" id="25_peomv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3hn3w"]
 bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
@@ -92,16 +95,21 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="TransferPage" type="PanelContainer" unique_id=681526923 node_paths=PackedStringArray("page_transfer_method", "page_transfer_direction", "page_wifi_transfer", "page_qr_transfer_to_satellite")]
+[node name="TransferPage" type="PanelContainer" unique_id=681526923 node_paths=PackedStringArray("transfer_manager", "page_transfer_method", "page_transfer_direction", "page_wifi_transfer", "page_qr_transfer_from_satellite", "page_qr_transfer_to_satellite", "page_team_conflict_resolver", "page_match_conflict_resolver", "page_scouting_record_conflict_resolver")]
 custom_minimum_size = Vector2(1120, 577)
 size_flags_vertical = 3
 offset_transform_enabled = true
 theme_override_styles/panel = SubResource("StyleBoxFlat_3hn3w")
 script = ExtResource("1_682ga")
+transfer_manager = NodePath("StarlingTransferManager")
 page_transfer_method = NodePath("VBoxContainer/Content/TransferMethod")
 page_transfer_direction = NodePath("VBoxContainer/Content/TransferDirection")
 page_wifi_transfer = NodePath("VBoxContainer/Content/WifiTransfer")
+page_qr_transfer_from_satellite = NodePath("VBoxContainer/Content/QRTransferFromSatellite")
 page_qr_transfer_to_satellite = NodePath("VBoxContainer/Content/QRTransferToSatellite")
+page_team_conflict_resolver = NodePath("VBoxContainer/Content/TeamConflictResolver")
+page_match_conflict_resolver = NodePath("VBoxContainer/Content/MatchConflictResolver")
+page_scouting_record_conflict_resolver = NodePath("VBoxContainer/Content/ScoutingRecordConflictResolver")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=52095421]
 layout_mode = 2
@@ -541,11 +549,12 @@ script = ExtResource("13_ggiwl")
 [node name="QRTransferToSatellite" parent="VBoxContainer/Content" unique_id=1057287024 instance=ExtResource("13_3hn3w")]
 layout_mode = 2
 
-[node name="TeamConflictDetected" type="Control" parent="VBoxContainer/Content" unique_id=421419041]
+[node name="TeamConflictResolver" type="Control" parent="VBoxContainer/Content" unique_id=421419041]
 visible = false
 layout_mode = 2
+script = ExtResource("15_peomv")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/TeamConflictDetected" unique_id=870763919]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/TeamConflictResolver" unique_id=870763919]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -553,14 +562,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Content/TeamConflictDetected/VBoxContainer" unique_id=340865884]
+[node name="Label" type="Label" parent="VBoxContainer/Content/TeamConflictResolver/VBoxContainer" unique_id=340865884]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "A team stored on the Satellite conflicts with a team stored on the Station.
 Select one of them to keep."
 horizontal_alignment = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/TeamConflictDetected" unique_id=1849647812]
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/TeamConflictResolver" unique_id=1849647812]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -568,181 +577,182 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer" unique_id=831100694]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer" unique_id=831100694]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="StationTeam" type="VBoxContainer" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer" unique_id=1700859732]
+[node name="StationTeam" type="VBoxContainer" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer" unique_id=1700859732]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="ConflictingTeamCard" type="PanelContainer" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/StationTeam" unique_id=1977279840]
+[node name="ConflictingTeamCard" type="PanelContainer" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam" unique_id=1977279840]
 custom_minimum_size = Vector2(200, 300)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_p40s3")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard" unique_id=1206230118]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard" unique_id=1206230118]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer" unique_id=661376578]
+[node name="Label" type="Label" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer" unique_id=661376578]
 layout_mode = 2
 text = "Station"
 horizontal_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer" unique_id=1470170497]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer" unique_id=1470170497]
 custom_minimum_size = Vector2(96, 96)
 custom_maximum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("15_o01nk")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer" unique_id=298334564]
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer" unique_id=298334564]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer" unique_id=1375476993]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer" unique_id=1375476993]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 0
 
-[node name="Name" type="Label" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1559095557]
+[node name="Name" type="Label" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1559095557]
 layout_mode = 2
 text = "Team Name"
 horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=353887462]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=353887462]
 layout_mode = 2
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=677405110]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=677405110]
 custom_minimum_size = Vector2(17, 17)
 custom_maximum_size = Vector2(17, 17)
 layout_mode = 2
 texture = ExtResource("16_gj2vt")
 
-[node name="Number" type="Label" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=2102566074]
+[node name="Number" type="Label" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=2102566074]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "####"
 vertical_alignment = 1
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1506209921]
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1506209921]
 layout_mode = 2
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2" unique_id=1100968421]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2" unique_id=1100968421]
 custom_minimum_size = Vector2(17, 17)
 custom_maximum_size = Vector2(17, 17)
 layout_mode = 2
 texture = ExtResource("17_p40s3")
 
-[node name="Location" type="Label" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2" unique_id=1143528653]
+[node name="Location" type="Label" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2" unique_id=1143528653]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Location"
 vertical_alignment = 1
 
-[node name="NoteCount" type="Label" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=165056374]
+[node name="NoteCount" type="Label" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=165056374]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "# notes"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/StationTeam" unique_id=830202806]
+[node name="Button" type="Button" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam" unique_id=830202806]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 theme = ExtResource("1_78dkv")
 text = "Select"
 
-[node name="SatelliteTeam" type="VBoxContainer" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer" unique_id=1172271942]
+[node name="SatelliteTeam" type="VBoxContainer" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer" unique_id=1172271942]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="ConflictingTeamCard" type="PanelContainer" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/SatelliteTeam" unique_id=377806038]
+[node name="ConflictingTeamCard" type="PanelContainer" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam" unique_id=377806038]
 custom_minimum_size = Vector2(200, 300)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_3wlm2")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard" unique_id=1512957957]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard" unique_id=1512957957]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer" unique_id=1498324335]
+[node name="Label" type="Label" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer" unique_id=1498324335]
 layout_mode = 2
 text = "Satellite"
 horizontal_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer" unique_id=603122218]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer" unique_id=603122218]
 custom_minimum_size = Vector2(96, 96)
 custom_maximum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("15_o01nk")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer" unique_id=704446213]
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer" unique_id=704446213]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer" unique_id=642396458]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer" unique_id=642396458]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 0
 
-[node name="Name" type="Label" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1782719314]
+[node name="Name" type="Label" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1782719314]
 layout_mode = 2
 text = "Team Name"
 horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1996779288]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1996779288]
 layout_mode = 2
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=509866629]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=509866629]
 custom_minimum_size = Vector2(17, 17)
 custom_maximum_size = Vector2(17, 17)
 layout_mode = 2
 texture = ExtResource("16_gj2vt")
 
-[node name="Number" type="Label" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=233232764]
+[node name="Number" type="Label" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=233232764]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "####"
 vertical_alignment = 1
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1582582494]
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1582582494]
 layout_mode = 2
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2" unique_id=1063514931]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2" unique_id=1063514931]
 custom_minimum_size = Vector2(17, 17)
 custom_maximum_size = Vector2(17, 17)
 layout_mode = 2
 texture = ExtResource("17_p40s3")
 
-[node name="Location" type="Label" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2" unique_id=860711592]
+[node name="Location" type="Label" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2" unique_id=860711592]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Location"
 vertical_alignment = 1
 
-[node name="NoteCount" type="Label" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=102161768]
+[node name="NoteCount" type="Label" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=102161768]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "# notes"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer/Content/TeamConflictDetected/CenterContainer/HBoxContainer/SatelliteTeam" unique_id=521514405]
+[node name="Button" type="Button" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam" unique_id=521514405]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 theme = ExtResource("1_78dkv")
 text = "Select"
 
-[node name="MatchConflictDetected" type="Control" parent="VBoxContainer/Content" unique_id=2006794675]
+[node name="MatchConflictResolver" type="Control" parent="VBoxContainer/Content" unique_id=2006794675]
 visible = false
 layout_mode = 2
+script = ExtResource("19_3dsge")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/MatchConflictDetected" unique_id=666637013]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/MatchConflictResolver" unique_id=666637013]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -750,14 +760,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Content/MatchConflictDetected/VBoxContainer" unique_id=424838751]
+[node name="Label" type="Label" parent="VBoxContainer/Content/MatchConflictResolver/VBoxContainer" unique_id=424838751]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "A match stored on the Satellite conflicts with a match stored on the Station.
 Select one of them to keep."
 horizontal_alignment = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/MatchConflictDetected" unique_id=649040838]
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/MatchConflictResolver" unique_id=649040838]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -765,122 +775,128 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer" unique_id=272975618]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer" unique_id=272975618]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="StationMatch" type="VBoxContainer" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer" unique_id=1635825429]
+[node name="StationMatch" type="VBoxContainer" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer" unique_id=1635825429]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="ConflictingMatchCard" type="PanelContainer" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/StationMatch" unique_id=396505491]
+[node name="ConflictingMatchCard" type="PanelContainer" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/StationMatch" unique_id=396505491]
 custom_minimum_size = Vector2(250, 300)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_p40s3")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/StationMatch/ConflictingMatchCard" unique_id=1370332896]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/StationMatch/ConflictingMatchCard" unique_id=1370332896]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/StationMatch/ConflictingMatchCard/VBoxContainer" unique_id=1673744156]
+[node name="Label" type="Label" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/StationMatch/ConflictingMatchCard/VBoxContainer" unique_id=1673744156]
 layout_mode = 2
 text = "Station"
 horizontal_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/StationMatch/ConflictingMatchCard/VBoxContainer" unique_id=2039984874]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/StationMatch/ConflictingMatchCard/VBoxContainer" unique_id=2039984874]
 custom_minimum_size = Vector2(96, 96)
 custom_maximum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("18_3wlm2")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/StationMatch/ConflictingMatchCard/VBoxContainer" unique_id=632162807]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/StationMatch/ConflictingMatchCard/VBoxContainer" unique_id=632162807]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 4
 
-[node name="Name" type="Label" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/StationMatch/ConflictingMatchCard/VBoxContainer/VBoxContainer" unique_id=6244829]
+[node name="Name" type="Label" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/StationMatch/ConflictingMatchCard/VBoxContainer/VBoxContainer" unique_id=6244829]
 layout_mode = 2
 text = "Match Name"
 horizontal_alignment = 1
 
-[node name="TeamSlots" type="HBoxContainer" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/StationMatch/ConflictingMatchCard/VBoxContainer/VBoxContainer" unique_id=1074680904]
+[node name="TeamSlots" type="HBoxContainer" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/StationMatch/ConflictingMatchCard/VBoxContainer/VBoxContainer" unique_id=1074680904]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="TeamSlot" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/StationMatch/ConflictingMatchCard/VBoxContainer/VBoxContainer/TeamSlots" unique_id=782332578 instance=ExtResource("19_pwbqj")]
+[node name="TeamSlot" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/StationMatch/ConflictingMatchCard/VBoxContainer/VBoxContainer/TeamSlots" unique_id=782332578 instance=ExtResource("19_pwbqj")]
 layout_mode = 2
 
-[node name="Winner" type="Label" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/StationMatch/ConflictingMatchCard/VBoxContainer/VBoxContainer" unique_id=1695916328]
+[node name="Winner" type="Label" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/StationMatch/ConflictingMatchCard/VBoxContainer/VBoxContainer" unique_id=1695916328]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Winner: Red"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/StationMatch" unique_id=1614415196]
+[node name="Button" type="Button" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/StationMatch" unique_id=1614415196]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 theme = ExtResource("1_78dkv")
 text = "Select"
 
-[node name="SatelliteMatch" type="VBoxContainer" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer" unique_id=742707542]
+[node name="SatelliteMatch" type="VBoxContainer" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer" unique_id=742707542]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="ConflictingMatchCard" type="PanelContainer" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/SatelliteMatch" unique_id=385785668]
+[node name="ConflictingMatchCard" type="PanelContainer" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/SatelliteMatch" unique_id=385785668]
 custom_minimum_size = Vector2(250, 300)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_3wlm2")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/SatelliteMatch/ConflictingMatchCard" unique_id=1914258704]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/SatelliteMatch/ConflictingMatchCard" unique_id=1914258704]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/SatelliteMatch/ConflictingMatchCard/VBoxContainer" unique_id=574750385]
+[node name="Label" type="Label" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/SatelliteMatch/ConflictingMatchCard/VBoxContainer" unique_id=574750385]
 layout_mode = 2
 text = "Satellite"
 horizontal_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/SatelliteMatch/ConflictingMatchCard/VBoxContainer" unique_id=925219323]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/SatelliteMatch/ConflictingMatchCard/VBoxContainer" unique_id=925219323]
 custom_minimum_size = Vector2(96, 96)
 custom_maximum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("18_3wlm2")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/SatelliteMatch/ConflictingMatchCard/VBoxContainer" unique_id=561863774]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/SatelliteMatch/ConflictingMatchCard/VBoxContainer" unique_id=561863774]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 4
 
-[node name="Name" type="Label" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/SatelliteMatch/ConflictingMatchCard/VBoxContainer/VBoxContainer" unique_id=1433869740]
+[node name="Name" type="Label" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/SatelliteMatch/ConflictingMatchCard/VBoxContainer/VBoxContainer" unique_id=1433869740]
 layout_mode = 2
 text = "Match Name"
 horizontal_alignment = 1
 
-[node name="TeamSlots" type="HBoxContainer" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/SatelliteMatch/ConflictingMatchCard/VBoxContainer/VBoxContainer" unique_id=782910978]
+[node name="TeamSlots" type="HBoxContainer" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/SatelliteMatch/ConflictingMatchCard/VBoxContainer/VBoxContainer" unique_id=782910978]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="TeamSlot" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/SatelliteMatch/ConflictingMatchCard/VBoxContainer/VBoxContainer/TeamSlots" unique_id=1770127731 instance=ExtResource("19_pwbqj")]
+[node name="TeamSlot" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/SatelliteMatch/ConflictingMatchCard/VBoxContainer/VBoxContainer/TeamSlots" unique_id=1770127731 instance=ExtResource("19_pwbqj")]
 layout_mode = 2
 
-[node name="Winner" type="Label" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/SatelliteMatch/ConflictingMatchCard/VBoxContainer/VBoxContainer" unique_id=856726561]
+[node name="Winner" type="Label" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/SatelliteMatch/ConflictingMatchCard/VBoxContainer/VBoxContainer" unique_id=856726561]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Winner: Red"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer/Content/MatchConflictDetected/CenterContainer/HBoxContainer/SatelliteMatch" unique_id=2066894210]
+[node name="Button" type="Button" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/SatelliteMatch" unique_id=2066894210]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 theme = ExtResource("1_78dkv")
 text = "Select"
 
-[node name="ScoutingRecordConflictDetected" type="Control" parent="VBoxContainer/Content" unique_id=742152844]
+[node name="ScoutingRecordConflictResolver" type="Control" parent="VBoxContainer/Content" unique_id=742152844 node_paths=PackedStringArray("rebuilt_scouting_data_viewer", "station_match_name_label", "station_scouted_team_slot", "satellite_match_name_label", "satellite_scouted_team_slot")]
 layout_mode = 2
+script = ExtResource("22_b4sf8")
+rebuilt_scouting_data_viewer = NodePath("RebuiltScoutingDataViewerWindow")
+station_match_name_label = NodePath("CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard/VBoxContainer/Information/MatchName")
+station_scouted_team_slot = NodePath("CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard/VBoxContainer/Information/TeamSlot")
+satellite_match_name_label = NodePath("CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard/VBoxContainer/Information/MatchName")
+satellite_scouted_team_slot = NodePath("CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard/VBoxContainer/Information/TeamSlot")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictDetected" unique_id=546679713]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictResolver" unique_id=546679713]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -888,14 +904,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/VBoxContainer" unique_id=1422201100]
+[node name="Label" type="Label" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/VBoxContainer" unique_id=1422201100]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "A scouting record stored on the Satellite conflicts with a scouting record stored on the Station.
 Select one of them to keep."
 horizontal_alignment = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/ScoutingRecordConflictDetected" unique_id=2011167906]
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/ScoutingRecordConflictResolver" unique_id=2011167906]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -903,159 +919,130 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer" unique_id=543340341]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer" unique_id=543340341]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="StationRecord" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer" unique_id=554586711]
+[node name="StationRecord" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer" unique_id=554586711]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="ConflictingRecordCard" type="PanelContainer" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/StationRecord" unique_id=628421579]
+[node name="ConflictingRecordCard" type="PanelContainer" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/StationRecord" unique_id=628421579]
 custom_minimum_size = Vector2(250, 300)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_p40s3")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard" unique_id=2122196361]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard" unique_id=2122196361]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard/VBoxContainer" unique_id=149454791]
+[node name="Label" type="Label" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard/VBoxContainer" unique_id=149454791]
 layout_mode = 2
 text = "Station"
 horizontal_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard/VBoxContainer" unique_id=492736397]
+[node name="Icon" type="TextureRect" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard/VBoxContainer" unique_id=492736397]
 custom_minimum_size = Vector2(96, 96)
 custom_maximum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("20_mvpom")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard/VBoxContainer" unique_id=1398144193]
+[node name="Information" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard/VBoxContainer" unique_id=1398144193]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/separation = 4
+theme_override_constants/separation = 16
 
-[node name="Name" type="Label" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard/VBoxContainer/VBoxContainer" unique_id=217873808]
+[node name="MatchName" type="Label" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard/VBoxContainer/Information" unique_id=217873808]
 layout_mode = 2
 text = "Match Name"
 horizontal_alignment = 1
 
-[node name="TeamSlot" type="HBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard/VBoxContainer/VBoxContainer" unique_id=1294755610]
+[node name="TeamSlot" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard/VBoxContainer/Information" unique_id=497614033 instance=ExtResource("19_pwbqj")]
+custom_minimum_size = Vector2(96, 32)
 layout_mode = 2
-theme_override_constants/separation = 0
+size_flags_horizontal = 4
 
-[node name="TeamSlot" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard/VBoxContainer/VBoxContainer/TeamSlot" unique_id=497614033 instance=ExtResource("19_pwbqj")]
-layout_mode = 2
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard/VBoxContainer/VBoxContainer" unique_id=291243990]
-layout_mode = 2
-alignment = 1
-
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1580772603]
-custom_minimum_size = Vector2(17, 17)
-custom_maximum_size = Vector2(17, 17)
-layout_mode = 2
-texture = ExtResource("21_h7m7x")
-
-[node name="Location" type="Label" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/StationRecord/ConflictingRecordCard/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=916112470]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Scouter name"
-vertical_alignment = 1
-
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/StationRecord" unique_id=1193134687]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/StationRecord" unique_id=1193134687]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="View" type="Button" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/StationRecord/VBoxContainer" unique_id=432301672]
+[node name="View" type="Button" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/StationRecord/VBoxContainer" unique_id=432301672]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 theme = ExtResource("1_78dkv")
 text = "View record"
 
-[node name="Select" type="Button" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/StationRecord/VBoxContainer" unique_id=61097559]
+[node name="Select" type="Button" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/StationRecord/VBoxContainer" unique_id=61097559]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 theme = ExtResource("1_78dkv")
 text = "Select"
 
-[node name="SatelliteRecord" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer" unique_id=690117067]
+[node name="SatelliteRecord" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer" unique_id=690117067]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="ConflictingRecordCard" type="PanelContainer" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/SatelliteRecord" unique_id=339513881]
+[node name="ConflictingRecordCard" type="PanelContainer" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/SatelliteRecord" unique_id=339513881]
 custom_minimum_size = Vector2(250, 300)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_p40s3")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard" unique_id=1146436555]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard" unique_id=1146436555]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard/VBoxContainer" unique_id=1398584068]
+[node name="Label" type="Label" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard/VBoxContainer" unique_id=1398584068]
 layout_mode = 2
 text = "Satellite"
 horizontal_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard/VBoxContainer" unique_id=117955546]
+[node name="Icon" type="TextureRect" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard/VBoxContainer" unique_id=117955546]
 custom_minimum_size = Vector2(96, 96)
 custom_maximum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("20_mvpom")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard/VBoxContainer" unique_id=1569158476]
+[node name="Information" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard/VBoxContainer" unique_id=1569158476]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/separation = 4
+theme_override_constants/separation = 16
 
-[node name="Name" type="Label" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard/VBoxContainer/VBoxContainer" unique_id=381691967]
+[node name="MatchName" type="Label" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard/VBoxContainer/Information" unique_id=381691967]
 layout_mode = 2
 text = "Match Name"
 horizontal_alignment = 1
 
-[node name="TeamSlot" type="HBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard/VBoxContainer/VBoxContainer" unique_id=230178052]
+[node name="TeamSlot" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard/VBoxContainer/Information" unique_id=1244795677 instance=ExtResource("19_pwbqj")]
+custom_minimum_size = Vector2(96, 32)
 layout_mode = 2
-theme_override_constants/separation = 0
+size_flags_horizontal = 4
 
-[node name="TeamSlot" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard/VBoxContainer/VBoxContainer/TeamSlot" unique_id=1244795677 instance=ExtResource("19_pwbqj")]
-layout_mode = 2
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard/VBoxContainer/VBoxContainer" unique_id=39748864]
-layout_mode = 2
-alignment = 1
-
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=335858649]
-custom_minimum_size = Vector2(17, 17)
-custom_maximum_size = Vector2(17, 17)
-layout_mode = 2
-texture = ExtResource("21_h7m7x")
-
-[node name="Location" type="Label" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/SatelliteRecord/ConflictingRecordCard/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=854289416]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Scouter name"
-vertical_alignment = 1
-
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/SatelliteRecord" unique_id=657480114]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/SatelliteRecord" unique_id=657480114]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="View" type="Button" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/SatelliteRecord/VBoxContainer" unique_id=631238259]
+[node name="View" type="Button" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/SatelliteRecord/VBoxContainer" unique_id=631238259]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 theme = ExtResource("1_78dkv")
 text = "View record"
 
-[node name="Select" type="Button" parent="VBoxContainer/Content/ScoutingRecordConflictDetected/CenterContainer/HBoxContainer/SatelliteRecord/VBoxContainer" unique_id=1755211237]
+[node name="Select" type="Button" parent="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/SatelliteRecord/VBoxContainer" unique_id=1755211237]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 theme = ExtResource("1_78dkv")
 text = "Select"
 
-[node name="RebuiltScoutingDataViewerWindow" parent="VBoxContainer/Content/ScoutingRecordConflictDetected" unique_id=1189127114 instance=ExtResource("22_h7m7x")]
+[node name="RebuiltScoutingDataViewerWindow" parent="VBoxContainer/Content/ScoutingRecordConflictResolver" unique_id=1189127114 instance=ExtResource("22_h7m7x")]
+
+[node name="StarlingTransferManager" type="Node" parent="." unique_id=831488607 node_paths=PackedStringArray("team_conflict_resolver", "match_conflict_resolver", "scouting_record_conflict_resolver")]
+script = ExtResource("25_peomv")
+team_conflict_resolver = NodePath("../VBoxContainer/Content/TeamConflictResolver")
+match_conflict_resolver = NodePath("../VBoxContainer/Content/MatchConflictResolver")
+scouting_record_conflict_resolver = NodePath("../VBoxContainer/Content/ScoutingRecordConflictResolver")
+metadata/_custom_type_script = "uid://dfumjq3onkbhi"
 
 [connection signal="pressed" from="VBoxContainer/PanelBar/MarginContainer/HBoxContainer/Back" to="." method="_on_back_pressed"]
 [connection signal="method_selected" from="VBoxContainer/Content/TransferMethod" to="." method="_on_transfer_method_selected"]
@@ -1066,3 +1053,6 @@ text = "Select"
 [connection signal="direction_selected" from="VBoxContainer/Content/TransferDirection" to="." method="_on_transfer_direction_selected"]
 [connection signal="pressed" from="VBoxContainer/Content/TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Receive/Button" to="VBoxContainer/Content/TransferDirection" method="_on_from_satellite_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Content/TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Send/Button" to="VBoxContainer/Content/TransferDirection" method="_on_to_satellite_button_pressed"]
+[connection signal="transfer_data_received" from="VBoxContainer/Content/QRTransferFromSatellite" to="." method="_on_qr_transfer_from_satellite_data_received"]
+[connection signal="pressed" from="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/StationRecord/VBoxContainer/View" to="VBoxContainer/Content/ScoutingRecordConflictResolver" method="_on_view_station_record_pressed"]
+[connection signal="scouting_record_conflict" from="StarlingTransferManager" to="." method="_on_scouting_record_conflict"]

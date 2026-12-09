@@ -7,7 +7,11 @@ enum Page {
 	TRANSFER_METHOD,
 	TRANSFER_DIRECTION,
 	WIFI_TRANSFER,
+	QR_TRANSFER_FROM_SATELLITE,
 	QR_TRANSFER_TO_SATELLITE,
+	TEAM_CONFLICT_RESOLVER,
+	MATCH_CONFLICT_RESOLVER,
+	SCOUTING_RECORD_CONFLICT_RESOLVER,
 }
 
 enum TransferMethod {
@@ -17,11 +21,17 @@ enum TransferMethod {
 	FILE,
 }
 
+@export var transfer_manager: StarlingTransferManager
+
 @export_group("Pages", "page")
-@export var page_transfer_method: Control
-@export var page_transfer_direction: Control
+@export var page_transfer_method: StarlingUIMainTransferTransferMethodPage
+@export var page_transfer_direction: StarlingUIMainTransferTransferDirectionPage
 @export var page_wifi_transfer: Control
+@export var page_qr_transfer_from_satellite: Control
 @export var page_qr_transfer_to_satellite: StarlingUIMainTransferQRTransferToSatellitePage
+@export var page_team_conflict_resolver: Control
+@export var page_match_conflict_resolver: Control
+@export var page_scouting_record_conflict_resolver: StarlingUIMainTransferScoutingRecordConflictResolverPage
 
 var transfer_method: TransferMethod
 
@@ -29,7 +39,11 @@ var transfer_method: TransferMethod
 	Page.TRANSFER_METHOD: page_transfer_method,
 	Page.TRANSFER_DIRECTION: page_transfer_direction,
 	Page.WIFI_TRANSFER: page_wifi_transfer,
+	Page.QR_TRANSFER_FROM_SATELLITE: page_qr_transfer_from_satellite,
 	Page.QR_TRANSFER_TO_SATELLITE: page_qr_transfer_to_satellite,
+	Page.TEAM_CONFLICT_RESOLVER: page_team_conflict_resolver,
+	Page.MATCH_CONFLICT_RESOLVER: page_match_conflict_resolver,
+	Page.SCOUTING_RECORD_CONFLICT_RESOLVER: page_scouting_record_conflict_resolver,
 }
 
 
@@ -80,3 +94,20 @@ func _on_transfer_direction_selected(direction: int) -> void:
 func _on_back_pressed() -> void:
 	# TODO: ensure transfer is stopped before going back
 	going_back.emit()
+
+
+func _on_qr_transfer_from_satellite_data_received(data: Dictionary) -> void:
+	# TODO: switch to loading screen
+	transfer_manager.load_incoming_data(data)
+
+
+func _on_team_conflict() -> void:
+	_switch_to_page(Page.TEAM_CONFLICT_RESOLVER)
+
+
+func _on_match_conflict() -> void:
+	_switch_to_page(Page.MATCH_CONFLICT_RESOLVER)
+
+
+func _on_scouting_record_conflict() -> void:
+	_switch_to_page(Page.SCOUTING_RECORD_CONFLICT_RESOLVER)
