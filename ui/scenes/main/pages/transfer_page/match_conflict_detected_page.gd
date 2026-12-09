@@ -67,5 +67,5 @@ func _on_select_station_match_pressed() -> void:
 	match_selected.emit(1)
 
 
-func _on_select_satellite_record_pressed() -> void:
+func _on_select_satellite_match_pressed() -> void:
 	match_selected.emit(2)

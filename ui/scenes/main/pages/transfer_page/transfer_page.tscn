@@ -667,7 +667,7 @@ theme_override_font_sizes/font_size = 12
 text = "# notes"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam" unique_id=830202806]
+[node name="Select" type="Button" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam" unique_id=830202806]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 theme = ExtResource("1_78dkv")
@@ -750,7 +750,7 @@ theme_override_font_sizes/font_size = 12
 text = "# notes"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam" unique_id=521514405]
+[node name="Select" type="Button" parent="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam" unique_id=521514405]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 theme = ExtResource("1_78dkv")
@@ -843,7 +843,7 @@ theme_override_font_sizes/font_size = 12
 text = "Winner: Red"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/StationMatch" unique_id=1614415196]
+[node name="Select" type="Button" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/StationMatch" unique_id=1614415196]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 theme = ExtResource("1_78dkv")
@@ -897,7 +897,7 @@ theme_override_font_sizes/font_size = 12
 text = "Winner: Red"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/SatelliteMatch" unique_id=2066894210]
+[node name="Select" type="Button" parent="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/SatelliteMatch" unique_id=2066894210]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 theme = ExtResource("1_78dkv")
@@ -1071,6 +1071,10 @@ metadata/_custom_type_script = "uid://dfumjq3onkbhi"
 [connection signal="pressed" from="VBoxContainer/Content/TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Receive/Button" to="VBoxContainer/Content/TransferDirection" method="_on_from_satellite_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Content/TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Send/Button" to="VBoxContainer/Content/TransferDirection" method="_on_to_satellite_button_pressed"]
 [connection signal="transfer_data_received" from="VBoxContainer/Content/QRTransferFromSatellite" to="." method="_on_qr_transfer_from_satellite_data_received"]
+[connection signal="pressed" from="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam/Select" to="VBoxContainer/Content/TeamConflictResolver" method="_on_select_station_team_pressed"]
+[connection signal="pressed" from="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam/Select" to="VBoxContainer/Content/TeamConflictResolver" method="_on_select_satellite_team_pressed"]
+[connection signal="pressed" from="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/StationMatch/Select" to="VBoxContainer/Content/MatchConflictResolver" method="_on_select_station_match_pressed"]
+[connection signal="pressed" from="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/SatelliteMatch/Select" to="VBoxContainer/Content/MatchConflictResolver" method="_on_select_satellite_match_pressed"]
 [connection signal="pressed" from="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/StationRecord/VBoxContainer/View" to="VBoxContainer/Content/ScoutingRecordConflictResolver" method="_on_view_station_record_pressed"]
 [connection signal="pressed" from="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/StationRecord/VBoxContainer/Select" to="VBoxContainer/Content/ScoutingRecordConflictResolver" method="_on_select_station_record_pressed"]
 [connection signal="pressed" from="VBoxContainer/Content/ScoutingRecordConflictResolver/CenterContainer/HBoxContainer/SatelliteRecord/VBoxContainer/View" to="VBoxContainer/Content/ScoutingRecordConflictResolver" method="_on_view_satellite_record_pressed"]
