@@ -549,10 +549,19 @@ script = ExtResource("13_ggiwl")
 [node name="QRTransferToSatellite" parent="VBoxContainer/Content" unique_id=1057287024 instance=ExtResource("13_3hn3w")]
 layout_mode = 2
 
-[node name="TeamConflictResolver" type="Control" parent="VBoxContainer/Content" unique_id=421419041]
-visible = false
+[node name="TeamConflictResolver" type="Control" parent="VBoxContainer/Content" unique_id=421419041 node_paths=PackedStringArray("station_team_icon_rect", "station_team_name_label", "station_team_number_label", "station_team_location_label", "station_team_note_count_label", "satellite_team_icon_rect", "satellite_team_name_label", "satellite_team_number_label", "satellite_team_location_label", "satellite_team_note_count_label")]
 layout_mode = 2
 script = ExtResource("15_peomv")
+station_team_icon_rect = NodePath("CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/TextureRect")
+station_team_name_label = NodePath("CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/Name")
+station_team_number_label = NodePath("CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/Number")
+station_team_location_label = NodePath("CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2/Location")
+station_team_note_count_label = NodePath("CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/NoteCount")
+satellite_team_icon_rect = NodePath("CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/TextureRect")
+satellite_team_name_label = NodePath("CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/Name")
+satellite_team_number_label = NodePath("CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/Number")
+satellite_team_location_label = NodePath("CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2/Location")
+satellite_team_note_count_label = NodePath("CenterContainer/HBoxContainer/SatelliteTeam/ConflictingTeamCard/VBoxContainer/ScrollContainer/VBoxContainer/NoteCount")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/TeamConflictResolver" unique_id=870763919]
 layout_mode = 1
@@ -748,6 +757,7 @@ theme = ExtResource("1_78dkv")
 text = "Select"
 
 [node name="MatchConflictResolver" type="Control" parent="VBoxContainer/Content" unique_id=2006794675 node_paths=PackedStringArray("station_match_name_label", "station_team_slot_container", "station_match_winner_label", "satellite_match_name_label", "satellite_team_slot_container", "satellite_match_winner_label")]
+visible = false
 layout_mode = 2
 script = ExtResource("19_3dsge")
 team_slot_scene = ExtResource("19_pwbqj")

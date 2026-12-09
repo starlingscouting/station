@@ -29,7 +29,7 @@ enum TransferMethod {
 @export var page_wifi_transfer: Control
 @export var page_qr_transfer_from_satellite: Control
 @export var page_qr_transfer_to_satellite: StarlingUIMainTransferQRTransferToSatellitePage
-@export var page_team_conflict_resolver: Control
+@export var page_team_conflict_resolver: StarlingUIMainTransferTeamConflictResolverPage
 @export var page_match_conflict_resolver: StarlingUIMainTransferMatchConflictResolverPage
 @export var page_scouting_record_conflict_resolver: StarlingUIMainTransferScoutingRecordConflictResolverPage
 

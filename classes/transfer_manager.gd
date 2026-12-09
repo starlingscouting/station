@@ -5,8 +5,8 @@ signal team_conflict()
 signal match_conflict()
 signal scouting_record_conflict()
 
-@export var team_conflict_resolver: Control
-@export var match_conflict_resolver: Control
+@export var team_conflict_resolver: StarlingUIMainTransferTeamConflictResolverPage
+@export var match_conflict_resolver: StarlingUIMainTransferMatchConflictResolverPage
 @export var scouting_record_conflict_resolver: StarlingUIMainTransferScoutingRecordConflictResolverPage
 
 
@@ -24,39 +24,39 @@ func load_incoming_data(incoming: Dictionary) -> void:
 	var scouting_records_to_keep: Array[StarlingScoutingRecord] = []
 	var scouting_records_to_overwrite: Array[StarlingScoutingRecord] = []
 
-	for conflicting_team: StarlingTeam in conflicting_teams.keys():
-		# TODO: show conflict resolver
+	for team: StarlingTeam in conflicting_teams.keys():
+		team_conflict_resolver.set_data(team, conflicting_teams[team])
 		team_conflict.emit()
-		var resolver_response: int = 1 # TODO: await conflict resolver response
+		var resolver_response: int = await team_conflict_resolver.team_selected
 		match resolver_response:
 			1:
-				teams_to_keep.append(conflicting_team)
+				teams_to_keep.append(team)
 			2:
-				teams_to_overwrite.append(conflicting_teams[conflicting_team])
+				teams_to_overwrite.append(conflicting_teams[team])
 			_:
 				push_error("unexpected response from team resolver: ", resolver_response)
 	
-	for conflicting_match: StarlingMatch in conflicting_matches.keys():
-		match_conflict_resolver.set_data(conflicting_match, conflicting_matches[conflicting_match])
+	for match_obj: StarlingMatch in conflicting_matches.keys():
+		match_conflict_resolver.set_data(match_obj, conflicting_matches[match_obj])
 		match_conflict.emit()
 		var resolver_response: int = await match_conflict_resolver.match_selected
 		match resolver_response:
 			1:
-				matches_to_keep.append(conflicting_match)
+				matches_to_keep.append(match_obj)
 			2:
-				matches_to_overwrite.append(conflicting_matches[conflicting_match])
+				matches_to_overwrite.append(conflicting_matches[match_obj])
 			_:
 				push_error("unexpected response from match resolver: ", resolver_response)
 	
-	for conflicting_scouting_record: StarlingScoutingRecord in conflicting_scouting_records.keys():
-		scouting_record_conflict_resolver.set_data(conflicting_scouting_record, conflicting_scouting_records[conflicting_scouting_record])
+	for scouting_record: StarlingScoutingRecord in conflicting_scouting_records.keys():
+		scouting_record_conflict_resolver.set_data(scouting_record, conflicting_scouting_records[scouting_record])
 		scouting_record_conflict.emit()
 		var resolver_response: int = await scouting_record_conflict_resolver.record_selected # TODO: await conflict resolver response
 		match resolver_response:
 			1:
-				scouting_records_to_keep.append(conflicting_scouting_record)
+				scouting_records_to_keep.append(scouting_record)
 			2:
-				scouting_records_to_overwrite.append(conflicting_scouting_records[conflicting_scouting_record])
+				scouting_records_to_overwrite.append(conflicting_scouting_records[scouting_record])
 			_:
 				push_error("unexpected response from scouting record resolver: ", resolver_response)
 
