@@ -37,9 +37,9 @@ func load_incoming_data(incoming: Dictionary) -> void:
 				push_error("unexpected response from team resolver: ", resolver_response)
 	
 	for conflicting_match: StarlingMatch in conflicting_matches.keys():
-		# TODO: show conflict resolver
+		match_conflict_resolver.set_data(conflicting_match, conflicting_matches[conflicting_match])
 		match_conflict.emit()
-		var resolver_response: int = 1 # TODO: await conflict resolver response
+		var resolver_response: int = await match_conflict_resolver.match_selected
 		match resolver_response:
 			1:
 				matches_to_keep.append(conflicting_match)
