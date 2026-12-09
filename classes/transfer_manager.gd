@@ -1,9 +1,13 @@
 class_name StarlingTransferManager
 extends Node
 
+signal team_conflict()
+signal match_conflict()
+signal scouting_record_conflict()
+
 @export var team_conflict_resolver: Control
 @export var match_conflict_resolver: Control
-@export var scouting_record_conflict_resolver: Control
+@export var scouting_record_conflict_resolver: StarlingUIMainTransferScoutingRecordConflictResolverPage
 
 
 func load_incoming_data(incoming: Dictionary) -> void:
@@ -22,6 +26,7 @@ func load_incoming_data(incoming: Dictionary) -> void:
 
 	for conflicting_team: StarlingTeam in conflicting_teams.keys():
 		# TODO: show conflict resolver
+		team_conflict.emit()
 		var resolver_response: int = 1 # TODO: await conflict resolver response
 		match resolver_response:
 			1:
@@ -33,6 +38,7 @@ func load_incoming_data(incoming: Dictionary) -> void:
 	
 	for conflicting_match: StarlingMatch in conflicting_matches.keys():
 		# TODO: show conflict resolver
+		match_conflict.emit()
 		var resolver_response: int = 1 # TODO: await conflict resolver response
 		match resolver_response:
 			1:
@@ -43,8 +49,9 @@ func load_incoming_data(incoming: Dictionary) -> void:
 				push_error("unexpected response from match resolver: ", resolver_response)
 	
 	for conflicting_scouting_record: StarlingScoutingRecord in conflicting_scouting_records.keys():
-		# TODO: show conflict resolver
-		var resolver_response: int = 1 # TODO: await conflict resolver response
+		scouting_record_conflict_resolver.set_data(conflicting_scouting_record, conflicting_scouting_records[conflicting_scouting_record])
+		scouting_record_conflict.emit()
+		var resolver_response: int = await scouting_record_conflict_resolver.record_selected # TODO: await conflict resolver response
 		match resolver_response:
 			1:
 				scouting_records_to_keep.append(conflicting_scouting_record)
