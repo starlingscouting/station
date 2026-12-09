@@ -1,6 +1,8 @@
 class_name StarlingUIMainTransferQRTransferFromSatellitePage
 extends Control
 
+signal transfer_data_received(data: Dictionary)
+
 @export_group("Components")
 @export var progress_label: Label
 @export var progress_bar: ProgressBar
@@ -147,7 +149,7 @@ func _finalize_transfer() -> void:
 	var decoded_variant: Variant = bytes_to_var(full_bytes)
 	if typeof(decoded_variant) == TYPE_DICTIONARY:
 		var decoded_dict: Dictionary = decoded_variant
-		# TODO: send decoded data to a new page for loading data (to handle potential conflicts)
+		transfer_data_received.emit(decoded_dict)
 		status_label.text = "Transfer complete."
 	else:
 		push_error("failed to deserialize fountain payload.")
