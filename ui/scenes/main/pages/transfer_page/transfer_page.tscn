@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://byxr86t6rh74p" path="res://ui/scenes/main/pages/transfer_page/transfer_direction_page.gd" id="9_o01nk"]
 [ext_resource type="PackedScene" uid="uid://ccxhnufg3v6cd" path="res://ui/scenes/main/pages/transfer_page/qr_transfer_to_satellite_page.tscn" id="13_3hn3w"]
 [ext_resource type="Script" uid="uid://b2dubupf05nxm" path="res://ui/scenes/main/pages/transfer_page/qr_transfer_from_satellite_page.gd" id="13_ggiwl"]
+[ext_resource type="Script" uid="uid://7hy8etnic5f7" path="res://ui/scenes/main/pages/transfer_page/camera_preview_outline_component.gd" id="14_3dsge"]
 [ext_resource type="Texture2D" uid="uid://bmoribi5mi5um" path="res://ui/common/assets/icons/team.svg" id="15_o01nk"]
 [ext_resource type="Script" uid="uid://5jt34ty1m10o" path="res://ui/scenes/main/pages/transfer_page/team_conflict_detected_page.gd" id="15_peomv"]
 [ext_resource type="Texture2D" uid="uid://ctdi17yi1px36" path="res://ui/common/assets/icons/hashtag.svg" id="16_gj2vt"]
@@ -542,14 +543,50 @@ size_flags_vertical = 3
 layout_mode = 2
 
 [node name="QRTransferFromSatellite" type="Control" parent="VBoxContainer/Content" unique_id=1040105307]
-visible = false
 layout_mode = 2
 script = ExtResource("13_ggiwl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/QRTransferFromSatellite" unique_id=130446962]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/Content/QRTransferFromSatellite/VBoxContainer" unique_id=1116337543]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Aim this device's camera at the Satellite's QR code display.
+Keep scanning until the progress bar is full."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/QRTransferFromSatellite" unique_id=1831355191]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CameraPreview" type="TextureRect" parent="VBoxContainer/Content/QRTransferFromSatellite/CenterContainer" unique_id=679685623]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+
+[node name="CameraPreviewOutline" type="Control" parent="VBoxContainer/Content/QRTransferFromSatellite/CenterContainer/CameraPreview" unique_id=1204973495]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("14_3dsge")
 
 [node name="QRTransferToSatellite" parent="VBoxContainer/Content" unique_id=1057287024 instance=ExtResource("13_3hn3w")]
 layout_mode = 2
 
 [node name="TeamConflictResolver" type="Control" parent="VBoxContainer/Content" unique_id=421419041 node_paths=PackedStringArray("station_team_icon_rect", "station_team_name_label", "station_team_number_label", "station_team_location_label", "station_team_note_count_label", "satellite_team_icon_rect", "satellite_team_name_label", "satellite_team_number_label", "satellite_team_location_label", "satellite_team_note_count_label")]
+visible = false
 layout_mode = 2
 script = ExtResource("15_peomv")
 station_team_icon_rect = NodePath("CenterContainer/HBoxContainer/StationTeam/ConflictingTeamCard/VBoxContainer/TextureRect")

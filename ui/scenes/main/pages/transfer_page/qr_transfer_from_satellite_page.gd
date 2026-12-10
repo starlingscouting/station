@@ -4,9 +4,13 @@ extends Control
 signal transfer_data_received(data: Dictionary)
 
 @export_group("Components")
+@export var camera_preview_rect: TextureRect
 @export var progress_label: Label
 @export var progress_bar: ProgressBar
 @export var status_label: Label
+
+@export_group("Scanner Settings")
+@export var scan_interval: float = 0.05
 
 var expected_k: int = 0
 var original_size: int = 0
@@ -19,6 +23,76 @@ var solved_count: int = 0
 var seen_seeds: Dictionary = {}
 var pending_droplets: Array[Dictionary] = []
 var is_complete: bool = false
+
+var _camera_ext: CameraServerExtension
+var _feed: CameraFeed
+var _camera_tex: CameraTexture
+var _decoder: ZXingScanner
+var _scan_timer: Timer
+
+
+func init_transfer() -> void:
+	_decoder = ZXingScanner.new()
+	_scan_timer = Timer.new()
+	_scan_timer.wait_time = scan_interval
+	_scan_timer.one_shot = false
+	_scan_timer.timeout.connect(_on_scan_tick)
+	add_child(_scan_timer)
+
+	CameraServer.monitoring_feeds = true
+	_camera_ext = CameraServerExtension.new()
+
+	if _camera_ext.permission_granted():
+		_init_camera()
+	else:
+		_camera_ext.permission_result.connect(func(granted: bool) -> void:
+			if granted:
+				_init_camera()
+		)
+		_camera_ext.request_permission()
+
+
+func _init_camera() -> void:
+	if CameraServer.get_feed_count() == 0:
+		CameraServer.camera_feeds_updated.connect(_on_feeds_updated, CONNECT_ONE_SHOT)
+		return
+	_start_feed()
+
+
+func _on_feeds_updated() -> void:
+	if CameraServer.get_feed_count() > 0:
+		_start_feed()
+
+
+func _start_feed() -> void:
+	_feed = CameraServer.get_feed(0)
+	for f: CameraFeed in CameraServer.feeds():
+		if f.get_position() == CameraFeed.FEED_BACK:
+			_feed = f
+			break
+	
+	_feed.feed_is_active = true
+	_camera_tex = CameraTexture.new()
+	_camera_tex.camera_feed_id = _feed.get_id()
+
+	camera_preview_rect.texture = _camera_tex
+
+	_scan_timer.start()
+
+
+func _on_scan_tick() -> void:
+	if is_complete or _camera_tex == null:
+		return
+	
+	var img: Image = _camera_tex.get_image()
+	if img == null or img.is_empty():
+		return
+	
+	var packet: PackedByteArray = _decoder.scan_image(img)
+	if not packet.is_empty():
+		if process_scanned_packet(packet):
+			_scan_timer.stop()
+			_feed.feed_is_active = false
 
 
 func reset_decoder() -> void:
