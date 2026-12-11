@@ -27,7 +27,7 @@ enum TransferMethod {
 @export var page_transfer_method: StarlingUIMainTransferTransferMethodPage
 @export var page_transfer_direction: StarlingUIMainTransferTransferDirectionPage
 @export var page_wifi_transfer: Control
-@export var page_qr_transfer_from_satellite: Control
+@export var page_qr_transfer_from_satellite: StarlingUIMainTransferQRTransferFromSatellitePage
 @export var page_qr_transfer_to_satellite: StarlingUIMainTransferQRTransferToSatellitePage
 @export var page_team_conflict_resolver: StarlingUIMainTransferTeamConflictResolverPage
 @export var page_match_conflict_resolver: StarlingUIMainTransferMatchConflictResolverPage
@@ -79,7 +79,8 @@ func _on_transfer_direction_selected(direction: int) -> void:
 		1:
 			match transfer_method:
 				TransferMethod.QR_CODE:
-					pass
+					_switch_to_page(Page.QR_TRANSFER_FROM_SATELLITE)
+					page_qr_transfer_from_satellite.init_transfer()
 				TransferMethod.FILE:
 					pass
 		2:

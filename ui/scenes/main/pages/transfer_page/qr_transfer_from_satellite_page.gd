@@ -47,14 +47,17 @@ func init_transfer() -> void:
 	else:
 		_camera_ext.permission_result.connect(func(granted: bool) -> void:
 			if granted:
-				_init_camera()
+				_init_camera.call_deferred()
 		)
 		_camera_ext.request_permission()
+	
+	reset_decoder()
 
 
 func _init_camera() -> void:
 	if CameraServer.get_feed_count() == 0:
-		CameraServer.camera_feeds_updated.connect(_on_feeds_updated, CONNECT_ONE_SHOT)
+		if not CameraServer.camera_feeds_updated.is_connected(_on_feeds_updated):
+			CameraServer.camera_feeds_updated.connect(_on_feeds_updated, CONNECT_ONE_SHOT)
 		return
 	_start_feed()
 
@@ -70,6 +73,15 @@ func _start_feed() -> void:
 		if f.get_position() == CameraFeed.FEED_BACK:
 			_feed = f
 			break
+	
+	var formats: Array = _feed.formats
+	if not formats.is_empty():
+		var chosen_index: int = 0
+		for i: int in range(formats.size()):
+			if formats[i].get("width", 0) >= 640:
+				chosen_index = i
+				break
+		_feed.set_format(chosen_index, {})
 	
 	_feed.feed_is_active = true
 	_camera_tex = CameraTexture.new()
