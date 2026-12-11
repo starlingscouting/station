@@ -110,8 +110,8 @@ func _process(delta: float) -> void:
 	var shortest: int = mini(img.get_width(), img.get_height())
 	var roi_size: int = int(shortest * 0.7)
 	var roi: Rect2i = Rect2i(
-		(img.get_width() - roi_size) / 2,
-		(img.get_height() - roi_size) / 2,
+		int((float(img.get_width() - roi_size)) / 2),
+		int((float(img.get_height() - roi_size)) / 2),
 		roi_size,
 		roi_size,
 	)
