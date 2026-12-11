@@ -32,6 +32,10 @@ var _atlas_tex: AtlasTexture
 var _current_roi: Rect2i = Rect2i()
 var _scan_in_flight: bool = false
 
+const SCAN_INTERVAL: float = 0.1
+var _scan_cooldown: float = 0.0
+var _current_task_id: int = -1
+
 
 func init_transfer() -> void:
 	_scanner = ZXingScanner.new()
@@ -91,7 +95,7 @@ func _start_camera() -> void:
 	camera_preview_rect.texture = _atlas_tex
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if is_complete or _scan_in_flight or _camera_tex == null:
 		return
 	
@@ -111,6 +115,14 @@ func _process(_delta: float) -> void:
 	if _atlas_tex and roi != _current_roi:
 		_current_roi = roi
 		_atlas_tex.region = Rect2(roi)
+	
+	if _scan_in_flight:
+		return
+	
+	_scan_cooldown -= delta
+	if _scan_cooldown > 0.0:
+		return
+	_scan_cooldown = SCAN_INTERVAL
 
 	_scan_in_flight = true
 	WorkerThreadPool.add_task(_worker_scan_frame.bind(img, roi))
