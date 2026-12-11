@@ -18,6 +18,14 @@ var timer: Timer
 
 
 func begin_transfer() -> void:
+	if timer:
+		timer.stop()
+		timer.queue_free()
+		timer = null
+	chunks.clear()
+	droplet_history.clear()
+	current_index = -1
+
 	var source_dict: Dictionary = StarlingSessionStorage.to_transfer_dict()
 	if source_dict.is_empty():
 		return

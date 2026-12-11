@@ -10,7 +10,7 @@ signal transfer_data_received(data: Dictionary)
 @export var status_label: Label
 
 @export_group("Scanner Settings")
-@export var scan_interval: float = 0.05
+@export var scan_interval: float = 0.1
 
 var expected_k: int = 0
 var original_size: int = 0
@@ -32,7 +32,6 @@ var _atlas_tex: AtlasTexture
 var _current_roi: Rect2i = Rect2i()
 var _scan_in_flight: bool = false
 
-const SCAN_INTERVAL: float = 0.1
 var _scan_cooldown: float = 0.0
 var _current_task_id: int = -1
 
@@ -98,7 +97,12 @@ func _start_camera() -> void:
 func _process(delta: float) -> void:
 	if is_complete or _scan_in_flight or _camera_tex == null:
 		return
-	
+
+	_scan_cooldown -= delta
+	if _scan_cooldown > 0.0:
+		return
+	_scan_cooldown = scan_interval
+
 	var img: Image = _camera_tex.get_image()
 	if img == null or img.is_empty():
 		return
@@ -116,14 +120,6 @@ func _process(delta: float) -> void:
 		_current_roi = roi
 		_atlas_tex.region = Rect2(roi)
 	
-	if _scan_in_flight:
-		return
-	
-	_scan_cooldown -= delta
-	if _scan_cooldown > 0.0:
-		return
-	_scan_cooldown = SCAN_INTERVAL
-
 	_scan_in_flight = true
 	_current_task_id = WorkerThreadPool.add_task(_worker_scan_frame.bind(img, roi))
 
