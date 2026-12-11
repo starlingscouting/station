@@ -125,7 +125,7 @@ func _process(delta: float) -> void:
 	_scan_cooldown = SCAN_INTERVAL
 
 	_scan_in_flight = true
-	WorkerThreadPool.add_task(_worker_scan_frame.bind(img, roi))
+	_current_task_id = WorkerThreadPool.add_task(_worker_scan_frame.bind(img, roi))
 
 
 func _worker_scan_frame(img: Image, roi: Rect2i) -> void:
@@ -134,6 +134,10 @@ func _worker_scan_frame(img: Image, roi: Rect2i) -> void:
 
 
 func _on_worker_scan_finished(packet: PackedByteArray) -> void:
+	if _current_task_id != -1:
+		WorkerThreadPool.wait_for_task_completion(_current_task_id)
+		_current_task_id = -1
+	
 	_scan_in_flight = false
 	if is_complete or packet.is_empty():
 		return
