@@ -24,50 +24,46 @@ var seen_seeds: Dictionary = {}
 var pending_droplets: Array[Dictionary] = []
 var is_complete: bool = false
 
+var _scanner: ZXingScanner
 var _camera_ext: CameraServerExtension
 var _feed: CameraFeed
 var _camera_tex: CameraTexture
-var _decoder: ZXingScanner
-var _scan_timer: Timer
+var _atlas_tex: AtlasTexture
+var _current_roi: Rect2i = Rect2i()
+var _scan_in_flight: bool = false
 
 
 func init_transfer() -> void:
-	_decoder = ZXingScanner.new()
-	_scan_timer = Timer.new()
-	_scan_timer.wait_time = scan_interval
-	_scan_timer.one_shot = false
-	_scan_timer.timeout.connect(_on_scan_tick)
-	add_child(_scan_timer)
+	_scanner = ZXingScanner.new()
+	_setup_camera()
+	reset_decoder()
 
-	CameraServer.monitoring_feeds = true
-	_camera_ext = CameraServerExtension.new()
 
-	if _camera_ext.permission_granted():
-		_init_camera()
-	else:
-		_camera_ext.permission_result.connect(func(granted: bool) -> void:
-			if granted:
-				_init_camera.call_deferred()
-		)
-		_camera_ext.request_permission()
+func stop_transfer() -> void:
+	if _feed:
+		_feed.feed_is_active = false
 	
 	reset_decoder()
 
 
-func _init_camera() -> void:
+func _setup_camera() -> void:
+	CameraServer.monitoring_feeds = true
+	_camera_ext = CameraServerExtension.new()
+	if _camera_ext.permission_granted():
+		_start_camera()
+	else:
+		_camera_ext.permission_result.connect(func(granted: bool) -> void:
+			if granted:
+				_start_camera()
+		)
+		_camera_ext.request_permission()
+
+
+func _start_camera() -> void:
 	if CameraServer.get_feed_count() == 0:
-		if not CameraServer.camera_feeds_updated.is_connected(_on_feeds_updated):
-			CameraServer.camera_feeds_updated.connect(_on_feeds_updated, CONNECT_ONE_SHOT)
+		CameraServer.camera_feeds_updated.connect(_start_camera, CONNECT_ONE_SHOT)
 		return
-	_start_feed()
-
-
-func _on_feeds_updated() -> void:
-	if CameraServer.get_feed_count() > 0:
-		_start_feed()
-
-
-func _start_feed() -> void:
+	
 	_feed = CameraServer.get_feed(0)
 	for f: CameraFeed in CameraServer.feeds():
 		if f.get_position() == CameraFeed.FEED_BACK:
@@ -76,35 +72,62 @@ func _start_feed() -> void:
 	
 	var formats: Array = _feed.formats
 	if not formats.is_empty():
-		var chosen_index: int = 0
+		var best_idx: int = 0
 		for i: int in range(formats.size()):
-			if formats[i].get("width", 0) >= 640:
-				chosen_index = i
-				break
-		_feed.set_format(chosen_index, {})
+			var fmt: Dictionary = formats[i]
+			var w: int = fmt.get("width", 0)
+			var h: int = fmt.get("height", 0)
+			if w >= 640 and w <= 1920 and h >= 480 and h <= 1080:
+				best_idx = i
+		_feed.set_format(best_idx, {})
 	
 	_feed.feed_is_active = true
 	_camera_tex = CameraTexture.new()
 	_camera_tex.camera_feed_id = _feed.get_id()
 
-	camera_preview_rect.texture = _camera_tex
+	_atlas_tex = AtlasTexture.new()
+	_atlas_tex.atlas = _camera_tex
 
-	_scan_timer.start()
+	camera_preview_rect.texture = _atlas_tex
 
 
-func _on_scan_tick() -> void:
-	if is_complete or _camera_tex == null:
+func _process(_delta: float) -> void:
+	if is_complete or _scan_in_flight or _camera_tex == null:
 		return
 	
 	var img: Image = _camera_tex.get_image()
 	if img == null or img.is_empty():
 		return
 	
-	var packet: PackedByteArray = _decoder.scan_image(img)
-	if not packet.is_empty():
-		if process_scanned_packet(packet):
-			_scan_timer.stop()
-			_feed.feed_is_active = false
+	var shortest: int = mini(img.get_width(), img.get_height())
+	var roi_size: int = int(shortest * 0.7)
+	var roi: Rect2i = Rect2i(
+		(img.get_width() - roi_size) / 2,
+		(img.get_height() - roi_size) / 2,
+		roi_size,
+		roi_size,
+	)
+
+	if _atlas_tex and roi != _current_roi:
+		_current_roi = roi
+		_atlas_tex.region = Rect2(roi)
+
+	_scan_in_flight = true
+	WorkerThreadPool.add_task(_worker_scan_frame.bind(img, roi))
+
+
+func _worker_scan_frame(img: Image, roi: Rect2i) -> void:
+	var packet: PackedByteArray = _scanner.scan_image(img, roi)
+	_on_worker_scan_finished.call_deferred(packet)
+
+
+func _on_worker_scan_finished(packet: PackedByteArray) -> void:
+	_scan_in_flight = false
+	if is_complete or packet.is_empty():
+		return
+	
+	if process_scanned_packet(packet):
+		_feed.feed_is_active = false
 
 
 func reset_decoder() -> void:
@@ -134,6 +157,8 @@ func process_scanned_packet(packet: PackedByteArray) -> bool:
 	if seen_seeds.has(seed_val):
 		return is_complete
 	
+	print("processing packet")
+
 	seen_seeds[seed_val] = true
 	
 	if expected_k == 0:
