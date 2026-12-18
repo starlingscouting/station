@@ -169,6 +169,13 @@ func validate_storage() -> void:
 		scouters.erase(invalid_scouter)
 
 
+## !! Clears all data in session storage.
+func relaunch() -> void:
+	teams.clear()
+	matches.clear()
+	scouters.clear()
+
+
 func _on_satellite_wifi_exchange(from_satellite_dict: Dictionary) -> Dictionary:
 	from_transfer_dict(from_satellite_dict)
 	return to_transfer_dict()

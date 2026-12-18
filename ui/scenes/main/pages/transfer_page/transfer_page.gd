@@ -112,3 +112,7 @@ func _on_match_conflict() -> void:
 
 func _on_scouting_record_conflict() -> void:
 	_switch_to_page(Page.SCOUTING_RECORD_CONFLICT_RESOLVER)
+
+
+func _on_error_validation_complete() -> void:
+	_on_back_pressed()
