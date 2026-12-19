@@ -3,6 +3,8 @@ extends Control
 
 enum LoadState { IDLE, RESOURCE, INSTANTIATING }
 
+@export var progress_bar: ProgressBar
+
 var _state: LoadState = LoadState.IDLE
 var _progress: Array = []
 var _task_id: int = -1
@@ -31,9 +33,12 @@ func start_loading() -> void:
 func _process(_delta: float) -> void:
 	match _state:
 		LoadState.RESOURCE:
-			var status := ResourceLoader.load_threaded_get_status("res://ui/scenes/main/main.tscn", _progress)			
+			var status := ResourceLoader.load_threaded_get_status("res://ui/scenes/main/main.tscn", _progress)
 			match status:
+				ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+					progress_bar.value = _progress[0] * 100.0
 				ResourceLoader.THREAD_LOAD_LOADED:
+					progress_bar.value = _progress[0] * 100.0
 					var packed: PackedScene = ResourceLoader.load_threaded_get("res://ui/scenes/main/main.tscn")
 					_finalize_launch(packed)
 				ResourceLoader.THREAD_LOAD_FAILED, ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:

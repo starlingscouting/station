@@ -394,9 +394,10 @@ dialog_text = "Starting from nothing means you will have to manually create ever
 Are you sure you want to start from nothing?"
 cancel_button_text = "No"
 
-[node name="Loading" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=626071366]
+[node name="Loading" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=626071366 node_paths=PackedStringArray("progress_bar")]
 layout_mode = 2
 script = ExtResource("10_iwnuk")
+progress_bar = NodePath("CenterContainer/HBoxContainer/ProgressBar")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Loading" unique_id=471682873]
 layout_mode = 1
@@ -420,8 +421,21 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
 
-[node name="LoadingSpinner" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Loading/CenterContainer" unique_id=1514260520 instance=ExtResource("10_vm3f4")]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Loading/CenterContainer" unique_id=1898137890]
 layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Loading/CenterContainer/HBoxContainer" unique_id=1338447723]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("1_4yycw")
+
+[node name="LoadingSpinner" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Loading/CenterContainer/HBoxContainer" unique_id=1514260520 instance=ExtResource("10_vm3f4")]
+layout_mode = 2
+ring_radius = 20.0
+ring_thickness = 2.0
+orb_radius = 4.0
 
 [connection signal="launch_source_selected" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" to="." method="_on_launch_source_selected"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/CreateLaunchFile/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_create_launch_file_pressed"]
