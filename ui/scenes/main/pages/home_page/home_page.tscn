@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dhyrycmxnnhf4" path="res://ui/common/assets/icons/transfer.svg" id="6_ptakd"]
 [ext_resource type="Texture2D" uid="uid://cfv7vn50d1oov" path="res://ui/common/assets/icons/settings.svg" id="6_vb82v"]
 [ext_resource type="Texture2D" uid="uid://bocj24l4prrcq" path="res://ui/common/assets/icons/close.svg" id="7_mcwo7"]
+[ext_resource type="PackedScene" uid="uid://xjnsf4tdq8hf" path="res://ui/common/components/anchor_confirm_popup/anchor_confirm_popup.tscn" id="10_h8c7q"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y6le8"]
 bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
@@ -296,15 +297,11 @@ text = "Quit"
 icon = ExtResource("7_mcwo7")
 expand_icon = true
 
-[node name="QuitDialog" type="ConfirmationDialog" parent="Content/Quit" unique_id=1650985555]
-oversampling_override = 1.0
-title = "Starling Station"
-position = Vector2i(0, 36)
-size = Vector2i(252, 106)
-force_native = true
-ok_button_text = "Quit"
-dialog_text = "Are you sure you want to quit?
+[node name="QuitPopup" parent="Content/Quit" unique_id=1786187132 instance=ExtResource("10_h8c7q")]
+visible = false
+popup_message = "Are you sure you want to quit?
 All data will be saved."
+confirm_button_text = "Quit"
 
 [connection signal="pressed" from="Content/CenterContainer/VBoxContainer/HBoxContainer/Teams/Button" to="." method="_on_teams_pressed"]
 [connection signal="pressed" from="Content/CenterContainer/VBoxContainer/HBoxContainer/Matches/Button" to="." method="_on_matches_pressed"]
@@ -312,5 +309,6 @@ All data will be saved."
 [connection signal="pressed" from="Content/CenterContainer/VBoxContainer/HBoxContainer2/Scouters/Button" to="." method="_on_scouters_pressed"]
 [connection signal="pressed" from="Content/CenterContainer/VBoxContainer/HBoxContainer2/Transfer/Button" to="." method="_on_transfer_pressed"]
 [connection signal="pressed" from="Content/CenterContainer/VBoxContainer/HBoxContainer2/Settings/Button" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="Content/Quit/Button" to="Content/Quit/QuitDialog" method="popup_centered"]
-[connection signal="confirmed" from="Content/Quit/QuitDialog" to="." method="_on_quit_dialog_confirmed"]
+[connection signal="pressed" from="Content/Quit/Button" to="Content/Quit/QuitPopup" method="show_popup"]
+[connection signal="cancelled" from="Content/Quit/QuitPopup" to="Content/Quit/QuitPopup" method="hide_popup"]
+[connection signal="confirmed" from="Content/Quit/QuitPopup" to="." method="_on_quit_dialog_confirmed"]
