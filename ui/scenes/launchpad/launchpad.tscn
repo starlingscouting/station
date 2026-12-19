@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://cshew4m4eaccr" path="res://ui/common/assets/icons/history.svg" id="5_vd7k8"]
 [ext_resource type="Texture2D" uid="uid://dmkgra0s0ro4o" path="res://ui/common/assets/icons/sample_data.svg" id="8_vd7k8"]
 [ext_resource type="Texture2D" uid="uid://dwoae52trm08i" path="res://ui/common/assets/icons/nothing.svg" id="9_jkp1p"]
+[ext_resource type="Script" uid="uid://dcjewrfqlys4p" path="res://ui/scenes/launchpad/pages/loading_page.gd" id="10_iwnuk"]
+[ext_resource type="PackedScene" uid="uid://bxuo1a13uur10" path="res://ui/common/components/loading_spinner/loading_spinner.tscn" id="10_vm3f4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_23d14"]
 bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
@@ -24,7 +26,7 @@ corner_radius_top_right = 8
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_646m6"]
 
-[node name="Launchpad" type="Control" unique_id=18559874]
+[node name="Launchpad" type="Control" unique_id=18559874 node_paths=PackedStringArray("page_launch_source", "page_loading")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,6 +34,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_646m6")
+page_launch_source = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource")
+page_loading = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Loading")
 
 [node name="BG" type="ColorRect" parent="." unique_id=1323357050]
 layout_mode = 1
@@ -104,6 +108,7 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
 [node name="LaunchSource" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=199621356]
+visible = false
 layout_mode = 2
 script = ExtResource("2_vd7k8")
 
@@ -388,6 +393,35 @@ ok_button_text = "Yes"
 dialog_text = "Starting from nothing means you will have to manually create every match and every team.
 Are you sure you want to start from nothing?"
 cancel_button_text = "No"
+
+[node name="Loading" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=626071366]
+layout_mode = 2
+script = ExtResource("10_iwnuk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Loading" unique_id=471682873]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Loading/VBoxContainer" unique_id=162832862]
+layout_mode = 2
+text = "Launching..."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Loading" unique_id=482788626]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="LoadingSpinner" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Loading/CenterContainer" unique_id=1514260520 instance=ExtResource("10_vm3f4")]
+layout_mode = 2
 
 [connection signal="launch_source_selected" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" to="." method="_on_launch_source_selected"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/CreateLaunchFile/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_create_launch_file_pressed"]

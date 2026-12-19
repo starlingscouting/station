@@ -26,4 +26,3 @@ func _on_start_using_internet_pressed() -> void:
 
 func _on_start_from_nothing_confirmed() -> void:
 	launch_source_selected.emit(6)
-
