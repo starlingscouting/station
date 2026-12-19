@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cshew4m4eaccr" path="res://ui/common/assets/icons/history.svg" id="5_vd7k8"]
 [ext_resource type="Texture2D" uid="uid://dmkgra0s0ro4o" path="res://ui/common/assets/icons/sample_data.svg" id="8_vd7k8"]
 [ext_resource type="Texture2D" uid="uid://dwoae52trm08i" path="res://ui/common/assets/icons/nothing.svg" id="9_jkp1p"]
+[ext_resource type="PackedScene" uid="uid://xjnsf4tdq8hf" path="res://ui/common/components/anchor_confirm_popup/anchor_confirm_popup.tscn" id="10_b10e0"]
 [ext_resource type="Script" uid="uid://dcjewrfqlys4p" path="res://ui/scenes/launchpad/pages/loading_page.gd" id="10_iwnuk"]
 [ext_resource type="PackedScene" uid="uid://bxuo1a13uur10" path="res://ui/common/components/loading_spinner/loading_spinner.tscn" id="10_vm3f4"]
 
@@ -108,7 +109,6 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
 [node name="LaunchSource" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=199621356]
-visible = false
 layout_mode = 2
 script = ExtResource("2_vd7k8")
 
@@ -385,16 +385,18 @@ layout_mode = 2
 text = "Start from nothing"
 horizontal_alignment = 1
 
-[node name="ConfirmationDialog" type="ConfirmationDialog" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing" unique_id=999967958]
-title = "Starling Station"
-initial_position = 1
-force_native = true
-ok_button_text = "Yes"
-dialog_text = "Starting from nothing means you will have to manually create every match and every team.
+[node name="AnchorConfirmPopup" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing" unique_id=1786187132 instance=ExtResource("10_b10e0")]
+size = Vector2i(400, 150)
+visible = false
+popup_message = "If you start from nothing, you will have to
+manually create every match and every team.
 Are you sure you want to start from nothing?"
-cancel_button_text = "No"
+confirm_button_text = "Start"
+placement = 1
+minimum_popup_size = Vector2i(400, 200)
 
 [node name="Loading" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=626071366 node_paths=PackedStringArray("progress_bar")]
+visible = false
 layout_mode = 2
 script = ExtResource("10_iwnuk")
 progress_bar = NodePath("CenterContainer/HBoxContainer/ProgressBar")
@@ -443,5 +445,7 @@ orb_radius = 4.0
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer/ReloadPrevious/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_reload_previous_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromSampleData/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_start_from_sample_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartUsingInternet/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_start_using_internet_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing/ConfirmationDialog" method="popup_centered"]
-[connection signal="confirmed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing/ConfirmationDialog" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_start_from_nothing_confirmed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing/AnchorConfirmPopup" method="show_popup"]
+[connection signal="cancelled" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing/AnchorConfirmPopup" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing/AnchorConfirmPopup" method="hide_popup"]
+[connection signal="confirmed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing/AnchorConfirmPopup" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_start_from_nothing_confirmed"]
+[connection signal="confirmed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing/AnchorConfirmPopup" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/VBoxContainer2/HBoxContainer2/StartFromNothing/AnchorConfirmPopup" method="hide_popup"]
