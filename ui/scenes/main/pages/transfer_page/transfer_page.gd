@@ -12,6 +12,7 @@ enum Page {
 	TEAM_CONFLICT_RESOLVER,
 	MATCH_CONFLICT_RESOLVER,
 	SCOUTING_RECORD_CONFLICT_RESOLVER,
+	ERROR,
 }
 
 enum TransferMethod {
@@ -32,8 +33,10 @@ enum TransferMethod {
 @export var page_team_conflict_resolver: StarlingUIMainTransferTeamConflictResolverPage
 @export var page_match_conflict_resolver: StarlingUIMainTransferMatchConflictResolverPage
 @export var page_scouting_record_conflict_resolver: StarlingUIMainTransferScoutingRecordConflictResolverPage
+@export var page_error: StarlingUIMainTransferErrorPage
 
 var transfer_method: TransferMethod
+var transfer_ongoing: bool = false
 
 @onready var pages: Dictionary[Page, Control] = {
 	Page.TRANSFER_METHOD: page_transfer_method,
@@ -44,11 +47,17 @@ var transfer_method: TransferMethod
 	Page.TEAM_CONFLICT_RESOLVER: page_team_conflict_resolver,
 	Page.MATCH_CONFLICT_RESOLVER: page_match_conflict_resolver,
 	Page.SCOUTING_RECORD_CONFLICT_RESOLVER: page_scouting_record_conflict_resolver,
+	Page.ERROR: page_error,
 }
 
 
 func start_transfer() -> void:
 	_switch_to_page(Page.TRANSFER_METHOD)
+
+
+func error(message: String) -> void:
+	page_error.set_data(message)
+	_switch_to_page(Page.ERROR)
 
 
 func _hide_all_pages() -> void:
