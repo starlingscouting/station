@@ -276,30 +276,37 @@ layout_mode = 2
 text = "Load launch file"
 horizontal_alignment = 1
 
-[node name="ReloadPrevious" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer" unique_id=1832365106]
+[node name="RestorePrevious" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer" unique_id=1832365106]
 custom_minimum_size = Vector2(200, 142)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_646m6")
 
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/ReloadPrevious" unique_id=1363290789]
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/RestorePrevious" unique_id=1363290789]
 layout_mode = 2
 theme = ExtResource("1_4yycw")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/ReloadPrevious" unique_id=1337582773]
+[node name="OuterMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/RestorePrevious" unique_id=1337582773]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/ReloadPrevious/MarginContainer" unique_id=154530220]
+[node name="InnerMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/RestorePrevious/OuterMarginContainer" unique_id=2107645510]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/RestorePrevious/OuterMarginContainer/InnerMarginContainer" unique_id=154530220]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/ReloadPrevious/MarginContainer/VBoxContainer" unique_id=1906840989]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/RestorePrevious/OuterMarginContainer/InnerMarginContainer/VBoxContainer" unique_id=1906840989]
 custom_minimum_size = Vector2(64, 64)
 custom_maximum_size = Vector2(64, 64)
 propagate_maximum_size = true
@@ -310,10 +317,30 @@ texture = ExtResource("5_vd7k8")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/ReloadPrevious/MarginContainer/VBoxContainer" unique_id=1264962071]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/RestorePrevious/OuterMarginContainer/InnerMarginContainer/VBoxContainer" unique_id=1264962071]
 layout_mode = 2
-text = "Reload previous"
+text = "Restore previous"
 horizontal_alignment = 1
+
+[node name="Info" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/RestorePrevious/OuterMarginContainer" unique_id=658070801]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme = ExtResource("1_4yycw")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cqo3q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0jmas")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kjukl")
+icon = ExtResource("5_bfmag")
+icon_alignment = 1
+expand_icon = true
+
+[node name="AnchorPopup" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/RestorePrevious/OuterMarginContainer/Info" unique_id=119969725 instance=ExtResource("6_cqo3q")]
+size = Vector2i(320, 48)
+visible = false
+popup_message = "Restores data from the last session."
+placement = 1
+minimum_popup_size = Vector2i(320, 48)
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources" unique_id=2051507154]
 layout_mode = 2
@@ -492,7 +519,8 @@ orb_radius = 4.0
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/CreateLaunchFile/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_create_launch_file_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/CreateLaunchFile/OuterMarginContainer/Info" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/CreateLaunchFile/OuterMarginContainer/Info/AnchorPopup" method="show_popup"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/LoadLaunchFile/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_load_launch_file_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/ReloadPrevious/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_reload_previous_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/RestorePrevious/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_reload_previous_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/RestorePrevious/OuterMarginContainer/Info" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/RestorePrevious/OuterMarginContainer/Info/AnchorPopup" method="show_popup"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer2/StartFromSampleData/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_start_from_sample_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer2/StartUsingInternet/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_start_using_internet_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer2/StartFromNothing/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer2/StartFromNothing/AnchorConfirmPopup" method="show_popup"]
