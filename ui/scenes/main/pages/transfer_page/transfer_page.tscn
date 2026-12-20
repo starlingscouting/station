@@ -12,9 +12,14 @@
 [ext_resource type="PackedScene" uid="uid://bxuo1a13uur10" path="res://ui/common/components/loading_spinner/loading_spinner.tscn" id="9_gaqg7"]
 [ext_resource type="Texture2D" uid="uid://cmqflii38igdd" path="res://ui/common/assets/icons/file.svg" id="9_if6mx"]
 [ext_resource type="Script" uid="uid://byxr86t6rh74p" path="res://ui/scenes/main/pages/transfer_page/transfer_direction_page.gd" id="9_o01nk"]
+[ext_resource type="Script" uid="uid://u5armrti235h" path="res://ui/scenes/main/pages/transfer_page/wifi_transfer_page.gd" id="12_dfbhu"]
 [ext_resource type="PackedScene" uid="uid://ccxhnufg3v6cd" path="res://ui/scenes/main/pages/transfer_page/qr_transfer_to_satellite_page.tscn" id="13_3hn3w"]
 [ext_resource type="Script" uid="uid://b2dubupf05nxm" path="res://ui/scenes/main/pages/transfer_page/qr_transfer_from_satellite_page.gd" id="13_ggiwl"]
 [ext_resource type="Script" uid="uid://7hy8etnic5f7" path="res://ui/scenes/main/pages/transfer_page/camera_preview_outline_component.gd" id="14_3dsge"]
+[ext_resource type="Texture2D" uid="uid://4byltl8j2and" path="res://ui/common/assets/icons/station.svg" id="14_38g50"]
+[ext_resource type="Script" uid="uid://qwikem0io4ya" path="res://ui/common/components/orbit_icons/orbit_icons.gd" id="14_fyavo"]
+[ext_resource type="Script" uid="uid://cg10wbglvhi32" path="res://classes/network_transfer_manager.gd" id="14_wa44b"]
+[ext_resource type="Texture2D" uid="uid://dn01ctykep5jg" path="res://ui/common/assets/icons/satellite.svg" id="15_fyavo"]
 [ext_resource type="Texture2D" uid="uid://bmoribi5mi5um" path="res://ui/common/assets/icons/team.svg" id="15_o01nk"]
 [ext_resource type="Script" uid="uid://5jt34ty1m10o" path="res://ui/scenes/main/pages/transfer_page/team_conflict_detected_page.gd" id="15_peomv"]
 [ext_resource type="Texture2D" uid="uid://ctdi17yi1px36" path="res://ui/common/assets/icons/hashtag.svg" id="16_gj2vt"]
@@ -75,6 +80,9 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6s57n"]
+
+[sub_resource type="FontVariation" id="FontVariation_fyavo"]
+variation_embolden = 0.5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p40s3"]
 content_margin_left = 8.0
@@ -524,11 +532,18 @@ layout_mode = 2
 text = "Back"
 horizontal_alignment = 1
 
-[node name="WifiTransfer" type="Control" parent="VBoxContainer/Content" unique_id=903949573]
-visible = false
+[node name="WifiTransfer" type="Control" parent="VBoxContainer/Content" unique_id=903949573 node_paths=PackedStringArray("network_transfer_manager", "station_name_label", "transfer_target_label", "page_initializing", "page_waiting_for_connection", "page_transferring")]
 layout_mode = 2
+script = ExtResource("12_dfbhu")
+network_transfer_manager = NodePath("StarlingNetworkTransferManager")
+station_name_label = NodePath("WaitingForConnection/VBoxContainer/HBoxContainer/StationName")
+transfer_target_label = NodePath("Transferring/VBoxContainer/TransferTarget")
+page_initializing = NodePath("Initializing")
+page_waiting_for_connection = NodePath("WaitingForConnection")
+page_transferring = NodePath("Transferring")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/WifiTransfer" unique_id=1825798217]
+[node name="Initializing" type="Control" parent="VBoxContainer/Content/WifiTransfer" unique_id=1166033497]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -536,18 +551,20 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Content/WifiTransfer/VBoxContainer" unique_id=2038121940]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/WifiTransfer/Initializing" unique_id=1939581028]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/Content/WifiTransfer/Initializing/VBoxContainer" unique_id=293647565]
 layout_mode = 2
-text = "Waiting..."
+text = "Starting Wi-Fi transfer..."
 horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="VBoxContainer/Content/WifiTransfer/VBoxContainer" unique_id=499287595]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Go to Transfer > Wi-Fi on the target Satellite."
-horizontal_alignment = 1
-
-[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/WifiTransfer" unique_id=1549633394]
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/WifiTransfer/Initializing" unique_id=1171228777]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -556,8 +573,138 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
 
-[node name="LoadingSpinner" parent="VBoxContainer/Content/WifiTransfer/CenterContainer" unique_id=1514260520 instance=ExtResource("9_gaqg7")]
+[node name="LoadingSpinner" parent="VBoxContainer/Content/WifiTransfer/Initializing/CenterContainer" unique_id=1514260520 instance=ExtResource("9_gaqg7")]
 layout_mode = 2
+
+[node name="WaitingForConnection" type="Control" parent="VBoxContainer/Content/WifiTransfer" unique_id=1288016103]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/WifiTransfer/WaitingForConnection" unique_id=1825798217]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/Content/WifiTransfer/WaitingForConnection/VBoxContainer" unique_id=2038121940]
+layout_mode = 2
+text = "Waiting for connection..."
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Content/WifiTransfer/WaitingForConnection/VBoxContainer" unique_id=826063261]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/Content/WifiTransfer/WaitingForConnection/VBoxContainer/HBoxContainer" unique_id=499287595]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Go to Transfer > Wi-Fi on the target Satellite, and select "
+horizontal_alignment = 1
+
+[node name="StationName" type="Label" parent="VBoxContainer/Content/WifiTransfer/WaitingForConnection/VBoxContainer/HBoxContainer" unique_id=601212231]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_fyavo")
+theme_override_font_sizes/font_size = 12
+text = "[Station name]"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer/Content/WifiTransfer/WaitingForConnection/VBoxContainer/HBoxContainer" unique_id=1868955933]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/WifiTransfer/WaitingForConnection" unique_id=1549633394]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="LoadingSpinner" parent="VBoxContainer/Content/WifiTransfer/WaitingForConnection/CenterContainer" unique_id=1885738455 instance=ExtResource("9_gaqg7")]
+layout_mode = 2
+
+[node name="Transferring" type="Control" parent="VBoxContainer/Content/WifiTransfer" unique_id=2100515811]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/WifiTransfer/Transferring" unique_id=877032326]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TransferTarget" type="Label" parent="VBoxContainer/Content/WifiTransfer/Transferring/VBoxContainer" unique_id=1716490130]
+layout_mode = 2
+text = "Transferring to [name]..."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/WifiTransfer/Transferring" unique_id=1406933827]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="OrbitIcons" type="Control" parent="VBoxContainer/Content/WifiTransfer/Transferring/CenterContainer" unique_id=1380478646 node_paths=PackedStringArray("icon_left", "icon_right")]
+custom_minimum_size = Vector2(340, 340)
+layout_mode = 2
+script = ExtResource("14_fyavo")
+icon_left = NodePath("HBoxContainer/TextureRect")
+icon_right = NodePath("HBoxContainer/TextureRect2")
+circle_radius = 54.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Content/WifiTransfer/Transferring/CenterContainer/OrbitIcons" unique_id=963695957]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Content/WifiTransfer/Transferring/CenterContainer/OrbitIcons/HBoxContainer" unique_id=197886431]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 4
+texture = ExtResource("14_38g50")
+
+[node name="Control" type="Control" parent="VBoxContainer/Content/WifiTransfer/Transferring/CenterContainer/OrbitIcons/HBoxContainer" unique_id=943349345]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect2" type="TextureRect" parent="VBoxContainer/Content/WifiTransfer/Transferring/CenterContainer/OrbitIcons/HBoxContainer" unique_id=208164235]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+texture = ExtResource("15_fyavo")
+
+[node name="StarlingNetworkTransferManager" type="Node" parent="VBoxContainer/Content/WifiTransfer" unique_id=1018672859]
+script = ExtResource("14_wa44b")
+metadata/_custom_type_script = "uid://cg10wbglvhi32"
 
 [node name="QRTransferFromSatellite" type="Control" parent="VBoxContainer/Content" unique_id=1040105307 node_paths=PackedStringArray("camera_preview_rect", "progress_label", "progress_bar", "status_label")]
 visible = false
@@ -1171,6 +1318,7 @@ text = "Select"
 [node name="RebuiltScoutingDataViewerWindow" parent="VBoxContainer/Content/ScoutingRecordConflictResolver" unique_id=1189127114 instance=ExtResource("22_h7m7x")]
 
 [node name="Error" type="Control" parent="VBoxContainer/Content" unique_id=1045715631]
+visible = false
 layout_mode = 2
 script = ExtResource("26_faj8a")
 
@@ -1203,7 +1351,7 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="ErrorSign" parent="VBoxContainer/Content/Error/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ErrorBar" unique_id=839777971 instance=ExtResource("26_b4sf8")]
-modulate = Color(1, 1, 1, 0.35172406)
+modulate = Color(1, 1, 1, 0.81068134)
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 
@@ -1261,6 +1409,12 @@ metadata/_custom_type_script = "uid://dfumjq3onkbhi"
 [connection signal="direction_selected" from="VBoxContainer/Content/TransferDirection" to="." method="_on_transfer_direction_selected"]
 [connection signal="pressed" from="VBoxContainer/Content/TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Receive/Button" to="VBoxContainer/Content/TransferDirection" method="_on_from_satellite_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Content/TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Send/Button" to="VBoxContainer/Content/TransferDirection" method="_on_to_satellite_button_pressed"]
+[connection signal="wifi_data_received" from="VBoxContainer/Content/WifiTransfer" to="." method="_on_wifi_data_received"]
+[connection signal="wifi_error" from="VBoxContainer/Content/WifiTransfer" to="." method="_on_wifi_error"]
+[connection signal="handshake_completed" from="VBoxContainer/Content/WifiTransfer/StarlingNetworkTransferManager" to="VBoxContainer/Content/WifiTransfer" method="_on_handshake_completed"]
+[connection signal="scanning" from="VBoxContainer/Content/WifiTransfer/StarlingNetworkTransferManager" to="VBoxContainer/Content/WifiTransfer" method="_on_scanning"]
+[connection signal="transfer_completed" from="VBoxContainer/Content/WifiTransfer/StarlingNetworkTransferManager" to="VBoxContainer/Content/WifiTransfer" method="_on_transfer_completed"]
+[connection signal="transfer_failed" from="VBoxContainer/Content/WifiTransfer/StarlingNetworkTransferManager" to="VBoxContainer/Content/WifiTransfer" method="_on_transfer_failed"]
 [connection signal="transfer_data_received" from="VBoxContainer/Content/QRTransferFromSatellite" to="." method="_on_qr_transfer_from_satellite_data_received"]
 [connection signal="pressed" from="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam/Select" to="VBoxContainer/Content/TeamConflictResolver" method="_on_select_station_team_pressed"]
 [connection signal="pressed" from="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam/Select" to="VBoxContainer/Content/TeamConflictResolver" method="_on_select_satellite_team_pressed"]

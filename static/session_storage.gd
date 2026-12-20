@@ -15,10 +15,6 @@ var matches: Dictionary[String, StarlingMatch] = {}
 var scouters: Dictionary[String, StarlingScouter] = {}
 
 
-func _ready() -> void:
-	StarlingNetworkTransferManager.exchange_handler = _on_satellite_wifi_exchange
-
-
 ## Loads data into storage. Returns conflicting data (which is empty if [param conflict_resolution_mode] is not set to [code]PROMPT[/code])
 func from_transfer_dict(data: Dictionary, conflict_resolution_mode: ConflictResolutionMode = ConflictResolutionMode.PROMPT) -> Dictionary[String, Dictionary]:
 	assert(data.get("version", 0) == VERSION, "cannot load storage from datatype version " + str(data.get("version", 0)))

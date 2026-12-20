@@ -27,7 +27,7 @@ enum TransferMethod {
 @export_group("Pages", "page")
 @export var page_transfer_method: StarlingUIMainTransferTransferMethodPage
 @export var page_transfer_direction: StarlingUIMainTransferTransferDirectionPage
-@export var page_wifi_transfer: Control
+@export var page_wifi_transfer: StarlingUIMainTransferWifiTransferPage
 @export var page_qr_transfer_from_satellite: StarlingUIMainTransferQRTransferFromSatellitePage
 @export var page_qr_transfer_to_satellite: StarlingUIMainTransferQRTransferToSatellitePage
 @export var page_team_conflict_resolver: StarlingUIMainTransferTeamConflictResolverPage
@@ -79,6 +79,7 @@ func _on_transfer_method_selected(method: StarlingUIMainTransferPage.TransferMet
 			pass
 		TransferMethod.WIFI:
 			_switch_to_page(Page.WIFI_TRANSFER)
+			page_wifi_transfer.start_transfer()
 		TransferMethod.FILE:
 			_switch_to_page(Page.TRANSFER_METHOD)
 
@@ -103,12 +104,21 @@ func _on_transfer_direction_selected(direction: int) -> void:
 
 func _on_back_pressed() -> void:
 	# TODO: ensure transfer is stopped before going back
+	page_wifi_transfer.stop_transfer()
 	going_back.emit()
 
 
 func _on_qr_transfer_from_satellite_data_received(data: Dictionary) -> void:
 	# TODO: switch to loading screen
 	transfer_manager.load_incoming_data(data)
+
+
+func _on_wifi_data_received(incoming: Dictionary) -> void:
+	pass # Replace with function body.
+
+
+func _on_wifi_error(message: String) -> void:
+	error(message)
 
 
 func _on_team_conflict() -> void:
