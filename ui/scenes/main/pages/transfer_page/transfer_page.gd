@@ -114,7 +114,8 @@ func _on_qr_transfer_from_satellite_data_received(data: Dictionary) -> void:
 
 
 func _on_wifi_data_received(incoming: Dictionary) -> void:
-	pass # Replace with function body.
+	transfer_manager.load_incoming_data(incoming)
+	going_back.emit()
 
 
 func _on_wifi_error(message: String) -> void:

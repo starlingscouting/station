@@ -59,9 +59,10 @@ func load_incoming_data(incoming: Dictionary) -> void:
 				scouting_records_to_overwrite.append(conflicting_scouting_records[scouting_record])
 			_:
 				push_error("unexpected response from scouting record resolver: ", resolver_response)
-
-	var data_to_load: Dictionary[String, Array]
-
+	
+	var data_to_load: Dictionary
+	
+	data_to_load.set("version", incoming.get("version", 0))
 	data_to_load.set("teams", [])
 	data_to_load.set("matches", [])
 	data_to_load.set("scouters", [])
