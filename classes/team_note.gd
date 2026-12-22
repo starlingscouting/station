@@ -1,7 +1,7 @@
 class_name StarlingTeamNote
 extends RefCounted
 
-const VERSION: int = 1
+const VERSION: int = 2
 
 var uuid: String
 var author: String
