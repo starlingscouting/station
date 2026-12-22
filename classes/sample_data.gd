@@ -70,7 +70,8 @@ static func load_sample_data() -> void:
 			var last_teleop_zone: int = 0
 
 			for teleop_data: StarlingScoutingDataRebuilt.StarlingScoutingDataRebuiltTeleop in scouting_data.teleop_data.values():
-				teleop_data.active_hub = StarlingEnums.AllianceColor.RED if last_teleop_zone == 0 else StarlingEnums.AllianceColor.BLUE
+				teleop_data.red_hub_active = 1 if last_teleop_zone == 0 else 0
+				teleop_data.blue_hub_active = 0 if last_teleop_zone == 0 else 1
 
 				teleop_data.entered_center_through_bump = randi() % 2 == 0
 				teleop_data.exited_center_through_bump = randi() % 2 == 0
@@ -89,6 +90,8 @@ static func load_sample_data() -> void:
 				teleop_data.scored_while_moving = randi() % 2 == 0
 
 				teleop_data.played_defense = randi() % 2 == 0
+				
+				last_teleop_zone = 1 if last_teleop_zone == 0 else 0
 			
 			scouting_record.notes = "This is sample data."
 			scouting_record.scouting_data = scouting_data
