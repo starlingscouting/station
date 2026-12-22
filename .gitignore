@@ -4,3 +4,6 @@
 .vscode/settings.json
 addons/gdble/~libgdble.windows.x86_64.dll
 addons/starling-qr-decoder/bin/~libstarling-qr-decoder.windows.release.x86_64.dll
+~*.dll
+~*.so
+~*.dylib
