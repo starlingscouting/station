@@ -7,3 +7,4 @@ addons/starling-qr-decoder/bin/~libstarling-qr-decoder.windows.release.x86_64.dl
 ~*.dll
 ~*.so
 ~*.dylib
+*.tmp

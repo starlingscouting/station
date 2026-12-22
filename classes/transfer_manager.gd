@@ -11,7 +11,7 @@ signal scouting_record_conflict()
 
 
 func load_incoming_data(incoming: Dictionary) -> void:
-	var conflicting_data: Dictionary[String, Dictionary] = StarlingSessionStorage.from_transfer_dict(incoming)
+	var conflicting_data: Dictionary = StarlingSessionStorage.from_transfer_dict(incoming)
 	
 	var conflicting_teams: Dictionary[StarlingTeam, StarlingTeam] = conflicting_data.get("teams", {})
 	var conflicting_matches: Dictionary[StarlingMatch, StarlingMatch] = conflicting_data.get("matches", {})

@@ -162,7 +162,7 @@ func _handle_message(msg: Dictionary) -> void:
 
 
 func _check_if_complete() -> void:
-	if _got_data and _got_confirm:
+	if _got_data and _got_confirm and _send_buffer.is_empty():
 		_finalize_exchange()
 
 
