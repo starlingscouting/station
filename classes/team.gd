@@ -1,7 +1,7 @@
 class_name StarlingTeam
 extends RefCounted
 
-const VERSION: int = 2
+const VERSION: int = 3
 
 var team_number: int = 0
 var team_name: String = ""
