@@ -10,6 +10,7 @@ var teleop_data: Dictionary[int, StarlingScoutingDataRebuiltTeleop] = {
     3: StarlingScoutingDataRebuiltTeleop.new(),
     4: StarlingScoutingDataRebuiltTeleop.new(),
     5: StarlingScoutingDataRebuiltTeleop.new(),
+    6: StarlingScoutingDataRebuiltTeleop.new(),
 }
 
 var driver_station: int = 1
