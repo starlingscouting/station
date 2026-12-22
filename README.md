@@ -7,7 +7,7 @@ and exchanges data with a team's Satellite devices (see [Starling Satellite](htt
 TODO: expand readme further
 
 ## AI disclosure
-TODO
+AI was used moderately for **some** code in this repository, mainly in the transfer page code. All AI-assisted/generated code was reviewed by a human reviewer (me) and tested.
 
 ## Credits
 TODO
