@@ -21,7 +21,7 @@ func set_data(scouter: StarlingScouter, rank: int) -> void:
 	
 	var notes_authored: int = 0
 	for team: StarlingTeam in StarlingSessionStorage.teams.values():
-		for note: StarlingTeamNote in team.notes:
+		for note: StarlingTeamNote in team.notes.values():
 			if StarlingSessionStorage.scouters[note.author] == scouter:
 				notes_authored += 1
 	

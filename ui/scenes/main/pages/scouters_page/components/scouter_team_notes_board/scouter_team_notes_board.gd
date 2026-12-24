@@ -32,7 +32,7 @@ func populate_list(new_scouter: StarlingScouter) -> void:
 		child.queue_free()
 	
 	for team: StarlingTeam in StarlingSessionStorage.teams.values():
-		for note: StarlingTeamNote in team.notes:
+		for note: StarlingTeamNote in team.notes.values():
 			if note.author == new_scouter.uuid:
 				var card_instance: StarlingUITeamSelectorCard = team_selector_card.instantiate()
 				card_instance.set_data(team)

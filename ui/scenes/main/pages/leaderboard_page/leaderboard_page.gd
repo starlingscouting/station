@@ -26,7 +26,7 @@ func populate_scouter_list() -> void:
 				scouter_scores[record.scouter] += 1
 	
 	for team: StarlingTeam in StarlingSessionStorage.teams.values():
-		for note: StarlingTeamNote in team.notes:
+		for note: StarlingTeamNote in team.notes.values():
 			if scouter_scores.has(note.author):
 				scouter_scores[note.author] += 1
 	
