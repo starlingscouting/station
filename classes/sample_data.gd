@@ -54,50 +54,17 @@ static func load_sample_data() -> void:
 		match_obj.winning_alliance = (randi_range(0, 1) as StarlingEnums.AllianceColor)
 		
 		for team: int in red_alliance.teams:
-			var scouting_record: StarlingScoutingRecord = StarlingScoutingRecord.new()
-			scouting_record.scouter = StarlingSessionStorage.scouters.keys()[randi_range(0, StarlingSessionStorage.scouters.size() - 1)]
-			scouting_record.scouted_match = match_obj.match_name
-			scouting_record.scouted_team = team
-			var scouting_data: StarlingScoutingDataRebuilt = StarlingScoutingDataRebuilt.new()
-			scouting_data.driver_station = randi_range(1, 3)
-			scouting_data.auton_data.left_starting_zone = randi() % 2 == 0
-			scouting_data.auton_data.fueled_from_outpost = randi() % 2 == 0
-			scouting_data.auton_data.fueled_from_depot = randi() % 2 == 0
-			scouting_data.auton_data.fueled_from_center = randi() % 2 == 0
-			scouting_data.auton_data.scored = randi_range(25, 350)
-			scouting_data.auton_data.climb_level = randi_range(0, 3)
-
-			var last_teleop_zone: int = 0
-
-			for teleop_data: StarlingScoutingDataRebuilt.StarlingScoutingDataRebuiltTeleop in scouting_data.teleop_data.values():
-				teleop_data.red_hub_active = 1 if last_teleop_zone == 0 else 0
-				teleop_data.blue_hub_active = 0 if last_teleop_zone == 0 else 1
-
-				teleop_data.entered_center_through_bump = randi() % 2 == 0
-				teleop_data.exited_center_through_bump = randi() % 2 == 0
-				teleop_data.entered_center_through_trench = randi() % 2 == 0
-				teleop_data.exited_center_through_trench = randi() % 2 == 0
-
-				teleop_data.got_stuck = randi() % 2 == 0
-				teleop_data.got_unstuck = randi() % 2 == 0
-
-				teleop_data.fueled_from_outpost = randi() % 2 == 0
-				teleop_data.fueled_from_depot = randi() % 2 == 0
-				teleop_data.fueled_from_center = randi() % 2 == 0
-
-				teleop_data.scored = randi_range(25, 350)
-				teleop_data.scored_while_still = randi() % 2 == 0
-				teleop_data.scored_while_moving = randi() % 2 == 0
-
-				teleop_data.played_defense = randi() % 2 == 0
-				
-				last_teleop_zone = 1 if last_teleop_zone == 0 else 0
-			
-			scouting_record.notes = "This is sample data."
-			scouting_record.scouting_data = scouting_data
-			match_obj.scouting_records.set(team, scouting_record)
+			generate_scouting_record(match_obj, team)
 	
 		for team: int in blue_alliance.teams:
+			generate_scouting_record(match_obj, team)
+		
+		StarlingSessionStorage.matches.set(match_obj.match_name, match_obj)
+
+
+static func generate_scouting_record(match_obj: StarlingMatch, team: int) -> StarlingScoutingRecord:
+	match StarlingSessionConfig.game:
+		StarlingEnums.Game.REBUILT:
 			var scouting_record: StarlingScoutingRecord = StarlingScoutingRecord.new()
 			scouting_record.scouter = StarlingSessionStorage.scouters.keys()[randi_range(0, StarlingSessionStorage.scouters.size() - 1)]
 			scouting_record.scouted_match = match_obj.match_name
@@ -109,29 +76,29 @@ static func load_sample_data() -> void:
 			scouting_data.auton_data.fueled_from_center = randi() % 2 == 0
 			scouting_data.auton_data.scored = randi_range(25, 350)
 			scouting_data.auton_data.climb_level = randi_range(0, 3)
-
+			
 			var last_teleop_zone: int = 0
-
+			
 			for teleop_data: StarlingScoutingDataRebuilt.StarlingScoutingDataRebuiltTeleop in scouting_data.teleop_data.values():
 				teleop_data.red_hub_active = true if last_teleop_zone == 0 else false
 				teleop_data.red_hub_active = false if last_teleop_zone == 0 else true
-
+				
 				teleop_data.entered_center_through_bump = randi() % 2 == 0
 				teleop_data.exited_center_through_bump = randi() % 2 == 0
 				teleop_data.entered_center_through_trench = randi() % 2 == 0
 				teleop_data.exited_center_through_trench = randi() % 2 == 0
-
+				
 				teleop_data.got_stuck = randi() % 2 == 0
 				teleop_data.got_unstuck = randi() % 2 == 0
-
+				
 				teleop_data.fueled_from_outpost = randi() % 2 == 0
 				teleop_data.fueled_from_depot = randi() % 2 == 0
 				teleop_data.fueled_from_center = randi() % 2 == 0
-
+				
 				teleop_data.scored = randi_range(25, 350)
 				teleop_data.scored_while_still = randi() % 2 == 0
 				teleop_data.scored_while_moving = randi() % 2 == 0
-
+				
 				teleop_data.played_defense = randi() % 2 == 0
 				
 				last_teleop_zone = 1 if last_teleop_zone == 0 else 0
@@ -139,5 +106,7 @@ static func load_sample_data() -> void:
 			scouting_record.notes = "This is sample data."
 			scouting_record.scouting_data = scouting_data
 			match_obj.scouting_records.set(team, scouting_record)
-		
-		StarlingSessionStorage.matches.set(match_obj.match_name, match_obj)				
+			
+			return scouting_record
+		_:
+			return
