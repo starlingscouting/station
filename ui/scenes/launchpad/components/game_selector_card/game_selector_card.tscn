@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://byxhx5ecvebfx"]
+
+[ext_resource type="Script" uid="uid://dadxiokagsvcf" path="res://ui/scenes/launchpad/components/game_selector_card/game_selector_card.gd" id="1_25lih"]
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="1_r3ny7"]
+[ext_resource type="Texture2D" uid="uid://xhlfdewdwu0v" path="res://ui/common/assets/icons/game.svg" id="2_25lih"]
+[ext_resource type="Texture2D" uid="uid://cvdg8ufm7fayc" path="res://ui/common/assets/icons/check.svg" id="4_gm6cd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0jmas"]
+
+[node name="GameSelectorCard" type="PanelContainer" unique_id=1799003341 node_paths=PackedStringArray("game_name_label", "check_icon")]
+custom_minimum_size = Vector2(284, 56)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0jmas")
+script = ExtResource("1_25lih")
+game_name_label = NodePath("MarginContainer/HBoxContainer/VBoxContainer/GameName")
+check_icon = NodePath("MarginContainer/HBoxContainer/HBoxContainer/Check")
+
+[node name="Button" type="Button" parent="." unique_id=274902981]
+layout_mode = 2
+theme = ExtResource("1_r3ny7")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1735846883]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=474348588]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=26213393]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_25lih")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1785526626]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="GameName" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=851990961]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Game Name"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1104533217]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+alignment = 2
+
+[node name="Check" type="TextureRect" parent="MarginContainer/HBoxContainer/HBoxContainer" unique_id=962847739]
+visible = false
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_gm6cd")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

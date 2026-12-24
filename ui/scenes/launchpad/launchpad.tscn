@@ -14,6 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://xjnsf4tdq8hf" path="res://ui/common/components/anchor_confirm_popup/anchor_confirm_popup.tscn" id="10_b10e0"]
 [ext_resource type="Script" uid="uid://dcjewrfqlys4p" path="res://ui/scenes/launchpad/pages/loading_page.gd" id="10_iwnuk"]
 [ext_resource type="PackedScene" uid="uid://bxuo1a13uur10" path="res://ui/common/components/loading_spinner/loading_spinner.tscn" id="10_vm3f4"]
+[ext_resource type="Texture2D" uid="uid://xhlfdewdwu0v" path="res://ui/common/assets/icons/game.svg" id="13_0jmas"]
+[ext_resource type="Script" uid="uid://dic0jqleaonyo" path="res://ui/scenes/launchpad/pages/game_select_page.gd" id="16_0yb4u"]
+[ext_resource type="PackedScene" uid="uid://byxhx5ecvebfx" path="res://ui/scenes/launchpad/components/game_selector_card/game_selector_card.tscn" id="16_kjukl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_23d14"]
 bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
@@ -57,7 +60,40 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="Launchpad" type="Control" unique_id=18559874 node_paths=PackedStringArray("page_launch_source", "page_loading")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0yb4u"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5qkjt"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n0cpv"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Launchpad" type="Control" unique_id=18559874 node_paths=PackedStringArray("page_launch_source", "page_loading", "page_game_select")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -67,6 +103,7 @@ grow_vertical = 2
 script = ExtResource("1_646m6")
 page_launch_source = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource")
 page_loading = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Loading")
+page_game_select = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/GameSelect")
 
 [node name="BG" type="ColorRect" parent="." unique_id=1323357050]
 layout_mode = 1
@@ -130,9 +167,11 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="LaunchSource" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=199621356]
+[node name="LaunchSource" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=199621356 node_paths=PackedStringArray("game_select_button")]
+visible = false
 layout_mode = 2
 script = ExtResource("2_vd7k8")
+game_select_button = NodePath("Game")
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" unique_id=1265252299]
 layout_mode = 1
@@ -471,6 +510,24 @@ Are you sure you want to start from nothing?"
 placement = 1
 minimum_popup_size = Vector2i(400, 200)
 
+[node name="Game" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" unique_id=1889740326]
+custom_minimum_size = Vector2(160, 32)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -32.0
+offset_right = 32.0
+grow_vertical = 0
+theme = ExtResource("1_4yycw")
+theme_override_styles/normal = SubResource("StyleBoxFlat_0yb4u")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5qkjt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_n0cpv")
+text = "BIOCORE"
+icon = ExtResource("13_0jmas")
+alignment = 0
+expand_icon = true
+
 [node name="Loading" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=626071366 node_paths=PackedStringArray("progress_bar")]
 visible = false
 layout_mode = 2
@@ -515,6 +572,64 @@ ring_radius = 20.0
 ring_thickness = 2.0
 orb_radius = 4.0
 
+[node name="GameSelect" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1472832516 node_paths=PackedStringArray("rebuilt_card")]
+layout_mode = 2
+script = ExtResource("16_0yb4u")
+rebuilt_card = NodePath("ScrollContainer/VBoxContainer/Rebuilt")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/GameSelect" unique_id=400954617]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Launchpad"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/GameSelect" unique_id=1672330947]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+
+[node name="Prompt" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/GameSelect/VBoxContainer2" unique_id=43362334]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Game select"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/GameSelect/VBoxContainer2" unique_id=1125508]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "The selected game will be used for all Satellites that connect."
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/GameSelect" unique_id=914654876]
+custom_minimum_size = Vector2(400, 420)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -210.0
+offset_right = 200.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/GameSelect/ScrollContainer" unique_id=1961729628]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Rebuilt" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/GameSelect/ScrollContainer/VBoxContainer" unique_id=1799003341 instance=ExtResource("16_kjukl")]
+layout_mode = 2
+game_name = "REBUILT"
+selected = true
+
 [connection signal="launch_source_selected" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" to="." method="_on_launch_source_selected"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/CreateLaunchFile/Button" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_create_launch_file_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/CreateLaunchFile/OuterMarginContainer/Info" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer/CreateLaunchFile/OuterMarginContainer/Info/AnchorPopup" method="show_popup"]
@@ -527,3 +642,6 @@ orb_radius = 4.0
 [connection signal="cancelled" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer2/StartFromNothing/AnchorConfirmPopup" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer2/StartFromNothing/AnchorConfirmPopup" method="hide_popup"]
 [connection signal="confirmed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer2/StartFromNothing/AnchorConfirmPopup" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" method="_on_start_from_nothing_confirmed"]
 [connection signal="confirmed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer2/StartFromNothing/AnchorConfirmPopup" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/LaunchSources/HBoxContainer2/StartFromNothing/AnchorConfirmPopup" method="hide_popup"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource/Game" to="." method="_on_game_pressed"]
+[connection signal="game_selected" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/GameSelect" to="." method="_on_game_selected"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/GameSelect/ScrollContainer/VBoxContainer/Rebuilt" to="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/GameSelect" method="_on_rebuilt_selected"]

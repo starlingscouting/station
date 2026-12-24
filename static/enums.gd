@@ -15,3 +15,8 @@ enum CacheMode {
 	## Only allow teams from inside the cache to be fetched.
 	EXCLUSIVE,
 }
+
+## FRC games.
+enum Game {
+	REBUILT,
+}

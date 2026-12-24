@@ -4,15 +4,18 @@ extends Control
 enum Page {
 	LAUNCH_SOURCE,
 	LOADING,
+	GAME_SELECT,
 }
 
 @export_group("Pages", "page")
 @export var page_launch_source: StarlingUILaunchpadLaunchSourcePage
 @export var page_loading: StarlingUILaunchpadLoadingPage
+@export var page_game_select: StarlingUILaunchpadGameSelectPage
 
 @onready var pages: Dictionary[Page, Control] = {
 	Page.LAUNCH_SOURCE: page_launch_source,
 	Page.LOADING: page_loading,
+	Page.GAME_SELECT: page_game_select,
 }
 
 
@@ -43,6 +46,11 @@ func _to_dashboard() -> void:
 	page_loading.start_loading()
 
 
+func _on_game_pressed() -> void:
+	_switch_to_page(Page.GAME_SELECT)
+	page_game_select.start_selecting()
+
+
 func _hide_all_pages() -> void:
 	for page: Control in pages.values():
 		page.visible = false
@@ -51,3 +59,8 @@ func _hide_all_pages() -> void:
 func _switch_to_page(page: Page) -> void:
 	_hide_all_pages()
 	pages[page].visible = true
+
+
+func _on_game_selected(game: int) -> void:
+	StarlingSessionConfig.game = (game as StarlingEnums.Game)
+	_switch_to_page(Page.LAUNCH_SOURCE)
