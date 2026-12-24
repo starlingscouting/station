@@ -7,7 +7,6 @@ enum LoadState { IDLE, RESOURCE, INSTANTIATING }
 
 var _state: LoadState = LoadState.IDLE
 var _progress: Array = []
-var _task_id: int = -1
 var _main_instance: Node = null
 
 
@@ -40,24 +39,15 @@ func _process(_delta: float) -> void:
 				ResourceLoader.THREAD_LOAD_LOADED:
 					progress_bar.value = _progress[0] * 100.0
 					var packed: PackedScene = ResourceLoader.load_threaded_get("res://ui/scenes/main/main.tscn")
-					_finalize_launch(packed)
+					_main_instance = packed.instantiate()
+					_state = LoadState.INSTANTIATING
 				ResourceLoader.THREAD_LOAD_FAILED, ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 					set_process(false)
 					OS.alert("Failed to launch.", "Starling Station")
 					get_tree().quit()
 					return
 		LoadState.INSTANTIATING:
-			if WorkerThreadPool.is_task_completed(_task_id):
-				WorkerThreadPool.wait_for_task_completion(_task_id)
-				_task_id = -1
 				_complete_launch()
-
-
-func _finalize_launch(packed: PackedScene) -> void:
-	_state = LoadState.INSTANTIATING
-	_task_id = WorkerThreadPool.add_task(func() -> void:
-		_main_instance = packed.instantiate()
-	)
 
 
 func _complete_launch() -> void:
