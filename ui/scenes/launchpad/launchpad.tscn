@@ -167,11 +167,11 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="LaunchSource" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=199621356 node_paths=PackedStringArray("game_select_button")]
-visible = false
+[node name="LaunchSource" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=199621356 node_paths=PackedStringArray("game_select_button", "version_label")]
 layout_mode = 2
 script = ExtResource("2_vd7k8")
 game_select_button = NodePath("Game")
+version_label = NodePath("Version")
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" unique_id=1265252299]
 layout_mode = 1
@@ -523,10 +523,21 @@ theme = ExtResource("1_4yycw")
 theme_override_styles/normal = SubResource("StyleBoxFlat_0yb4u")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_5qkjt")
 theme_override_styles/hover = SubResource("StyleBoxFlat_n0cpv")
-text = "BIOCORE"
+text = "REBUILT"
 icon = ExtResource("13_0jmas")
-alignment = 0
 expand_icon = true
+
+[node name="Version" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/LaunchSource" unique_id=637842915]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -94.0
+offset_bottom = 23.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.2509804)
+text = "v0.0.0-alpha"
+horizontal_alignment = 2
 
 [node name="Loading" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=626071366 node_paths=PackedStringArray("progress_bar")]
 visible = false
@@ -573,6 +584,7 @@ ring_thickness = 2.0
 orb_radius = 4.0
 
 [node name="GameSelect" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1472832516 node_paths=PackedStringArray("rebuilt_card")]
+visible = false
 layout_mode = 2
 script = ExtResource("16_0yb4u")
 rebuilt_card = NodePath("ScrollContainer/VBoxContainer/Rebuilt")

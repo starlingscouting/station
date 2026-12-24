@@ -4,6 +4,7 @@ extends Control
 signal launch_source_selected(source: int)
 
 @export var game_select_button: Button
+@export var version_label: Label
 
 
 func _ready() -> void:
@@ -14,6 +15,17 @@ func _ready() -> void:
 			game_text = "REBUILT"
 	
 	game_select_button.text = game_text
+	var version_string: String = str(
+		"v",
+		StarlingConstants.STARLING_STATION_VERSION.get(StarlingConstants.VersionNumber.MAJOR, "?"),
+		".",
+		StarlingConstants.STARLING_STATION_VERSION.get(StarlingConstants.VersionNumber.MINOR, "?"),
+		".",
+		StarlingConstants.STARLING_STATION_VERSION.get(StarlingConstants.VersionNumber.PATCH, "?"),
+		"-",
+		StarlingConstants.STARLING_STATION_VERSION.get(StarlingConstants.VersionNumber.TAG, "unknown"),
+	)
+	version_label.text = version_string
 
 
 func _on_create_launch_file_pressed() -> void:
